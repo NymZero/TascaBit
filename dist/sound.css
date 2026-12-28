@@ -17,6 +17,7 @@
   border:9px solid transparent;border-left:14px solid currentColor;border-right:0
 }
 .play-sound {display:flex;align-items:center;justify-content:center;gap:10px}
+.play-sound #play:disabled {opacity:.45;cursor:wait}
 .play-sound #sound {width:44px;height:44px;border:2px solid currentColor}
 .overlay-card .play-sound #play {margin:0}
 .overlay-card #sound {height:50px;width:50px;border-radius:8px;color:var(--lime);background:var(--bg);border-width:1px}

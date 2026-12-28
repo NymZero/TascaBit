@@ -278,3 +278,4 @@ const slot=checkpoint('pinball',{
   }
 });
 resize();hud();requestAnimationFrame(frame);
+$('play').disabled=false;

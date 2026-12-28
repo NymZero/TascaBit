@@ -100,3 +100,4 @@ const slot=checkpoint('maze',{
 });
 applyArrows();hud();resize();requestAnimationFrame(frame);
 document.fonts?.ready.then(draw);
+$('play').disabled=false;

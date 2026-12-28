@@ -166,3 +166,4 @@ const slot=checkpoint('bricks',{
 resize();hud();requestAnimationFrame(frame);
 
 document.fonts?.ready.then(draw);
+$('play').disabled=false;

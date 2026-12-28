@@ -222,3 +222,4 @@ const slot=checkpoint('patrol',{
   }
 });
 requestAnimationFrame(frame);
+$('play').disabled=false;

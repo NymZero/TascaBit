@@ -83,6 +83,21 @@ test('home selects all four layouts and remembers records and the most recent ga
   assert.ok(cards.every(c=>c.querySelector().textContent==='—'));
 });
 
+test('every game keeps Play disabled until its click handler and save slot are ready',()=>{
+  const games=[...home.matchAll(/data-game="([^"]+)"/g)].map(([,game])=>game);
+  assert.equal(games.length,7);
+  for(const game of games){
+    const html=read(game+'.html');
+    const play=html.match(/<button\b[^>]*\bid="play"[^>]*>/)?.[0];
+    assert.match(play,/\sdisabled\b/,game);
+    const js=read(game+'.js');
+    const click=js.indexOf("$('play').addEventListener('click'");
+    const slot=js.indexOf('const slot=checkpoint(');
+    const enable=js.search(/\$\('play'\)\.disabled\s*=\s*false/);
+    assert.ok(click>=0 && slot>=0 && enable>Math.max(click,slot),game);
+  }
+});
+
 test('all fourteen game themes resolve to their own local artwork',()=>{
   const themes=[...tables,...blockThemes,...brickThemes,...mazeThemes,...patrolThemes,...bubbleThemes];
   assert.equal(new Set(themes.map(t=>t.id)).size,14);

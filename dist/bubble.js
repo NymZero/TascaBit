@@ -127,3 +127,4 @@ const slot=checkpoint('bubble',{
 });
 resize();updateHUD();requestAnimationFrame(frame);
 document.fonts?.ready.then(draw);
+$('play').disabled=false;

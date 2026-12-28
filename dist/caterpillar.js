@@ -77,4 +77,5 @@ import {trackRecord} from './record.mjs';
     }
   });
   reset();resize();requestAnimationFrame(frame);
+  $('play').disabled=false;
 })();

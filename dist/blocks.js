@@ -175,3 +175,4 @@ const slot=checkpoint('blocks',{
   }
 });
 resize();hud();requestAnimationFrame(frame);
+$('play').disabled=false;
