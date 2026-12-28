@@ -93,9 +93,14 @@ Open TascaBit in your phone’s browser using a web address the phone can reach.
 
 Choose an icon in **Settings → App icon**. Tap **How to add it to your Home Screen** to open the page for that icon.
 
-| Joystick | Gamepad | Cabinet | Pocket Heart | Neon |
-| :---: | :---: | :---: | :---: | :---: |
-| <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="96" alt="Red joystick on yellow"></a> | <a href="dist/assets/icons/gamepad-180.png"><img src="dist/assets/icons/gamepad-180.png" width="96" alt="Purple pixel art controller"></a> | <a href="dist/assets/icons/cabinato-180.png"><img src="dist/assets/icons/cabinato-180.png" width="96" alt="Turquoise arcade cabinet"></a> | <a href="dist/assets/icons/heart-180.png"><img src="dist/assets/icons/heart-180.png" width="96" alt="Pixel heart in a blue pocket"></a> | <a href="dist/assets/icons/arcade-cabinet-v1-180.png"><img src="dist/assets/icons/arcade-cabinet-v1-180.png" width="96" alt="Glowing green arcade cabinet"></a> |
+<p align="center">
+  <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="17%" title="Joystick" alt="Red joystick on yellow"></a>
+  <a href="dist/assets/icons/gamepad-180.png"><img src="dist/assets/icons/gamepad-180.png" width="17%" title="Gamepad" alt="Purple pixel art controller"></a>
+  <a href="dist/assets/icons/cabinato-180.png"><img src="dist/assets/icons/cabinato-180.png" width="17%" title="Cabinet" alt="Turquoise arcade cabinet"></a>
+  <a href="dist/assets/icons/heart-180.png"><img src="dist/assets/icons/heart-180.png" width="17%" title="Pocket Heart" alt="Pixel heart in a blue pocket"></a>
+  <a href="dist/assets/icons/arcade-cabinet-v1-180.png"><img src="dist/assets/icons/arcade-cabinet-v1-180.png" width="17%" title="Neon" alt="Glowing green arcade cabinet"></a>
+</p>
+<p align="center"><em>Joystick&nbsp;· Gamepad&nbsp;· Cabinet&nbsp;· Pocket&nbsp;Heart&nbsp;·&nbsp;Neon</em></p>
 
 - **iPhone and iPad** — In Safari, tap **Share → Add to Home Screen**. Enable **Open as Web App** if available, check the icon and tap **Add**.
 - **Android** — In Chrome, open **⋮** and choose **Add to Home screen** or **Install app**. Confirm the installation or create a shortcut if that is the only option.

@@ -93,9 +93,14 @@ Apri TascaBit nel browser del telefono usando un indirizzo web raggiungibile dal
 
 Scegli un’icona in **Impostazioni → Icona dell’app**. Tocca **Come aggiungerla alla Home** per aprire la pagina dedicata all’icona scelta.
 
-| Joystick | Gamepad | Cabinato | Pocket Heart | Neon |
-| :---: | :---: | :---: | :---: | :---: |
-| <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="96" alt="Joystick rosso su fondo giallo"></a> | <a href="dist/assets/icons/gamepad-180.png"><img src="dist/assets/icons/gamepad-180.png" width="96" alt="Controller viola in pixel art"></a> | <a href="dist/assets/icons/cabinato-180.png"><img src="dist/assets/icons/cabinato-180.png" width="96" alt="Cabinato turchese"></a> | <a href="dist/assets/icons/heart-180.png"><img src="dist/assets/icons/heart-180.png" width="96" alt="Cuore in pixel art in una tasca blu"></a> | <a href="dist/assets/icons/arcade-cabinet-v1-180.png"><img src="dist/assets/icons/arcade-cabinet-v1-180.png" width="96" alt="Cabinato verde luminoso"></a> |
+<p align="center">
+  <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="17%" title="Joystick" alt="Joystick rosso su fondo giallo"></a>
+  <a href="dist/assets/icons/gamepad-180.png"><img src="dist/assets/icons/gamepad-180.png" width="17%" title="Gamepad" alt="Controller viola in pixel art"></a>
+  <a href="dist/assets/icons/cabinato-180.png"><img src="dist/assets/icons/cabinato-180.png" width="17%" title="Cabinato" alt="Cabinato turchese"></a>
+  <a href="dist/assets/icons/heart-180.png"><img src="dist/assets/icons/heart-180.png" width="17%" title="Pocket Heart" alt="Cuore in pixel art in una tasca blu"></a>
+  <a href="dist/assets/icons/arcade-cabinet-v1-180.png"><img src="dist/assets/icons/arcade-cabinet-v1-180.png" width="17%" title="Neon" alt="Cabinato verde luminoso"></a>
+</p>
+<p align="center"><em>Joystick&nbsp;· Gamepad&nbsp;· Cabinato&nbsp;· Pocket&nbsp;Heart&nbsp;·&nbsp;Neon</em></p>
 
 - **iPhone e iPad** — In Safari tocca **Condividi → Aggiungi alla schermata Home**. Attiva **Apri come app web** se disponibile, controlla l’icona e tocca **Aggiungi**.
 - **Android** — In Chrome apri il menu **⋮** e scegli **Aggiungi a schermata Home** o **Installa app**. Conferma l’installazione o crea una scorciatoia se è l’unica opzione disponibile.
