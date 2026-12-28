@@ -2,7 +2,7 @@
 
 # Cronologia delle modifiche di TascaBit
 
-## 1.0.0 — In preparazione
+## 1.0.0 — 2026-12-28
 
 Prima versione di TascaBit destinata al pubblico.
 

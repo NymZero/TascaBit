@@ -2,7 +2,7 @@
 
 # TascaBit changelog
 
-## 1.0.0 — Unreleased
+## 1.0.0 — 2026-12-28
 
 TascaBit’s first public release.
 
