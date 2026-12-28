@@ -1,0 +1,182 @@
+<p align="center"><img src="dist/assets/icons/arcade-cabinet-v1-48.png" width="22" alt=""> &nbsp; <a href="README.md">English</a> · <strong>Italiano</strong></p>
+
+# <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
+
+<p align="center"><strong>Sette giochi. Una sala giochi in tasca.</strong></p>
+
+TascaBit è una raccolta gratuita e open source di giochi arcade per il browser. Gioca con un dito, prova un altro tavolo da flipper o riprendi una partita in sospeso. Nessun account, nessuna pubblicità e nessun acquisto in-app.
+
+<p align="center">
+  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="29.97%" alt="Home Mini arcade con i sette giochi, il tema Sonar Squad di Pattuglia e i simboli di pausa delle partite in sospeso"></a>
+  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="30.56%" alt="Tavolo da flipper Rex Rebound con il dinosauro, le due rampe e il pulsante per giocare"></a>
+  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="33.44%" alt="Menu Personalizza con Mini arcade selezionato tra i quattro temi della home"></a>
+</p>
+<p align="center"><em>Mini arcade &nbsp;·&nbsp; Rex Rebound &nbsp;·&nbsp; Personalizza</em></p>
+
+[Gioca in locale](#gioca-in-locale) · [Giochi e comandi](#giochi-e-comandi) · [Galleria](#personalizzazione) · [Aggiungi alla Home](#aggiungi-alla-home) · [Privacy](#privacy-e-salvataggi) · [Cronologia delle modifiche](CHANGELOG.it.md) · [Sviluppo](#sviluppo) · [Sicurezza](SECURITY.it.md) · [Come contribuire](CONTRIBUTING.it.md) · [Licenze](#licenze)
+
+## Gioca in locale
+
+Scarica ed estrai il progetto oppure clona il repository. Apri un terminale nella cartella principale del progetto ed esegui questo comando con Python 3.7 o una versione successiva.
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
+```
+
+Apri [TascaBit su questo computer](http://127.0.0.1:8765/) e scegli un gioco. Lascia aperto il terminale mentre giochi. Per fermare il server premi `Ctrl+C` nel terminale.
+
+Il comando rende la cartella [`dist/`](dist/) accessibile solo da questo computer. Se apri `index.html` direttamente dal disco, il browser potrebbe bloccare il caricamento dei moduli JavaScript e delle traduzioni. L’app funziona senza compilazione, backend o database.
+
+## Giochi e comandi
+
+Nella home di TascaBit tocca una copertina per aprire il gioco. Sei giochi offrono in tutto **14 temi**. Ogni gioco mantiene un unico record per tutti i suoi temi. Bruco ha una grafica fissa.
+
+| Gioco | Come si gioca | Temi |
+| --- | --- | --- |
+| <a href="dist/assets/home/patrol.webp"><img src="dist/assets/home/patrol.webp" width="116" alt="Copertina di Pattuglia"></a><br>**Pattuglia** | Tieni premuto e trascina per muoverti e sparare. Ferma ogni ondata prima che ti raggiunga. | Canyon Cadets · Sonar Squad |
+| <a href="dist/assets/home/maze.webp"><img src="dist/assets/home/maze.webp" width="116" alt="Copertina di Labirinto"></a><br>**Labirinto** | Scorri prima di un incrocio per anticipare la svolta. Raccogli i punti e prendi una stella per catturare chi ti insegue. | Astro Swerve · Goblin Juke |
+| <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="116" alt="Copertina di Flipper"></a><br>**Flipper** | Tieni premuto **Lancia** e rilascia. Tocca i lati del tavolo per azionare le due coppie di palette e accendere i bersagli. | Temple Prowl · Rex Rebound · Plunder Tilt · Nitro Sundown |
+| <a href="dist/assets/home/blocks.webp"><img src="dist/assets/home/blocks.webp" width="116" alt="Copertina di Blocchi"></a><br>**Blocchi** | Trascina il pezzo di lato, tocca per ruotarlo e scorri verso il basso per accelerare la caduta. Completa le righe per eliminarle. | Porto Blu · Brass Lift |
+| <a href="dist/assets/home/bricks.webp"><img src="dist/assets/home/bricks.webp" width="116" alt="Copertina di Mattoni"></a><br>**Mattoni** | Tocca e rilascia per lanciare. Trascina la racchetta e usa i bordi per indirizzare la pallina verso gli ultimi mattoni. | Quasar Dock · Pagoda Splash |
+| <a href="dist/assets/home/bubble.webp"><img src="dist/assets/home/bubble.webp" width="116" alt="Copertina di Bolle"></a><br>**Bolle** | Trascina per mirare e rilascia per tirare. Sfrutta i rimbalzi sulle pareti per raggiungere i gruppi di bolle dello stesso colore. | Bumble Blips · Moon Fair |
+| <a href="dist/assets/home/caterpillar.webp"><img src="dist/assets/home/caterpillar.webp" width="116" alt="Copertina di Bruco"></a><br>**Bruco** | Scorri per raccogliere il cibo ed evita la coda. Supera un bordo per riapparire dal lato opposto. | Grafica fissa |
+
+<details>
+<summary><strong>Comandi da tastiera</strong></summary>
+
+Avvia una partita e seleziona l’area di gioco. Per mettere in pausa, premi `Esc` o usa il pulsante di pausa sullo schermo. Alcune scorciatoie dipendono da dove si trova il focus della tastiera. In Bruco, se un pulsante ha il focus, `Esc` non mette in pausa la partita.
+
+| Gioco | Tasti |
+| --- | --- |
+| Pattuglia | `←` `→` per muoverti, `Spazio` per sparare |
+| Labirinto e Bruco | Frecce direzionali o `W` `A` `S` `D` per cambiare direzione |
+| Flipper | `←` `→` o `A` `D` per le palette. Tieni premuto e rilascia `Spazio` per lanciare, poi premilo per dare una scossa al tavolo |
+| Blocchi | `←` `→` per spostare il pezzo, `↓` per accelerare, `↑` o `X` per ruotare in senso orario, `Z` in senso antiorario, `Spazio` per la caduta immediata |
+| Mattoni | `←` `→` o `A` `D` per muovere la racchetta, `Spazio` per lanciare |
+| Bolle | `←` `→` per mirare, `Spazio` per tirare |
+
+</details>
+
+## Personalizzazione
+
+Apri **Tema** nella home e seleziona un gioco per cambiarne la grafica. In Labirinto e Bruco puoi attivare **Frecce** se preferisci i pulsanti direzionali ai gesti.
+
+<details>
+<summary><strong>Confronta tutti i 14 temi dei giochi</strong></summary>
+
+Qui trovi le anteprime del menu dei temi e le copertine dei quattro tavoli da flipper. Seleziona un’immagine per aprirla a grandezza naturale.
+
+| Gioco | Tema | Tema |
+| --- | :---: | :---: |
+| Pattuglia | <a href="dist/assets/home/canyon-cadets-preview.webp"><img src="dist/assets/home/canyon-cadets-preview.webp" width="160" alt="Un biplano sul canyon al tramonto"></a><br>**Canyon Cadets** | <a href="dist/assets/home/sonar-squad-preview.webp"><img src="dist/assets/home/sonar-squad-preview.webp" width="160" alt="Un sottomarino tra i coralli"></a><br>**Sonar Squad** |
+| Labirinto | <a href="dist/assets/home/astro-swerve-preview.webp"><img src="dist/assets/home/astro-swerve-preview.webp" width="160" alt="Una navicella gialla nel labirinto blu"></a><br>**Astro Swerve** | <a href="dist/assets/home/goblin-juke-preview.webp"><img src="dist/assets/home/goblin-juke-preview.webp" width="160" alt="Un goblin verde nel labirinto viola"></a><br>**Goblin Juke** |
+| Flipper | <a href="dist/assets/home/temple-prowl.webp"><img src="dist/assets/home/temple-prowl.webp" width="216" alt="Maschera felina dorata e respingenti verdi"></a><br>**Temple Prowl** | <a href="dist/assets/home/rex-rebound.webp"><img src="dist/assets/home/rex-rebound.webp" width="216" alt="Dinosauro rosso e bersagli infuocati"></a><br>**Rex Rebound** |
+| Flipper | <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="216" alt="Teschio pirata e respingenti blu"></a><br>**Plunder Tilt** | <a href="dist/assets/home/nitro-sundown.webp"><img src="dist/assets/home/nitro-sundown.webp" width="216" alt="Auto sportiva al tramonto rosa"></a><br>**Nitro Sundown** |
+| Blocchi | <a href="dist/assets/home/porto-blu-preview.webp"><img src="dist/assets/home/porto-blu-preview.webp" width="160" alt="Blocchi colorati davanti a un borgo sul mare"></a><br>**Porto Blu** | <a href="dist/assets/home/brass-lift-preview.webp"><img src="dist/assets/home/brass-lift-preview.webp" width="160" alt="Blocchi metallici nel vano di un ascensore in ottone"></a><br>**Brass Lift** |
+| Mattoni | <a href="dist/assets/home/quasar-dock-preview.webp"><img src="dist/assets/home/quasar-dock-preview.webp" width="160" alt="File di mattoni sopra una stazione spaziale"></a><br>**Quasar Dock** | <a href="dist/assets/home/pagoda-splash-preview.webp"><img src="dist/assets/home/pagoda-splash-preview.webp" width="160" alt="Una pagoda accanto a una cascata al tramonto"></a><br>**Pagoda Splash** |
+| Bolle | <a href="dist/assets/home/bumble-blips-preview.webp"><img src="dist/assets/home/bumble-blips-preview.webp" width="160" alt="Un’ape sotto una volta di bolle"></a><br>**Bumble Blips** | <a href="dist/assets/home/moon-fair-preview.webp"><img src="dist/assets/home/moon-fair-preview.webp" width="160" alt="Bolle sopra un luna park al chiaro di luna"></a><br>**Moon Fair** |
+
+</details>
+
+In **Tema** puoi anche scegliere come organizzare la home. Sfoglia le schede grandi o la griglia in pixel art, confronta i record o metti in primo piano l’ultimo gioco.
+
+| Classica | Mini arcade | Record | Ultima partita |
+| :---: | :---: | :---: | :---: |
+| <a href="dist/assets/home/classic.webp"><img src="dist/assets/home/classic.webp" width="146" alt="Grandi schede di gioco in una colonna"></a> | <a href="dist/assets/home/mini.webp"><img src="dist/assets/home/mini.webp" width="146" alt="Griglia di copertine in pixel art"></a> | <a href="dist/assets/home/records.webp"><img src="dist/assets/home/records.webp" width="146" alt="Punteggi accanto ai giochi su sfondo chiaro"></a> | <a href="dist/assets/home/recent.webp"><img src="dist/assets/home/recent.webp" width="146" alt="Ultimo gioco aperto sopra l’elenco"></a> |
+
+- **Lingua** — In **Impostazioni → Lingua** scegli **English**, **Italiano** o **Automatica**. La modalità automatica usa l’italiano se è la lingua principale del browser e l’inglese negli altri casi.
+- **Audio** — **Impostazioni → Effetti sonori** regola l’audio per tutti e sette i giochi. Il pulsante con l’altoparlante in ciascun gioco modifica la stessa preferenza.
+
+## Aggiungi alla Home
+
+Apri TascaBit nel browser del telefono usando un indirizzo web raggiungibile dal dispositivo. L’indirizzo locale indicato sopra funziona solo sul computer che esegue il server.
+
+Scegli un’icona in **Impostazioni → Icona dell’app**. Tocca **Come aggiungerla alla Home** per aprire la pagina dedicata all’icona scelta.
+
+| Joystick | Gamepad | Cabinato | Pocket Heart | Neon |
+| :---: | :---: | :---: | :---: | :---: |
+| <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="96" alt="Joystick rosso su fondo giallo"></a> | <a href="dist/assets/icons/gamepad-180.png"><img src="dist/assets/icons/gamepad-180.png" width="96" alt="Controller viola in pixel art"></a> | <a href="dist/assets/icons/cabinato-180.png"><img src="dist/assets/icons/cabinato-180.png" width="96" alt="Cabinato turchese"></a> | <a href="dist/assets/icons/heart-180.png"><img src="dist/assets/icons/heart-180.png" width="96" alt="Cuore in pixel art in una tasca blu"></a> | <a href="dist/assets/icons/arcade-cabinet-v1-180.png"><img src="dist/assets/icons/arcade-cabinet-v1-180.png" width="96" alt="Cabinato verde luminoso"></a> |
+
+- **iPhone e iPad** — In Safari tocca **Condividi → Aggiungi alla schermata Home**. Attiva **Apri come app web** se disponibile, controlla l’icona e tocca **Aggiungi**.
+- **Android** — In Chrome apri il menu **⋮** e scegli **Aggiungi a schermata Home** o **Installa app**. Conferma l’installazione o crea una scorciatoia se è l’unica opzione disponibile.
+
+**Per cambiare l’icona dall’app già installata**, apri **Impostazioni → Icona dell’app**, scegli la nuova icona e tocca **Copia link**. Incolla il link nella barra degli indirizzi di Safari o Chrome, aprilo e segui i passaggi indicati sopra. Prima di rimuovere il vecchio collegamento, apri quello nuovo e verifica che l’icona sia corretta e che i tuoi salvataggi siano disponibili.
+
+Le voci dei menu e le opzioni di installazione variano in base al browser. I collegamenti esistenti potrebbero conservare l’icona precedente. Aggiungere un collegamento non garantisce il funzionamento offline.
+
+## Privacy e salvataggi
+
+TascaBit salva automaticamente la partita mentre giochi, quando metti in pausa e quando esci dal gioco. Nella home, un piccolo cerchio con due barre verticali sulla copertina o sull’icona del gioco indica una **Partita in sospeso**. Riapri il gioco e scegli **Riprendi partita**. Se scegli **Nuova partita**, l’app ti chiede conferma prima di sostituire quella in sospeso.
+
+Record, salvataggi e preferenze restano nel profilo del browser per il sito corrente. Chi usa lo stesso profilo può vederli. Non c’è sincronizzazione cloud. Se il browser blocca il salvataggio permanente, alcuni dati potrebbero restare disponibili solo fino alla chiusura della scheda.
+
+In **Impostazioni → Privacy e dati** puoi azzerare i record, ripristinare le preferenze, eliminare le partite salvate e le copie di sicurezza oppure cancellare tutti i dati dell’app.
+
+> **Cancellando i dati del sito perdi i progressi locali.** Anche la disinstallazione della web app potrebbe eliminarli. Un altro browser o un indirizzo diverso possono usare uno spazio di archiviazione separato.
+
+L’app non integra strumenti di analisi o tracciamento e non invia i punteggi a un server. Il gestore del sito riceve le richieste web e può conservare registri degli accessi. **Copia link** scrive negli appunti solo il collegamento di installazione.
+
+Per sapere cosa viene conservato e come eliminarlo, consulta [Privacy e dati locali](PRIVACY.it.md). Per segnalare una vulnerabilità, segui le [istruzioni per le segnalazioni private](SECURITY.it.md).
+
+## Sviluppo
+
+L’app usa HTML, CSS e moduli JavaScript. Disegna i giochi con Canvas, sintetizza gli effetti sonori con Web Audio e salva i dati locali con Web Storage. Cinque manifest per la web app condividono lo stesso identificativo e offrono icone diverse.
+
+| Percorso | Contenuto |
+| --- | --- |
+| [`dist/index.html`](dist/index.html) | Home e impostazioni |
+| [`dist/`](dist/) | Pagine dei sette giochi, motori, grafica, comandi, moduli condivisi e manifest |
+| [`dist/assets/`](dist/assets/) | Immagini, icone e font locali |
+| [`dist/languages/en.json`](dist/languages/en.json) | Traduzioni inglesi che usano come chiavi i testi italiani presenti in HTML e JavaScript |
+| [`art/`](art/) | Sorgenti grafici, generatori delle copertine e generatore del font |
+| [`tests/`](tests/) | Test automatici eseguiti con gli strumenti integrati in Node.js |
+
+### Test
+
+Dalla cartella principale del progetto esegui il comando seguente con Node.js (versione verificata 24).
+
+```sh
+node --test tests/*.test.mjs
+```
+
+I test coprono logica dei giochi, temi, salvataggi e recupero delle partite, record, lingue, audio, impostazioni, privacy, icone e manifest. Per verificare una modifica alle traduzioni esegui solo `node --test tests/language.test.mjs`.
+
+<details>
+<summary><strong>Rigenerare le immagini dei giochi</strong></summary>
+
+L’app include le immagini pronte all’uso. Per rigenerarle, rendi disponibile a Node.js il pacchetto locale `@napi-rs/canvas` ed esegui i comandi che ti interessano dalla cartella principale. I comandi sovrascrivono le immagini generate. Per Blocchi rigenera le cornici prima delle copertine.
+
+```sh
+node art/block-frames.cjs
+node art/block-covers.mjs
+node art/brick-covers.mjs
+node art/bubble-covers.mjs
+node art/maze-covers.mjs
+node art/patrol-covers.mjs
+```
+
+I due temi di Blocchi condividono il campo da 10 × 18. Quelli di Labirinto usano la stessa mappa da 21 × 25. Ognuna delle 303 caselle percorribili ha almeno due uscite anche escludendo il tunnel laterale.
+
+</details>
+
+### Pocket Bits
+
+[**Pocket Bits**](dist/assets/bubble/pocket-bits.ttf) è l’unico font distribuito con TascaBit. Il [generatore Python](art/pocket-bits.py) disegna 38 caratteri a partire da griglie di sette righe. Per rigenerare il file TTF installa `fontTools` (versione verificata 4.61.1) ed esegui `python3 art/pocket-bits.py` dalla cartella principale.
+
+## Come contribuire
+
+Puoi segnalare problemi, correggere traduzioni e proporre nuovi temi o giochi originali. La [guida ai contributi](CONTRIBUTING.it.md) spiega come descrivere un problema, verificare una modifica e inviare una pull request.
+
+## Licenze
+
+Copyright (C) 2026 The TascaBit Authors
+
+TascaBit è software libero. Puoi ridistribuirlo e modificarlo secondo i termini della [GNU General Public License](LICENSE) pubblicata dalla Free Software Foundation, versione 3 o, a tua scelta, qualsiasi versione successiva (`GPL-3.0-or-later`). La licenza copre il codice e le risorse originali, inclusi grafica, animazioni, effetti sonori, generatori grafici, test e documentazione. TascaBit è distribuito senza garanzie nei limiti consentiti dalla legge. L’app include [l’avviso di licenza](dist/NOTICE.txt) e il [testo integrale della GPL](dist/LICENSE.txt).
+
+**Pocket Bits e il suo generatore** mantengono la [licenza MIT](dist/assets/bubble/pocket-bits.LICENSE.txt). Se li ridistribuisci, conserva l’avviso di copyright e il testo della licenza. Il file TTF contiene entrambi anche nei metadati.
+
+La guida [Grafica e suoni](ASSETS.it.md) descrive la provenienza delle singole risorse, gli strumenti usati per crearle e le relative licenze.
+
+## Crediti
+
+Gli autori di TascaBit hanno usato strumenti di intelligenza artificiale come supporto per lo sviluppo, i test e la documentazione.

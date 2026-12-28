@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="guard.js"></script>
+  <script type="module" src="language.mjs"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#110d1b">
+<title>Flipper — TascaBit</title>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
+  <script src="app-icon.js"></script>
+<link rel="stylesheet" href="pinball.css">
+<link rel="stylesheet" href="pinball-themes.css">
+<meta name="apple-mobile-web-app-title" content="TascaBit">
+  <link rel="stylesheet" href="checkpoint.css">
+</head>
+<body>
+<main class="arcade">
+  <header>
+    <a class="key" href="index.html" aria-label="Torna alla scelta dei giochi"><svg viewBox="0 0 24 24"><path d="M4 10 12 3 20 10V21H15V14H9V21H4Z"/></svg></a>
+    <div class="matrix">
+      <canvas id="dmd" width="576" height="76" aria-hidden="true"></canvas>
+      <span class="sr-only">Punti <strong id="score">000000</strong> Record <strong id="best">000000</strong></span>
+    </div>
+    <button class="key" id="sound" aria-label="Audio"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/><path id="muted" d="M16 9L22 15M16 15L22 9"/></svg></button>
+    <button class="key" id="pause" aria-label="Metti in pausa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+  </header>
+  <div class="status">
+    <span id="mission">Accendi MARE per la rampa speciale</span>
+    <span id="lives" aria-label="3 palline rimaste">● ● ●</span>
+  </div>
+  <div class="field" id="field">
+    <canvas id="canvas" tabindex="0" aria-label="Flipper. Tocca i lati per muovere le palette. Puoi usare due dita."></canvas>
+    <div id="overlay" class="overlay ready">
+      <div class="panel">
+        <h1 id="title" hidden></h1>
+        <p id="message" hidden></p>
+        <button id="play" class="primary">Gioca</button>
+        <div class="panel-links">
+          <button id="table-open" aria-label="Tema del Flipper" aria-haspopup="dialog" aria-controls="table-picker">Tema</button>
+          <button id="rules" aria-haspopup="dialog">Regole</button>
+        </div>
+      </div>
+    </div>
+    <dialog id="table-picker" aria-labelledby="table-heading">
+      <div class="picker-heading">
+        <h2 id="table-heading">Tema del Flipper</h2>
+        <button id="table-close" aria-label="Chiudi">×</button>
+      </div>
+      <div id="table-grid" role="group" aria-labelledby="table-heading"></div>
+      <p id="table-status" role="status"></p>
+      <button id="table-done" class="primary">Fine</button>
+    </dialog>
+    <dialog id="help">
+      <h2 id="rules-title">Plunder Tilt</h2>
+      <p>Tieni premuto <b>Lancia</b> o la barra spaziatrice e rilascia per tirare. Un tocco breve dà una spinta media. Mira alla stella in alto al lancio per 750 punti.</p>
+      <p>Tocca i lati del tavolo o usa le frecce della tastiera. Ogni lato muove due palette. Puoi anche tenerle alzate per fermare la pallina.</p>
+      <ul>
+        <li>Raccogli <span id="rules-collect">tre dobloni</span> per <b>300 punti</b> extra.</li>
+        <li>Accendi <span id="rules-code">MARE</span> per <b>1.000 punti</b>, poi imbocca la rampa verde per giocare con due palline.</li>
+        <li>Ogni rampa vale 500 punti. Centra l’altra entro 8 secondi per il <b>jackpot da 2.000</b>.</li>
+      </ul>
+      <p>Premi <b>Scossa</b> o la barra spaziatrice durante il gioco. Tre scosse in 5 secondi fanno scattare il tilt e perdi una vita.</p>
+      <form method="dialog"><button class="primary">Ho capito</button></form>
+    </dialog>
+  </div>
+  <div class="controls">
+    <button class="flipper" id="left" disabled>Sinistra</button>
+    <button id="launch" disabled>Lancia</button>
+    <button class="flipper" id="right" disabled>Destra</button>
+  </div>
+  <footer id="hint">Tre palline · Quattro palette · Due rampe</footer>
+  <div class="sr-only" id="announcement" role="status"></div>
+</main>
+<script type="module" src="pinball.js"></script>
+</body></html>

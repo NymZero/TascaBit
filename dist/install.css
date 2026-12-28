@@ -1,0 +1,14 @@
+@font-face {font-family: "Pocket Bits"; src: url("assets/bubble/pocket-bits.ttf") format("truetype"); font-display: swap}
+:root {background: #0e101c; color: #fbfaf3; font: 16px/1.45 system-ui,sans-serif; color-scheme: dark}
+body {margin: 0}
+main {max-width: 430px; margin: auto; padding: max(28px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom)); text-align: center}
+img {border-radius: 22%; box-shadow: 0 5px 16px #0004}
+h1 {margin: 15px 0 6px; text-transform: uppercase; font: clamp(24px,7vw,34px)/1.2 "Pocket Bits",monospace}
+p {margin: 0; color: #d6d3e6}
+main>p:first-of-type {color: #c3adff}
+section {padding: 20px; margin: 24px 0 16px; border-radius: 18px; text-align: left; background: #1e2133; border: 1px solid #ffffff20}
+h2 {font-size: 18px; margin: 0 0 6px}
+p+h2 {margin-top: 21px; padding-top: 18px; border-top: 1px solid #ffffff20}
+strong {color: #fff}
+.note {font-size: 14px; color: #b6b3cc; text-align: left; padding-inline: 5px}
+a {display: block; border-radius: 14px; background: #c3adff; color: #101117; text-decoration: none; margin-top: 22px; padding: 14px; font-weight: 750}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="guard.js"></script>
+  <script type="module" src="language.mjs"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111411">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TascaBit">
+<meta name="description" content="Bruco, fatto per le tue dita. Scorri, raccogli e supera il tuo record.">
+<title>Bruco — TascaBit</title>
+
+<link rel="stylesheet" href="caterpillar.css">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
+  <script src="app-icon.js"></script>
+  <link rel="stylesheet" href="sound.css">
+  <link rel="stylesheet" href="checkpoint.css">
+</head>
+<body>
+<main class="arcade">
+  <section class="game" aria-label="Gioco Bruco">
+    <header class="toolbar"><a class="caterpillar-home" href="index.html" aria-label="Torna alla scelta dei giochi" title="Scegli un gioco">‹</a><h1>bruco<span>.</span></h1>
+    <div class="scorebar"><div class="scorebox"><span class="label">PUNTI</span><strong id="score">000</strong></div><div class="scorebox record"><span class="label">RECORD</span><strong id="best">000</strong></div><button class="arrows-toggle" id="arrows-toggle" aria-controls="direction-controls" aria-expanded="false" aria-label="Mostra frecce direzionali">Frecce</button><button class="icon-button pause" id="pause" aria-label="Metti in pausa" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></div></header>
+    <div class="board" id="board">
+      <canvas id="canvas" width="600" height="600" aria-label="Campo di gioco. Scorri per guidare il bruco. Puoi attivare i pulsanti direzionali con Frecce."></canvas>
+      <div class="overlay" id="overlay"><div class="overlay-card"><span class="eyebrow" id="eyebrow">UN ALTRO GIRO?</span><h2 id="title">Pronto a<br>crescere?</h2><p id="message">Attraversa i bordi, raccogli i frutti.<br>Attento alla tua coda!</p><div class="play-sound"><button class="primary" id="play">Giochiamo <span aria-hidden="true">↗</span></button><button type="button" id="sound" aria-label="Audio" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button></div></div></div>
+    </div>
+    <div class="board-caption"><span>Scorri sul campo per cambiare direzione</span><span id="status" class="sr-only" role="status" aria-live="polite">Tocca per iniziare</span></div>
+    <div class="controls" id="direction-controls" hidden><div class="dpad" aria-label="Comandi direzionali"><button class="direction up" data-direction="up" aria-label="Su"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button><button class="direction left" data-direction="left" aria-label="Sinistra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><span class="pad-center" aria-hidden="true"></span><button class="direction right" data-direction="right" aria-label="Destra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><button class="direction down" data-direction="down" aria-label="Giù"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button></div></div>
+  </section>
+</main>
+<script type="module" src="caterpillar.js"></script>
+</body>
+</html>

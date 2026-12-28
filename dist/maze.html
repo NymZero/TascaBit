@@ -1,0 +1,45 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="guard.js"></script>
+  <script type="module" src="language.mjs"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020206"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TascaBit"><meta name="description" content="Labirinto. Pilota la navicella di Astro Swerve o sfuggi agli alieni di Goblin Juke.">
+  <title>Labirinto — TascaBit</title>
+  <link rel="preload" href="assets/bubble/pocket-bits.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="maze.css">
+  <link rel="stylesheet" href="brick-themes.css">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
+  <script src="app-icon.js"></script>
+  <link rel="stylesheet" href="sound.css">
+  <link rel="stylesheet" href="checkpoint.css">
+</head><body><main class="arcade">
+<header class="toolbar"><a class="home" href="index.html" aria-label="Torna alla scelta dei giochi">‹</a><h1>Labirinto</h1><button id="arrows" aria-expanded="false" aria-controls="directions">Frecce</button><button type="button" id="sound" aria-label="Audio" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="pause" aria-label="Metti in pausa" data-paused="false" disabled></button></header>
+<div class="sr-only"><div><span>PUNTI</span><strong id="score">000000</strong></div><div><span>RECORD</span><strong id="best">000000</strong></div><div><span>LIVELLO</span><strong id="level">01</strong></div></div>
+<div id="field" class="field"><canvas id="canvas" tabindex="0" aria-label="Scorri nelle quattro direzioni per muoverti. Puoi anticipare le svolte, attivare le frecce oppure usare la tastiera."></canvas>
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <span class="eyebrow" id="eyebrow">LABIRINTO</span>
+      <h2 id="title">Astro Swerve</h2>
+      <canvas id="cast" width="256" height="56" aria-hidden="true"></canvas>
+      <p id="message"></p>
+      <div class="actions">
+        <button class="primary" id="play">Gioca</button>
+        <button id="maze-open" aria-label="Tema di Labirinto" aria-haspopup="dialog" aria-controls="maze-picker">Tema</button>
+      </div>
+      <p class="rule" id="rule"></p>
+    </div>
+  </div>
+</div>
+<div id="directions" class="directions" hidden aria-label="Comandi direzionali"><button data-dir="left" aria-label="Sinistra">←</button><button data-dir="up" aria-label="Su">↑</button><button data-dir="down" aria-label="Giù">↓</button><button data-dir="right" aria-label="Destra">→</button></div>
+<footer><span id="hint">Scorri per girare, anche prima dell’incrocio.</span><span id="lives" class="sr-only">3 vite</span></footer><div id="announcement" class="sr-only" aria-live="polite" role="status"></div>
+</main>
+<dialog id="maze-picker" aria-labelledby="maze-heading">
+  <div class="maze-heading">
+    <h2 id="maze-heading">Tema di Labirinto</h2>
+    <button id="maze-close" aria-label="Chiudi">×</button>
+  </div>
+  <div id="maze-grid" role="group" aria-labelledby="maze-heading"></div>
+  <p id="maze-status" role="status"></p>
+  <button id="maze-done" class="primary">Fine</button>
+</dialog>
+<script type="module" src="maze.js"></script></body></html>

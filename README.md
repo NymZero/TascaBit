@@ -1,0 +1,182 @@
+<p align="center"><img src="dist/assets/icons/arcade-cabinet-v1-48.png" width="22" alt=""> &nbsp; <strong>English</strong> · <a href="README.it.md">Italiano</a></p>
+
+# <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
+
+<p align="center"><strong>Seven games. One arcade in your pocket.</strong></p>
+
+TascaBit is a free, open source collection of arcade games for your browser. Play a quick round with one thumb, try a different pinball table or pick up a saved game. No account, ads or in-app purchases.
+
+<p align="center">
+  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="29.97%" alt="Italian Mini arcade home screen showing all seven games, Sonar Squad in Patrol and pause badges for saved games"></a>
+  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="30.56%" alt="Rex Rebound pinball table with a dinosaur, two ramps and the Play button"></a>
+  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="33.44%" alt="Customize menu in Italian with Mini arcade selected from four home screen layouts"></a>
+</p>
+<p align="center"><em>Mini arcade &nbsp;·&nbsp; Rex Rebound &nbsp;·&nbsp; Customize</em></p>
+
+[Play locally](#play-locally) · [Games and controls](#games-and-controls) · [Gallery](#make-it-yours) · [Add to Home Screen](#add-to-home-screen) · [Privacy](#privacy-and-saves) · [Changelog](CHANGELOG.md) · [Development](#development) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Licenses](#licenses)
+
+## Play locally
+
+Download and extract the project or clone the repository. From the project root, run this command with Python 3.7 or later.
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
+```
+
+Open [TascaBit on this computer](http://127.0.0.1:8765/) and choose a game. Keep the terminal open while you play. Press `Ctrl+C` in the terminal to stop the server.
+
+This command makes [`dist/`](dist/) available only on your computer. Opening `index.html` directly from disk can prevent the browser from loading JavaScript modules and translations. The app needs no build step, backend or database.
+
+## Games and controls
+
+On the TascaBit home screen, tap a cover to open a game. Six games offer **14 themes** between them. Each game keeps one high score across its themes. Caterpillar has a fixed look.
+
+| Game | How to play | Themes |
+| --- | --- | --- |
+| <a href="dist/assets/home/patrol.webp"><img src="dist/assets/home/patrol.webp" width="116" alt="Cover for Patrol"></a><br>**Patrol** | Hold and drag to move and fire. Clear each wave before it reaches you. | Canyon Cadets · Sonar Squad |
+| <a href="dist/assets/home/maze.webp"><img src="dist/assets/home/maze.webp" width="116" alt="Cover for Maze"></a><br>**Maze** | Swipe before a junction to queue a turn. Collect dots and grab a star to turn the tables on your pursuers. | Astro Swerve · Goblin Juke |
+| <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="116" alt="Cover for Pinball"></a><br>**Pinball** | Hold **Launch** and release. Tap either side to work its pair of flippers and light the targets. | Temple Prowl · Rex Rebound · Plunder Tilt · Nitro Sundown |
+| <a href="dist/assets/home/blocks.webp"><img src="dist/assets/home/blocks.webp" width="116" alt="Cover for Blocks"></a><br>**Blocks** | Drag a piece sideways, tap to rotate and swipe down to speed up its fall. Fill a row to clear it. | Porto Blu · Brass Lift |
+| <a href="dist/assets/home/bricks.webp"><img src="dist/assets/home/bricks.webp" width="116" alt="Cover for Bricks"></a><br>**Bricks** | Tap and release to launch. Drag the paddle and use its edges to angle the ball towards the last bricks. | Quasar Dock · Pagoda Splash |
+| <a href="dist/assets/home/bubble.webp"><img src="dist/assets/home/bubble.webp" width="116" alt="Cover for Bubbles"></a><br>**Bubbles** | Drag to aim and release to shoot. Bank shots off the walls to reach clusters of the same colour. | Bumble Blips · Moon Fair |
+| <a href="dist/assets/home/caterpillar.webp"><img src="dist/assets/home/caterpillar.webp" width="116" alt="Cover for Caterpillar"></a><br>**Caterpillar** | Swipe to collect food and avoid your tail. Cross an edge to reappear on the opposite side. | Fixed design |
+
+<details>
+<summary><strong>Keyboard controls</strong></summary>
+
+Start a game and give the play area focus. To pause, press `Esc` or use the on-screen pause button. Some shortcuts depend on which element has keyboard focus. In Caterpillar, `Esc` won’t pause the game while a button has focus.
+
+| Game | Keys |
+| --- | --- |
+| Patrol | `←` `→` move, `Space` fires |
+| Maze and Caterpillar | Arrow keys or `W` `A` `S` `D` steer |
+| Pinball | `←` `→` or `A` `D` operate the flippers. Hold and release `Space` to launch, then press it to nudge the table |
+| Blocks | `←` `→` move, `↓` speeds up the fall, `↑` or `X` rotates clockwise, `Z` rotates counterclockwise, `Space` drops the piece |
+| Bricks | `←` `→` or `A` `D` move the paddle, `Space` launches |
+| Bubbles | `←` `→` aim, `Space` shoots |
+
+</details>
+
+## Make it yours
+
+Open **Theme** on the home screen and select a game to change its artwork. In Maze and Caterpillar, tap **Arrows** if you prefer direction buttons to swipes.
+
+<details>
+<summary><strong>Compare all 14 game themes</strong></summary>
+
+These are the previews from the theme picker and the covers of the four pinball tables. Select an image to see it at full size.
+
+| Game | Theme | Theme |
+| --- | :---: | :---: |
+| Patrol | <a href="dist/assets/home/canyon-cadets-preview.webp"><img src="dist/assets/home/canyon-cadets-preview.webp" width="160" alt="A biplane over the canyon at sunset"></a><br>**Canyon Cadets** | <a href="dist/assets/home/sonar-squad-preview.webp"><img src="dist/assets/home/sonar-squad-preview.webp" width="160" alt="A submarine among the corals"></a><br>**Sonar Squad** |
+| Maze | <a href="dist/assets/home/astro-swerve-preview.webp"><img src="dist/assets/home/astro-swerve-preview.webp" width="160" alt="A yellow spacecraft in a blue maze"></a><br>**Astro Swerve** | <a href="dist/assets/home/goblin-juke-preview.webp"><img src="dist/assets/home/goblin-juke-preview.webp" width="160" alt="A green goblin in a purple maze"></a><br>**Goblin Juke** |
+| Pinball | <a href="dist/assets/home/temple-prowl.webp"><img src="dist/assets/home/temple-prowl.webp" width="216" alt="Golden feline mask and green bumpers"></a><br>**Temple Prowl** | <a href="dist/assets/home/rex-rebound.webp"><img src="dist/assets/home/rex-rebound.webp" width="216" alt="Red dinosaur and fiery targets"></a><br>**Rex Rebound** |
+| Pinball | <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="216" alt="Pirate skull and blue bumpers"></a><br>**Plunder Tilt** | <a href="dist/assets/home/nitro-sundown.webp"><img src="dist/assets/home/nitro-sundown.webp" width="216" alt="Sports car against a pink sunset"></a><br>**Nitro Sundown** |
+| Blocks | <a href="dist/assets/home/porto-blu-preview.webp"><img src="dist/assets/home/porto-blu-preview.webp" width="160" alt="Colourful blocks by a coastal village"></a><br>**Porto Blu** | <a href="dist/assets/home/brass-lift-preview.webp"><img src="dist/assets/home/brass-lift-preview.webp" width="160" alt="Metal blocks in a brass lift shaft"></a><br>**Brass Lift** |
+| Bricks | <a href="dist/assets/home/quasar-dock-preview.webp"><img src="dist/assets/home/quasar-dock-preview.webp" width="160" alt="Rows of bricks above a space station"></a><br>**Quasar Dock** | <a href="dist/assets/home/pagoda-splash-preview.webp"><img src="dist/assets/home/pagoda-splash-preview.webp" width="160" alt="A pagoda by a waterfall at sunset"></a><br>**Pagoda Splash** |
+| Bubbles | <a href="dist/assets/home/bumble-blips-preview.webp"><img src="dist/assets/home/bumble-blips-preview.webp" width="160" alt="A bee under a canopy of bubbles"></a><br>**Bumble Blips** | <a href="dist/assets/home/moon-fair-preview.webp"><img src="dist/assets/home/moon-fair-preview.webp" width="160" alt="Bubbles over a moonlit funfair"></a><br>**Moon Fair** |
+
+</details>
+
+For the home screen, choose a layout under **Theme**. You can browse large cards or a pixel art grid, compare high scores or put your last game first.
+
+| Classic | Mini arcade | Best | Last played |
+| :---: | :---: | :---: | :---: |
+| <a href="dist/assets/home/classic.webp"><img src="dist/assets/home/classic.webp" width="146" alt="Large game cards in a single column"></a> | <a href="dist/assets/home/mini.webp"><img src="dist/assets/home/mini.webp" width="146" alt="Grid of pixel art covers"></a> | <a href="dist/assets/home/records.webp"><img src="dist/assets/home/records.webp" width="146" alt="High scores beside each game on a light background"></a> | <a href="dist/assets/home/recent.webp"><img src="dist/assets/home/recent.webp" width="146" alt="The last game played above the list"></a> |
+
+- **Language** — Under **Settings → Language**, choose **English**, **Italiano** or **Automatic**. Automatic uses Italian when the browser’s primary language is Italian and English otherwise.
+- **Sound** — **Settings → Sound effects** controls all seven games. The speaker button in each game changes the same setting.
+
+## Add to Home Screen
+
+Open TascaBit in your phone’s browser using a web address the phone can reach. The local address above only works on the computer running the server.
+
+Choose an icon in **Settings → App icon**. Tap **How to add it to your Home Screen** to open the page for that icon.
+
+| Joystick | Gamepad | Cabinet | Pocket Heart | Neon |
+| :---: | :---: | :---: | :---: | :---: |
+| <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="96" alt="Red joystick on yellow"></a> | <a href="dist/assets/icons/gamepad-180.png"><img src="dist/assets/icons/gamepad-180.png" width="96" alt="Purple pixel art controller"></a> | <a href="dist/assets/icons/cabinato-180.png"><img src="dist/assets/icons/cabinato-180.png" width="96" alt="Turquoise arcade cabinet"></a> | <a href="dist/assets/icons/heart-180.png"><img src="dist/assets/icons/heart-180.png" width="96" alt="Pixel heart in a blue pocket"></a> | <a href="dist/assets/icons/arcade-cabinet-v1-180.png"><img src="dist/assets/icons/arcade-cabinet-v1-180.png" width="96" alt="Glowing green arcade cabinet"></a> |
+
+- **iPhone and iPad** — In Safari, tap **Share → Add to Home Screen**. Enable **Open as Web App** if available, check the icon and tap **Add**.
+- **Android** — In Chrome, open **⋮** and choose **Add to Home screen** or **Install app**. Confirm the installation or create a shortcut if that is the only option.
+
+**To change the icon from the installed app**, open **Settings → App icon**, choose a new icon and tap **Copy link**. Paste the link into the address bar in Safari or Chrome, open it and follow the steps above. Before removing the old shortcut, open the new one and check that the icon is correct and your saved games are available.
+
+Menu labels and installation options vary by browser. Changing the icon may leave existing shortcuts unchanged. Adding a shortcut does not guarantee offline play.
+
+## Privacy and saves
+
+TascaBit saves progress automatically during play, on pause and when leaving a game. On the home screen, a small circle with two vertical bars on a game’s cover or icon marks a **Game in progress**. Reopen that game and choose **Resume game**. Choosing **New game** asks for confirmation before replacing your progress.
+
+High scores, saves and preferences stay in your browser profile for the current site. Other people using that profile can see them. There is no cloud sync. When the browser blocks persistent storage, some data may last only until you close the tab.
+
+Under **Settings → Privacy and data** you can reset high scores, reset preferences, delete saved games and backups, or clear all app data.
+
+> **Clearing site data deletes your local progress.** Uninstalling the web app may also remove it. A different browser or site address can have separate storage.
+
+The app includes no analytics or trackers and never sends scores to a server. The hosting provider handles web requests and may keep access logs. **Copy link** writes only the installation link to the clipboard.
+
+See [Privacy and local data](PRIVACY.md) for what is stored and how to erase it. To report a vulnerability, follow the [private reporting instructions](SECURITY.md).
+
+## Development
+
+The app uses HTML, CSS and JavaScript modules. It draws the games with Canvas, synthesises sound effects with Web Audio and stores local data with Web Storage. Five web app manifests share the same app ID and offer different icons.
+
+| Path | Contents |
+| --- | --- |
+| [`dist/index.html`](dist/index.html) | Home screen and settings |
+| [`dist/`](dist/) | Seven game pages, engines, rendering, controls, shared modules and manifests |
+| [`dist/assets/`](dist/assets/) | Local artwork, icons and font |
+| [`dist/languages/en.json`](dist/languages/en.json) | English translations keyed by the Italian text in HTML and JavaScript |
+| [`art/`](art/) | Artwork sources, cover generators and the font generator |
+| [`tests/`](tests/) | Automated tests using the built-in Node.js test runner |
+
+### Tests
+
+From the project root, run the following command with Node.js (tested with version 24).
+
+```sh
+node --test tests/*.test.mjs
+```
+
+The tests cover game logic, themes, saves and recovery, high scores, languages, audio, settings, privacy, icons and manifests. To check a translation change on its own, run `node --test tests/language.test.mjs`.
+
+<details>
+<summary><strong>Regenerating game artwork</strong></summary>
+
+The app includes the finished images. To rebuild them, make `@napi-rs/canvas` available locally to Node.js and run the relevant commands from the project root. They overwrite generated artwork. For Blocks, rebuild the frames before the covers.
+
+```sh
+node art/block-frames.cjs
+node art/block-covers.mjs
+node art/brick-covers.mjs
+node art/bubble-covers.mjs
+node art/maze-covers.mjs
+node art/patrol-covers.mjs
+```
+
+Both Blocks themes use the same 10 × 18 board. Both Maze themes use the same 21 × 25 map. Its 303 walkable squares each have at least two exits even without the side tunnel.
+
+</details>
+
+### Pocket Bits
+
+[**Pocket Bits**](dist/assets/bubble/pocket-bits.ttf) is the only font bundled with TascaBit. Its [Python generator](art/pocket-bits.py) draws 38 characters from seven-row patterns. To regenerate the TTF, install `fontTools` (tested with 4.61.1) and run `python3 art/pocket-bits.py` from the project root.
+
+## Contributing
+
+Bug reports, translation fixes, new themes and original games are welcome. The [contributing guide](CONTRIBUTING.md) explains how to report a bug, test a change and submit a pull request.
+
+## Licenses
+
+Copyright (C) 2026 The TascaBit Authors
+
+TascaBit is free software. You may redistribute and modify it under the [GNU General Public License](LICENSE) as published by the Free Software Foundation, version 3 or, at your option, any later version (`GPL-3.0-or-later`). This covers the original code, graphics, animations, sound effects, artwork generators, tests and documentation. TascaBit comes without warranty to the extent permitted by law. The app includes the [license notice](dist/NOTICE.txt) and [full GPL text](dist/LICENSE.txt).
+
+**Pocket Bits and its generator** are separately licensed under the [MIT License](dist/assets/bubble/pocket-bits.LICENSE.txt). Keep their copyright and permission notices when redistributing them. The TTF also embeds both notices.
+
+See [Artwork and sound](ASSETS.md) for the sources, creation tools and licenses of individual assets.
+
+## Credits
+
+The TascaBit Authors used AI tools to help with development, testing and documentation.

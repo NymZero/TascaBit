@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="it" data-theme="mini">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="guard.js"></script>
+  <script type="module" src="language.mjs"></script>
+  <script type="module" src="saved-home.mjs"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e101c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TascaBit">
+  <meta name="description" content="Sette classici da giocare con il touch. Scegli il tema di TascaBit e supera i tuoi record.">
+  <title>TascaBit</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
+  <script src="app-icon.js"></script>
+  <link rel="stylesheet" href="arcade.css">
+  <script src="arcade.js"></script>
+  <link rel="stylesheet" href="pinball-themes.css">
+  <link rel="stylesheet" href="brick-themes.css">
+  <script type="module" src="maze-home.mjs"></script>
+  <script type="module" src="bubble-home.mjs"></script>
+  <script type="module" src="patrol-home.mjs"></script>
+  <script type="module" src="block-home.mjs"></script>
+  <script type="module" src="brick-home.mjs"></script>
+  <script type="module" src="pinball-home.mjs"></script>
+  <script type="module" src="privacy.mjs"></script>
+  <script type="module" src="settings.mjs"></script>
+  <script type="module" src="sound.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pad" viewBox="0 0 14 8"><path fill="currentColor" fill-rule="evenodd" d="M2 0h10v1h1v1h1v6h-3V7h-1V6H9V5H5v1H4v1H3v1H0V2h1V1h1ZM3 2v1H2v1h1v1h1V4h1V3H4V2Zm7 0v1h1V2ZM8 3v1h1V3Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 7 6"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1Z"/></symbol>
+    <symbol id="cup" viewBox="0 0 11 8"><path fill="currentColor" fill-rule="evenodd" d="M2 0h7v1h2v3h-1v1H7v1H6v1h2v1H3V7h2V6H4V5H1V4H0V1h2ZM1 2v1h1v1h1V3H2V2Zm9 0H9v1H8v1h1V3h1Z"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <h1><svg aria-hidden="true"><use href="#pad"/></svg><span translate="no">Tasca<em>Bit</em></span></h1>
+      <span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+      <button id="theme" aria-label="Tema, icona, flipper, mattoni, blocchi, pattuglia, bolle, labirinto e privacy" hidden aria-haspopup="dialog" aria-controls="picker">
+        <img id="icon-preview" width="23" height="23" alt="" src="assets/icons/arcade-cabinet-v1-48.png">Tema
+      </button>
+      <button id="settings" hidden aria-label="Impostazioni" title="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon">
+          <path d="M10 2h4l.6 2.6 2.1 1.2 2.6-.7 2 3.5-2 2v2.8l2 2-2 3.5-2.6-.7-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.6.7-2-3.5 2-2v-2.8l-2-2 2-3.5 2.6.7 2.1-1.2Z"/>
+          <circle cx="12" cy="12" r="3.3"/>
+        </svg>
+      </button>
+    </header>
+    <div class="intro">
+      <span class="ask">A cosa <br>giochiamo<em>?</em></span>
+      <span class="choose">Scegli un gioco</span>
+      <span class="count">07 giochi</span>
+      <span class="heading">I tuoi giochi</span>
+      <span class="heading"><svg aria-hidden="true"><use href="#cup"/></svg>Record</span>
+    </div>
+    <nav aria-label="Scegli un gioco">
+      <a href="patrol.html" class="game patrol" data-game="patrol">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 007</span>
+        <span class="name">Pattuglia</span>
+        <span class="description">Canyon Cadets</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="maze.html" class="game maze" data-game="maze">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 006</span>
+        <span class="name">Labirinto</span>
+        <span class="description">Astro Swerve</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="pinball.html" class="game pinball" data-game="pinball">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 005</span>
+        <span class="name">Flipper</span>
+        <span class="description">Plunder Tilt</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="blocks.html" class="game blocks" data-game="blocks">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 004</span>
+        <span class="name">Blocchi</span>
+        <span class="description">Porto Blu</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="bricks.html" class="game bricks" data-game="bricks">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 003</span>
+        <span class="name">Mattoni</span>
+        <span class="description">Quasar Dock</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="bubble.html" class="game bubble" data-game="bubble">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 002</span>
+        <span class="name">Bolle</span>
+        <span class="description">Bumble Blips</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="caterpillar.html" class="game caterpillar" data-game="caterpillar">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 001</span>
+        <span class="name">Bruco</span>
+        <span class="description">Occhio alla coda</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+    </nav>
+    <footer>Una piccola pausa, a portata di dito.</footer>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form method="dialog">
+      <h2 id="picker-title">Personalizza</h2>
+      <button class="close" aria-label="Chiudi">×</button>
+    </form>
+    <div class="sections" role="group" aria-label="Personalizzazione">
+      <button id="theme-section" aria-pressed="true" aria-controls="themes">Tema</button>
+      <button id="icon-section" aria-pressed="false" aria-controls="icons">Icona</button>
+      <button id="privacy-section" aria-pressed="false" aria-controls="privacy">Privacy</button>
+      <button id="table-section" aria-pressed="false" aria-controls="tables">Flipper</button>
+      <button id="brick-section" aria-pressed="false" aria-controls="brick-themes">Mattoni</button>
+      <button id="block-section" aria-pressed="false" aria-controls="block-themes">Blocchi</button>
+      <button id="patrol-section" aria-pressed="false" aria-controls="patrol-themes">Pattuglia</button>
+      <button id="bubble-section" aria-pressed="false" aria-controls="bubble-themes">Bolle</button>
+      <button id="maze-section" aria-pressed="false" aria-controls="maze-themes">Labirinto</button>
+    </div>
+    <div id="themes">
+      <div class="options">
+        <button data-choice="classic">
+          <span class="sample" aria-hidden="true"></span>
+          <span><strong>Classica</strong>Schede grandi con un’immagine per gioco</span>
+        </button>
+        <button data-choice="mini">
+          <span class="sample" aria-hidden="true"></span>
+          <span><strong>Mini arcade</strong>Una griglia di copertine in pixel art</span>
+        </button>
+        <button data-choice="records">
+          <span class="sample" aria-hidden="true"></span>
+          <span><strong>Record</strong>Sfondo chiaro e punteggi a confronto</span>
+        </button>
+        <button data-choice="recent">
+          <span class="sample" aria-hidden="true"></span>
+          <span><strong>Ultima partita</strong>L’ultimo gioco aperto in primo piano</span>
+        </button>
+      </div>
+      <p id="storage-hint">La scelta si salva in questo browser.</p>
+    </div>
+    <div id="icons" hidden>
+      <div class="icon-grid" role="group" aria-label="Icona di TascaBit">
+        <button data-icon="joystick" aria-pressed="false">
+          <img width="68" height="68" src="assets/icons/joystick-180.png" alt="" loading="lazy">Joystick
+        </button>
+        <button data-icon="gamepad" aria-pressed="false">
+          <img width="68" height="68" src="assets/icons/gamepad-180.png" alt="" loading="lazy">Gamepad
+        </button>
+        <button data-icon="cabinato" aria-pressed="false">
+          <img width="68" height="68" src="assets/icons/cabinato-180.png" alt="" loading="lazy">Cabinato
+        </button>
+        <button data-icon="heart" aria-pressed="false">
+          <img width="68" height="68" src="assets/icons/heart-180.png" alt="" loading="lazy">Pocket Heart
+        </button>
+        <button data-icon="arcade-cabinet-v1" aria-pressed="false">
+          <img width="68" height="68" src="assets/icons/arcade-cabinet-v1-180.png" alt="" loading="lazy">Neon
+        </button>
+      </div>
+      <p class="icon-note" id="icon-status" role="status"></p>
+      <p class="icon-note">L’icona scelta vale per i nuovi collegamenti. Quella già sulla schermata Home potrebbe restare invariata.</p>
+      <a id="install" href="installa-arcade-cabinet-v1.html">Come aggiungerla alla Home</a>
+      <div id="standalone-help" hidden>
+        <p class="icon-note">Apri questo link in Safari o Chrome per aggiungere l’icona alla Home.</p>
+        <button id="copy-install">Copia link</button>
+        <input id="install-url" aria-label="Link per il browser" readonly hidden>
+      </div>
+    </div>
+    <div id="tables" hidden>
+      <div id="table-grid" role="group" aria-label="Tema del Flipper"></div>
+      <p id="table-status" role="status"></p>
+    </div>
+    <div id="brick-themes" hidden>
+      <div id="brick-grid" role="group" aria-label="Tema di Mattoni"></div>
+      <p id="brick-status" role="status"></p>
+    </div>
+    <div id="block-themes" hidden>
+      <div id="block-grid" role="group" aria-label="Tema di Blocchi"></div>
+      <p id="block-status" role="status"></p>
+    </div>
+    <div id="patrol-themes" hidden>
+      <div id="patrol-grid" role="group" aria-label="Tema di Pattuglia"></div>
+      <p id="patrol-status" role="status"></p>
+    </div>
+    <div id="bubble-themes" hidden>
+      <div id="bubble-grid" role="group" aria-label="Tema di Bolle"></div>
+      <p id="bubble-status" role="status"></p>
+    </div>
+    <div id="maze-themes" hidden>
+      <div id="maze-grid" role="group" aria-label="Tema di Labirinto"></div>
+      <p id="maze-status" role="status"></p>
+    </div>
+    <div id="privacy" hidden>
+      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per frecce e audio. Ricorda anche se hai già visto la guida iniziale. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
+      <p>L’app non invia i punteggi e non usa pubblicità o tracciatori. Il servizio che ospita il sito gestisce le richieste e gli accessi. «Copia link» scrive solo il link di installazione negli appunti.</p>
+      <p>Se cancelli i dati del sito, perdi record, partite in sospeso e preferenze. I dati non passano a un altro browser o dominio. Le icone già installate possono restare invariate.</p>
+      <button id="reset-records">Azzera i record</button>
+      <button id="reset-settings">Ripristina le preferenze</button>
+      <button type="button" id="delete-saves">Elimina partite salvate</button>
+      <button type="button" id="delete-all">Cancella tutti i dati dell’app</button>
+      <p id="privacy-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="settings-menu" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <button id="settings-back" aria-label="Torna alle impostazioni" hidden>
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <h2 id="settings-title" tabindex="-1">Impostazioni</h2>
+      <button id="settings-close" class="close" aria-label="Chiudi">×</button>
+    </div>
+    <div id="settings-list">
+      <label class="language-choice" for="language">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        <span>Lingua</span>
+        <select id="language" aria-describedby="language-help">
+          <option value="auto">Automatica</option>
+          <option value="it" lang="it" translate="no">Italiano</option>
+          <option value="en" lang="en" translate="no">English</option>
+        </select>
+      </label>
+      <span class="sr-only" id="language-help">La lingua automatica segue il dispositivo.</span>
+      <p role="status" id="language-status"></p>
+      <button type="button" id="sound-setting" role="switch" aria-checked="true" aria-labelledby="sound-label" aria-describedby="sound-detail">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l6-5v16l-6-5H3z"/>
+          <path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/>
+          <path class="mute" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+        <span><strong id="sound-label">Effetti sonori</strong><span id="sound-detail">Per tutti i giochi</span></span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button id="open-guide" aria-controls="install-guide">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3m-4 7h2"/></svg>
+        <span><strong>Aggiungi alla Home</strong>Guida per iPhone e Android</span>
+      </button>
+      <button id="settings-icon" aria-haspopup="dialog" aria-controls="picker">
+        <img id="settings-preview" alt="" width="34" height="34" src="assets/icons/arcade-cabinet-v1-180.png">
+        <span><strong>Icona dell’app</strong>Scegli l’icona per la Home</span>
+      </button>
+      <button id="settings-privacy" aria-haspopup="dialog" aria-controls="picker">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.5 11 2.5 2.5 4.5-5"/></svg>
+        <span><strong>Privacy e dati</strong>Gestisci record, partite e preferenze</span>
+      </button>
+    </div>
+    <div id="install-guide" hidden>
+      <div class="guide-brand">
+        <img id="guide-icon" width="54" height="54" alt="" src="assets/icons/arcade-cabinet-v1-180.png">
+        <div><strong translate="no">TascaBit</strong><p>Apri i giochi con un tocco.</p></div>
+      </div>
+      <div class="platforms" role="group" aria-label="Scegli il dispositivo">
+        <button id="guide-ios" aria-pressed="true" aria-controls="steps-ios">iPhone e iPad</button>
+        <button id="guide-android" aria-pressed="false" aria-controls="steps-android">Android</button>
+      </div>
+      <ol id="steps-ios" class="guide-steps">
+        <li>Apri questa pagina in <strong>Safari</strong>. Tocca
+          <svg class="line-icon share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H4v13h16V9h-4M12 15V2m-4 4 4-4 4 4"/></svg>
+          <strong>Condividi</strong>. Se non lo vedi, apri il menu <strong>Altro (…)</strong>.</li>
+        <li>Scorri e scegli <strong>Aggiungi alla schermata Home</strong>.</li>
+        <li>Se disponibile, attiva <strong>Apri come app web</strong>. Tocca <strong>Aggiungi</strong>.</li>
+      </ol>
+      <ol id="steps-android" class="guide-steps" hidden>
+        <li>Apri questa pagina in <strong>Chrome</strong> e tocca il menu <strong>Altro (⋮)</strong>.</li>
+        <li>Scegli <strong>Installa e crea scorciatoia</strong> oppure <strong>Aggiungi a schermata Home</strong>.</li>
+        <li>Tocca <strong>Installa</strong> o <strong>Installa app</strong> e conferma. Se vedi solo <strong>Crea scorciatoia</strong>, sceglila e tocca <strong>Aggiungi</strong>.</li>
+      </ol>
+      <p id="guide-hint">Ritrovi la guida in <strong>Impostazioni</strong>, accanto a Tema.</p>
+      <button id="guide-done">Ho capito</button>
+    </div>
+  </dialog>
+  <span class="sr-only" role="status" id="status"></span>
+</body>
+</html>

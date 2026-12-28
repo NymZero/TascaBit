@@ -1,0 +1,25 @@
+#sound {display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+#sound svg {
+  display:block;width:22px;height:22px;fill:none;stroke:currentColor;
+  stroke-linejoin:round;stroke-linecap:round;stroke-width:2;pointer-events:none
+}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves {display:none}
+#sound[aria-pressed=false] svg {opacity:.72}
+.sound-keys {display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+/* Draw the controls independently of the device font and the translated label. */
+#pause[data-paused] {display:grid;place-items:center;padding:0}
+#pause[data-paused]::before {
+  content:"";box-sizing:content-box;width:6px;height:16px;
+  border-inline:4px solid currentColor
+}
+#pause[data-paused="true"]::before {
+  width:0;height:0;margin-left:4px;
+  border:9px solid transparent;border-left:14px solid currentColor;border-right:0
+}
+.play-sound {display:flex;align-items:center;justify-content:center;gap:10px}
+.play-sound #sound {width:44px;height:44px;border:2px solid currentColor}
+.overlay-card .play-sound #play {margin:0}
+.overlay-card #sound {height:50px;width:50px;border-radius:8px;color:var(--lime);background:var(--bg);border-width:1px}
+.panel .play-sound {width:88%}
+.panel .play-sound #play {flex:1;min-width:0;width:auto;overflow-wrap:anywhere}
+.panel .play-sound #sound {color:var(--accent);background:var(--panel)}

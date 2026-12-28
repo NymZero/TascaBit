@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280 58" width="1120" height="232" role="img" aria-labelledby="name">
+  <title id="name">TascaBit</title>
+  <!-- Pocket Bits lettering, Canyon Cadets plane and the home screen hearts. -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0e101c"/>
+      <stop offset=".45" stop-color="#211846"/>
+      <stop offset=".78" stop-color="#672054"/>
+      <stop offset="1" stop-color="#e15746"/>
+    </linearGradient>
+    <path id="heart" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1Z"/>
+    <path id="star" d="M2 0h1v2h2v1H3v2H2V3H0V2h2Z"/>
+    <path id="tasca" d="M0 0h6v1H0ZM9 0h2v1H9ZM15 0h5v1H15ZM22 0h4v1H22ZM30 0h2v1H30ZM2 1h2v1H2ZM8 1h4v1H8ZM14 1h2v1H14ZM21 1h2v1H21ZM25 1h2v1H25ZM29 1h4v1H29ZM2 2h2v1H2ZM7 2h2v1H7ZM11 2h2v1H11ZM14 2h2v1H14ZM21 2h2v1H21ZM28 2h2v1H28ZM32 2h2v1H32ZM2 3h2v1H2ZM7 3h2v1H7ZM11 3h2v1H11ZM15 3h4v1H15ZM21 3h2v1H21ZM28 3h2v1H28ZM32 3h2v1H32ZM2 4h2v1H2ZM7 4h6v1H7ZM18 4h2v1H18ZM21 4h2v1H21ZM28 4h6v1H28ZM2 5h2v1H2ZM7 5h2v1H7ZM11 5h2v1H11ZM18 5h2v1H18ZM21 5h2v1H21ZM25 5h2v1H25ZM28 5h2v1H28ZM32 5h2v1H32ZM2 6h2v1H2ZM7 6h2v1H7ZM11 6h2v1H11ZM14 6h5v1H14ZM22 6h4v1H22ZM28 6h2v1H28ZM32 6h2v1H32Z"/>
+    <path id="bit" d="M0 0h5v1H0ZM7 0h4v1H7ZM13 0h6v1H13ZM0 1h2v1H0ZM4 1h2v1H4ZM8 1h2v1H8ZM15 1h2v1H15ZM0 2h2v1H0ZM4 2h2v1H4ZM8 2h2v1H8ZM15 2h2v1H15ZM0 3h5v1H0ZM8 3h2v1H8ZM15 3h2v1H15ZM0 4h2v1H0ZM4 4h2v1H4ZM8 4h2v1H8ZM15 4h2v1H15ZM0 5h2v1H0ZM4 5h2v1H4ZM8 5h2v1H8ZM15 5h2v1H15ZM0 6h5v1H0ZM7 6h4v1H7ZM15 6h2v1H15Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H280V58H0Z"/>
+  <g shape-rendering="crispEdges">
+    <g fill="#c3adff">
+      <path d="M7 7h1v1h-1ZM27 12h1v1h-1ZM39 5h1v1h-1ZM52 21h1v1h-1ZM62 8h1v1h-1ZM80 11h1v1h-1ZM97 5h1v1h-1ZM118 9h1v1h-1ZM137 4h1v1h-1ZM150 11h1v1h-1ZM174 6h1v1h-1ZM183 8h1v1h-1ZM208 5h1v1h-1ZM219 16h1v1h-1ZM232 8h1v1h-1ZM252 11h1v1h-1ZM266 6h1v1h-1ZM274 22h1v1h-1ZM11 27h1v1h-1ZM44 32h1v1h-1ZM51 13h1v1h-1ZM205 36h1v1h-1ZM74 34h1v1h-1ZM93 39h1v1h-1ZM190 41h1v1h-1ZM213 26h1v1h-1ZM260 16h1v1h-1Z"/>
+      <use xlink:href="#star" x="13" y="13"/>
+      <use xlink:href="#star" x="199" y="8"/>
+    </g>
+    <g fill="#ffda76">
+      <use xlink:href="#star" x="68" y="22"/>
+      <use xlink:href="#star" x="267" y="14"/>
+      <use xlink:href="#star" x="105" y="7"/>
+    </g>
+    <!-- Sunset -->
+    <path fill="#ffdc79" d="M237 18h10v1h3v1h2v2h2v2h2v2h1v2h-30v-2h1v-2h2v-2h2v-2h2v-1h3Z"/>
+    <path fill="#ff9a42" d="M227 28h30v2h1v4h-32v-4h1Z"/>
+    <path fill="#ff7046" d="M226 35h32v3h-32ZM227 39h30v2h-30ZM228 43h28v2h-28Z"/>
+    <path fill="#ff8088" opacity=".45" d="M211 31h9v-1h5v1h7v1h-21ZM251 26h8v-1h6v1h8v1h-22ZM10 34h17v1H10ZM37 39h16v1H37Z"/>
+    <!-- Canyon -->
+    <path fill="#502052" d="M0 39h10v2h8v2h9v2h12v-2h6v-2h7v-2h7v3h5v2h7v2h7v2h15v-1h6v-2h3v-1h5v2h5v2h5v2h36v-2h8v-2h7v-2h9v2h5v1h7v-2h8v-2h6v-2h9v-3h4v-2h6v3h4v2h6v2h4v2h7v-2h6v-2h5v-2h9v-4h14v-2H280V58H0Z"/>
+    <path fill="#281842" d="M0 27h5v2h3v8h2v3h6v3h3v2h10v2h15v2h14v-3h3v-2h5v2h5v4h9v2h15v-1h8v-2h9v2h6v1h34v-1h8v-2h4v-1h5v2h8v2h14v-2h6v-3h6v-3h6v-2h7v3h4v2h9v2h12v-2h7v-2h6v-3h5v-4h3V28h3v-2h8v-3H280V58H0Z"/>
+    <path fill="#100d2e" d="M0 35h4v8h4v2h4v3h7v2h10v-1h5v-1h4v2h4v2h12v2h14v-1h7v2h14v1h14v-2h6v-1h7v2h5v1h34v-1h10v-1h10v2h19v-2h11v-2h6v-2h4v-3h4v4h6v1h7v1h12v-2h11v-3h7v-2h4v-4h4v-9h3v-2H280V58H0Z"/>
+    <g transform="translate(22 16) scale(2)">
+      <path fill="#fffde5" d="M6 0h3v1H6ZM7 2h1v1H7ZM1 3h5v1H1ZM9 3h5v1H9ZM2 6h1v1H2ZM12 6h1v1H12ZM5 9h2v1H5ZM8 9h2v1H8Z"/>
+      <path fill="#ff4d40" d="M7 3h1v1H7ZM6 4h3v1H6ZM1 5h3v1H1ZM6 5h1v1H6ZM8 5h1v1H8ZM11 5h3v1H11ZM6 6h1v1H6ZM8 6h1v1H8ZM6 7h3v1H6ZM6 8h3v1H6ZM7 9h1v1H7ZM4 10h3v1H4ZM8 10h3v1H8Z"/>
+      <path fill="#ffda46" d="M4 1h1v1H4ZM7 1h1v1H7ZM10 1h1v1H10ZM6 2h1v1H6ZM8 2h1v1H8ZM6 3h1v1H6ZM8 3h1v1H8ZM0 4h6v1H0ZM9 4h6v1H9ZM1 7h5v1H1ZM9 7h5v1H9ZM7 10h1v1H7Z"/>
+      <path fill="#ff8a24" d="M2 8h3v1H2ZM10 8h3v1H10Z"/>
+      <path fill="#58fee5" d="M7 5h1v1H7ZM7 6h1v1H7Z"/>
+    </g>
+    <g transform="translate(86 16) scale(2)">
+      <g fill="#100d2e" transform="translate(0 1)">
+        <use xlink:href="#tasca"/>
+        <use xlink:href="#bit" x="35"/>
+      </g>
+      <use xlink:href="#tasca" fill="#fbfaf3"/>
+      <use xlink:href="#bit" x="35" fill="#c3adff"/>
+    </g>
+    <g fill="#ff768c" transform="translate(126 37)">
+      <use xlink:href="#heart"/>
+      <use xlink:href="#heart" x="10"/>
+      <use xlink:href="#heart" x="20"/>
+    </g>
+    <path fill="#be89ca" d="M104 39h16v1h-16Zm55 0h16v1h-16Z"/>
+  </g>
+</svg>

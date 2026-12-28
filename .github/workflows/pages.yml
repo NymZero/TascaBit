@@ -1,0 +1,80 @@
+name: TascaBit checks and Pages
+run-name: ${{ inputs.deploy && 'Test and publish TascaBit' || 'Test TascaBit only' }}
+
+'on':
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Publish dist/ to GitHub Pages after checks pass (leave unchecked to test only)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Test and verify the site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Run all tests
+        run: node --test tests/*.test.mjs
+
+      - name: Check static files
+        shell: bash
+        run: |
+          if [[ ! -s dist/index.html ]]; then
+            echo "::error::dist/index.html is missing or empty."
+            exit 1
+          fi
+          # The Pages archiver follows symlinks. Keep the upload inside dist/.
+          link=$(find dist -type l -print -quit)
+          if [[ -n "$link" ]]; then
+            echo "::error::Remove symbolic links from dist/ before deployment."
+            exit 1
+          fi
+          changes=$(git status --porcelain --untracked-files=all --ignored -- dist/)
+          if [[ -n "$changes" ]]; then
+            echo "::error::The contents of dist/ differ from the checked-out commit."
+            exit 1
+          fi
+
+      - name: Upload the tested site
+        if: inputs.deploy
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: verify
+    if: inputs.deploy && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

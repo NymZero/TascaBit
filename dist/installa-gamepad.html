@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="guard.js" data-start="./index.html?icona=gamepad"></script>
+  <script type="module" src="language.mjs"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TascaBit">
+  <meta name="theme-color" content="#0e101c">
+  <title>TascaBit</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/gamepad-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/gamepad-180.png">
+  <link rel="manifest" crossorigin="use-credentials" href="gamepad.webmanifest">
+  <link rel="stylesheet" href="install.css">
+</head>
+<body>
+  <main>
+    <img width="96" height="96" src="assets/icons/gamepad-192.png" alt="">
+    <h1 translate="no">TascaBit</h1>
+    <p>Icona selezionata · Gamepad</p>
+    <section>
+      <h2>iPhone e iPad</h2>
+      <p>In Safari, tocca <strong>Condividi</strong> e poi <strong>Aggiungi alla schermata Home</strong>. Se disponibile, attiva “Apri come app web”. Controlla l’icona e tocca “Aggiungi”.</p>
+      <h2>Android</h2>
+      <p>In Chrome, apri il menu <strong>⋮</strong> e scegli <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong>. Controlla l’icona prima di confermare.</p>
+    </section>
+    <p class="note">Se hai già un collegamento, verifica quello nuovo prima di rimuovere il vecchio. Disinstallando l’app o cancellando i dati potresti perdere i record locali.</p>
+    <a href="index.html?icona=gamepad">Apri TascaBit</a>
+  </main>
+</body>
+</html>

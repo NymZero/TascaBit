@@ -1,0 +1,183 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {tables, setupTables, readTable} from '../dist/pinball-themes.mjs';
+import {blockThemes} from '../dist/blocks-scenes.mjs';
+import {brickThemes} from '../dist/brick-themes.mjs';
+import {mazeThemes} from '../dist/maze-themes.mjs';
+import {patrolThemes} from '../dist/patrol-themes.mjs';
+import {bubbleThemes} from '../dist/bubble-themes.mjs';
+
+const root = new URL('../dist/',import.meta.url);
+const read = file => readFileSync(new URL(file,root),'utf8');
+const home = read('index.html');
+const icons = [...home.matchAll(/data-icon="([^"]+)"/g)].map(m=>m[1]);
+
+class Element extends EventTarget {
+  children=[];
+  dataset={};
+  classList={toggle:(name,on)=>{this[name]=on}};
+  setAttribute(name,value){this[name]=value}
+  append(...items){this.children.push(...items)}
+  prepend(...items){this.children.unshift(...items)}
+  remove(){}
+  close(){}
+  click(){this.dispatchEvent(new Event('click'))}
+}
+function page(){
+  const nodes = new Map(), values = new Map();
+  const get = id=>{
+    if(!nodes.has(id)) nodes.set(id,new Element());
+    return nodes.get(id);
+  };
+  const window = Object.assign(new EventTarget(),{scrollTo(){},matchMedia:()=>({matches:false})});
+  const document = Object.assign(new EventTarget(),{
+    documentElement:get('html'), head:get('head'), getElementById:get,
+    querySelector:get, createElement:()=>new Element()
+  });
+  const localStorage = {getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+  return {get,window,document,localStorage,values,location:{search:''},navigator:{},URLSearchParams};
+}
+
+test('home selects all four layouts and remembers records and the most recent game',()=>{
+  const context=page(), {get,document,values,window}=context;
+  const cards=[...home.matchAll(/data-game="([^"]+)"/g)].map(([,game],i)=>{
+    const card=new Element();
+    card.dataset.game=game;
+    card.querySelector=()=>get('score-'+game);
+    values.set('tascabit-'+game+'-best',String(i+1));
+    return card;
+  });
+  const choices=[...home.matchAll(/data-choice="([^"]+)"/g)].map(([,choice])=>{
+    const button=new Element();
+    button.dataset.choice=choice;
+    button.querySelector=()=>({textContent:choice});
+    return button;
+  });
+  assert.equal(cards.length,7);
+  assert.deepEqual(choices.map(b=>b.dataset.choice).sort(),['classic','mini','recent','records']);
+  get('nav').querySelectorAll=()=>cards;
+  get('nav').querySelector=()=>cards.find(c=>c.featured)??null;
+  get('picker').querySelectorAll=()=>choices;
+  runInNewContext(read('arcade.js'),context);
+  document.dispatchEvent(new Event('DOMContentLoaded'));
+  for(const button of choices){
+    button.click();
+    assert.equal(get('html').dataset.theme,button.dataset.choice);
+    assert.equal(values.get('tascabit-home-theme'),button.dataset.choice);
+    assert.equal(button['aria-pressed'],'true');
+  }
+  choices.find(b=>b.dataset.choice==='recent').click();
+  assert.equal(get('nav').querySelector().dataset.game,'blocks');
+  for(const [i,card] of cards.entries()){
+    assert.equal(card.querySelector().textContent,String(i+1));
+    card.click();
+    assert.equal(values.get('tascabit-last-game'),card.dataset.game);
+    window.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+    assert.equal(get('nav').querySelector(),card);
+  }
+  values.clear();
+  window.dispatchEvent(new Event('tascabit-preferences-reset'));
+  assert.equal(get('html').dataset.theme,'mini');
+  assert.ok(cards.every(c=>c.querySelector().textContent==='—'));
+});
+
+test('all fourteen game themes resolve to their own local artwork',()=>{
+  const themes=[...tables,...blockThemes,...brickThemes,...mazeThemes,...patrolThemes,...bubbleThemes];
+  assert.equal(new Set(themes.map(t=>t.id)).size,14);
+  for(const theme of themes){
+    assert.equal(theme.id,theme.name.toLowerCase().replaceAll(' ','-'));
+    const path='assets/home/'+theme.id+(tables.includes(theme)?'':'-preview')+'.webp';
+    assert.equal(readFileSync(new URL(path,root)).toString('ascii',8,12),'WEBP',path);
+  }
+});
+
+test('pinball can switch among all four tables without changing the shared record',t=>{
+  const {get,window,document,localStorage,values}=page();
+  Object.assign(globalThis,{window,document,localStorage});
+  t.after(()=>{delete globalThis.window;delete globalThis.document;delete globalThis.localStorage});
+  values.set('tascabit-pinball-best','1400');
+  let selected;
+  setupTables(table=>{selected=table});
+  assert.equal(selected.id,'plunder-tilt');
+  assert.equal(tables[1].id,'rex-rebound');
+  assert.equal(get('table-grid').children[1].children[1].textContent,'Rex Rebound');
+  for(const [i,button] of get('table-grid').children.entries()){
+    button.click();
+    assert.equal(selected,tables[i]);
+    assert.equal(readTable(),selected);
+    assert.equal(document.documentElement.dataset.pinball,selected.id);
+    assert.equal(button.children[0].src,'assets/home/'+selected.id+'.webp');
+    assert.equal(values.get('tascabit-pinball-best'),'1400');
+  }
+});
+
+test('icon picker, install pages, standalone launches and manifest sizes agree',()=>{
+  assert.equal(icons.length,5);
+  assert.deepEqual(icons.map(id=>id+'.webmanifest').sort(),readdirSync(root).filter(f=>f.endsWith('.webmanifest')).sort());
+  const context=page(), {get,document,values}=context;
+  const buttons=icons.map(icon=>Object.assign(new Element(),{dataset:{icon},textContent:icon}));
+  get('icons').querySelectorAll=()=>buttons;
+  runInNewContext(read('app-icon.js'),context);
+  document.dispatchEvent(new Event('DOMContentLoaded'));
+  for(const button of buttons){
+    const id=button.dataset.icon;
+    button.click();
+    assert.equal(values.get('tascabit-app-icon'),id);
+    assert.equal(get('install').href,'installa-'+id+'.html');
+    assert.equal(document.head.children[0].href,id+'.webmanifest');
+    const install=read(get('install').href);
+    assert.ok(install.includes('href="'+id+'.webmanifest"'));
+    const manifest=JSON.parse(read(id+'.webmanifest'));
+    assert.equal(manifest.id,'/tascabit');
+    assert.equal(manifest.name,'TascaBit');
+    assert.equal(manifest.scope,'./');
+    assert.equal(manifest.display,'standalone');
+    assert.equal(manifest.start_url,'./index.html?icona='+id);
+    assert.ok(install.includes('data-start="'+manifest.start_url+'"'));
+    const launch=page();
+    launch.location.search='?icona='+id;
+    runInNewContext(read('app-icon.js'),launch);
+    assert.equal(launch.values.get('tascabit-app-icon'),id);
+    const paths=[get('link[rel="icon"]').href,get('link[rel="apple-touch-icon"]').href,...manifest.icons.map(icon=>icon.src)];
+    for(const [i,size] of [48,180,192,512].entries()){
+      assert.equal(paths[i],'assets/icons/'+id+'-'+size+'.png');
+      const png=readFileSync(new URL(paths[i],root));
+      assert.equal(png.readUInt32BE(16),size);
+      assert.equal(png.readUInt32BE(20),size);
+      if(i<2)assert.ok(install.includes('href="'+paths[i]+'"'));
+      else assert.equal(manifest.icons[i-2].sizes,size+'x'+size);
+    }
+    assert.equal(redirect(manifest.start_url,true),manifest.start_url);
+    assert.equal(redirect(manifest.start_url,false),undefined);
+  }
+  assert.equal(redirect('./index.html?icona=invalid',true),undefined);
+  assert.equal(redirect('./index.html?icona=heart&extra=1',true),undefined);
+});
+
+function redirect(start,standalone,framed=false){
+  const window={};
+  window.self=window;
+  window.top=framed?{}:window;
+  window.matchMedia=()=>({matches:false});
+  const document={documentElement:{},currentScript:{dataset:{start}}};
+  let url;
+  runInNewContext(read('guard.js'),{window,document,navigator:{standalone},location:{replace:v=>{url=v}}});
+  if(framed){
+    assert.equal(document.documentElement.hidden,true);
+    assert.equal(document.documentElement.inert,true);
+  }
+  return url;
+}
+
+test('all pages keep their frame guard, local content policy and referrer protection',()=>{
+  assert.equal(redirect('./index.html?icona=heart',true,true),undefined);
+  for(const file of readdirSync(root).filter(name=>name.endsWith('.html'))){
+    const html=read(file);
+    assert.match(html,/src="guard.js"/);
+    assert.match(html,/name="referrer" content="no-referrer"/);
+    const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+    assert.ok(read('_headers').includes(policy+"; frame-ancestors 'none'"));
+  }
+});

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="guard.js"></script>
+  <script type="module" src="language.mjs"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040513">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TascaBit">
+  <meta name="description" content="Distruggi i mattoni e raccogli i bonus per attivare multiball, doppio laser e racchetta estesa.">
+  <title>Mattoni — TascaBit</title>
+  <link rel="preload" href="assets/bubble/pocket-bits.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="bricks.css">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
+  <script src="app-icon.js"></script>
+  <link rel="stylesheet" href="brick-themes.css">
+  <link rel="stylesheet" href="sound.css">
+  <link rel="stylesheet" href="checkpoint.css">
+</head>
+<body>
+<main class="arcade">
+  <h1 class="sr-only" id="game-title">Mattoni</h1>
+  <canvas id="logo" width="216" height="25" role="img" aria-label="Quasar Dock"></canvas>
+  <header>
+    <a class="home" href="index.html" aria-label="Torna alla scelta dei giochi">‹</a>
+    <div class="score"><span>Punti</span><strong id="score">000000</strong></div>
+    <div class="record"><span>Record</span><strong id="best">000000</strong></div>
+    <div class="stage"><span>Livello</span><strong id="level">01</strong></div>
+    <div class="sound-keys"><button type="button" id="sound" aria-label="Audio" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="pause" aria-label="Metti in pausa" disabled></button></div>
+  </header>
+  <div class="field" id="field">
+    <canvas id="canvas" tabindex="0" aria-label="Tocca e rilascia per lanciare, trascina per muovere la racchetta. Da tastiera usa spazio e le frecce."></canvas>
+    <div class="overlay intro" id="overlay">
+      <div class="panel">
+        <span class="eyebrow" id="eyebrow"></span>
+        <h2 id="title"></h2>
+        <p id="message">Raccogli i bonus</p>
+        <ul class="bonuses" aria-label="Potenziamenti">
+          <li><canvas id="M" width="19" height="11" aria-label="M"></canvas>Multiball</li>
+          <li><canvas id="L" width="19" height="11" aria-label="L"></canvas>Laser</li>
+          <li><canvas id="E" width="19" height="11" aria-label="E"></canvas>Estendi</li>
+        </ul>
+        <div class="game-actions">
+          <button class="primary" id="play">Gioca</button>
+          <button id="brick-open" aria-label="Tema di Mattoni" aria-haspopup="dialog" aria-controls="brick-picker">Tema</button>
+        </div>
+        <p id="rule" hidden></p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span id="hint">Trascina per muovere la racchetta</span>
+    <span id="remaining"></span>
+    <span id="lives" class="sr-only"></span>
+  </footer>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+</main>
+<dialog id="brick-picker" aria-labelledby="brick-heading">
+  <div class="brick-heading">
+    <h2 id="brick-heading">Tema di Mattoni</h2>
+    <button id="brick-close" aria-label="Chiudi">×</button>
+  </div>
+  <div id="brick-grid" role="group" aria-labelledby="brick-heading"></div>
+  <p id="brick-status" role="status"></p>
+  <button id="brick-done" class="primary">Fine</button>
+</dialog>
+<script type="module" src="bricks.js"></script>
+</body>
+</html>

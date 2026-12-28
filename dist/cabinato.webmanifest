@@ -1,0 +1,25 @@
+{
+  "id": "/tascabit",
+  "name": "TascaBit",
+  "short_name": "TascaBit",
+  "lang": "it",
+  "start_url": "./index.html?icona=cabinato",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e101c",
+  "theme_color": "#0e101c",
+  "icons": [
+    {
+      "src": "assets/icons/cabinato-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/cabinato-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
