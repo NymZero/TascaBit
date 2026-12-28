@@ -1,7 +1,45 @@
 (() => {
   const key = 'tascabit-app-icon';
-  const fallback = 'arcade-cabinet-v1';
-  const allowed = new Set([fallback, 'joystick', 'gamepad', 'cabinato', 'heart']);
+  // Only select predefined local files, even when the ID comes from a URL or storage.
+  const icons = [
+    {
+      id: 'arcade-cabinet-v1',
+      favicon: 'assets/icons/arcade-cabinet-v1-48.png',
+      touch: 'assets/icons/arcade-cabinet-v1-180.png',
+      manifest: 'arcade-cabinet-v1.webmanifest',
+      install: 'installa-arcade-cabinet-v1.html'
+    },
+    {
+      id: 'joystick',
+      favicon: 'assets/icons/joystick-48.png',
+      touch: 'assets/icons/joystick-180.png',
+      manifest: 'joystick.webmanifest',
+      install: 'installa-joystick.html'
+    },
+    {
+      id: 'gamepad',
+      favicon: 'assets/icons/gamepad-48.png',
+      touch: 'assets/icons/gamepad-180.png',
+      manifest: 'gamepad.webmanifest',
+      install: 'installa-gamepad.html'
+    },
+    {
+      id: 'cabinato',
+      favicon: 'assets/icons/cabinato-48.png',
+      touch: 'assets/icons/cabinato-180.png',
+      manifest: 'cabinato.webmanifest',
+      install: 'installa-cabinato.html'
+    },
+    {
+      id: 'heart',
+      favicon: 'assets/icons/heart-48.png',
+      touch: 'assets/icons/heart-180.png',
+      manifest: 'heart.webmanifest',
+      install: 'installa-heart.html'
+    }
+  ];
+  const fallback = icons[0];
+  const findIcon = id => icons.find(icon => icon.id === id);
   const favicon = document.querySelector('link[rel="icon"]');
   const touch = document.querySelector('link[rel="apple-touch-icon"]');
   const manifest = document.createElement('link');
@@ -9,36 +47,38 @@
   manifest.crossOrigin = 'use-credentials';
 
   function read() {
-    try { return localStorage.getItem(key); } catch { return null; }
+    try { return findIcon(localStorage.getItem(key)); } catch { return null; }
   }
   function save(id) {
     try { localStorage.setItem(key, id); return true; } catch { return false; }
   }
 
-  let updatePicker;
-  function apply(id, saved = true) {
-    if (!allowed.has(id)) id = fallback;
-    favicon.href = 'assets/icons/' + id + '-48.png';
-    touch.href = 'assets/icons/' + id + '-180.png';
-    manifest.href = id + '.webmanifest';
-    updatePicker?.(id, saved);
+  let current, savedIcon, updatePicker;
+  function apply(icon, saved = true) {
+    current = icon;
+    savedIcon = saved;
+    favicon.href = icon.favicon;
+    touch.href = icon.touch;
+    manifest.href = icon.manifest;
+    updatePicker?.();
+  }
+  function restore() {
+    apply(read() ?? fallback);
   }
 
   // Safari can give a Home Screen app fresh storage. Seed only a new installation.
   const stored = read();
-  const launch = new URLSearchParams(location.search).get('icona');
-  const seed = !allowed.has(stored) && allowed.has(launch);
-  const initial = seed ? launch : stored;
-  const persisted = !seed || save(launch);
-  apply(initial);
+  const launch = findIcon(new URLSearchParams(location.search).get('icona'));
+  if (!stored && launch) apply(launch, save(launch.id));
+  else apply(stored ?? fallback);
   document.head.append(manifest);
 
   window.addEventListener('pageshow', event => {
-    if (event.persisted) apply(read());
+    if (event.persisted) restore();
   });
-  window.addEventListener('tascabit-preferences-reset', () => apply(read()));
+  window.addEventListener('tascabit-preferences-reset', restore);
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) apply(read());
+    if (event.key === key || event.key === null) restore();
   });
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -65,32 +105,29 @@
     dialog.addEventListener('close', () => panel('theme'));
 
     const t = source => globalThis.TascaBitLanguage?.t(source) ?? source;
-    let current, savedIcon;
-    window.addEventListener('tascabit-language-change', () => updatePicker(current, savedIcon));
-    updatePicker = (id, saved) => {
-      current = id;
-      savedIcon = saved;
+    updatePicker = () => {
       get('icon-preview').src = favicon.href;
-      install.href = 'installa-' + id + '.html';
+      install.href = current.install;
       get('install-url').value = install.href;
       get('install-url').hidden = true;
       get('copy-install').textContent = t('Copia link');
       for (const option of options) {
-        const active = option.dataset.icon === id;
+        const active = option.dataset.icon === current.id;
         option.setAttribute('aria-pressed', String(active));
         if (active) {
           const label = option.textContent.trim();
-          get('icon-status').textContent = saved ? t('Icona scelta · ') + label :
+          get('icon-status').textContent = savedIcon ? t('Icona scelta · ') + label :
             label + t(' · Il browser impedisce di salvare la scelta.');
         }
       }
     };
-    updatePicker(allowed.has(initial) ? initial : fallback, persisted);
+    window.addEventListener('tascabit-language-change', updatePicker);
+    updatePicker();
 
     for (const option of options) {
       option.addEventListener('click', () => {
-        const id = option.dataset.icon;
-        if (allowed.has(id)) apply(id, save(id));
+        const icon = findIcon(option.dataset.icon);
+        if (icon) apply(icon, save(icon.id));
       });
     }
     get('copy-install').addEventListener('click', async () => {

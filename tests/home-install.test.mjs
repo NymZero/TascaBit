@@ -113,20 +113,91 @@ test('pinball can switch among all four tables without changing the shared recor
   }
 });
 
-test('icon picker, install pages, standalone launches and manifest sizes agree',()=>{
-  assert.equal(icons.length,5);
-  assert.deepEqual(icons.map(id=>id+'.webmanifest').sort(),readdirSync(root).filter(f=>f.endsWith('.webmanifest')).sort());
-  const context=page(), {get,document,values}=context;
+function iconPage(context=page()){
+  const {get,document}=context;
   const buttons=icons.map(icon=>Object.assign(new Element(),{dataset:{icon},textContent:icon}));
   get('icons').querySelectorAll=()=>buttons;
   runInNewContext(read('app-icon.js'),context);
   document.dispatchEvent(new Event('DOMContentLoaded'));
+  return {...context,buttons};
+}
+
+function assertIcon({get,document,buttons},id){
+  assert.equal(document.head.children[0].href,id+'.webmanifest');
+  assert.equal(get('link[rel="icon"]').href,'assets/icons/'+id+'-48.png');
+  assert.equal(get('link[rel="apple-touch-icon"]').href,'assets/icons/'+id+'-180.png');
+  assert.equal(get('icon-preview').src,'assets/icons/'+id+'-48.png');
+  assert.equal(get('install').href,'installa-'+id+'.html');
+  assert.equal(get('install-url').value,get('install').href);
+  assert.deepEqual(buttons.filter(b=>b['aria-pressed']==='true').map(b=>b.dataset.icon),[id]);
+}
+
+test('unknown launch and stored icon IDs use Neon without saving an invalid choice',()=>{
+  const key='tascabit-app-icon';
+  for(const id of ['','unknown','Heart','heart.webmanifest','icons/heart','constructor']){
+    const launch=page();
+    launch.location.search='?icona='+encodeURIComponent(id);
+    assertIcon(iconPage(launch),'arcade-cabinet-v1');
+    assert.equal(launch.values.has(key),false);
+    const stored=page();
+    stored.values.set(key,id);
+    assertIcon(iconPage(stored),'arcade-cabinet-v1');
+    assert.equal(stored.values.get(key),id);
+  }
+});
+
+test('a valid saved icon takes precedence and an invalid one can be seeded on launch',()=>{
+  const key='tascabit-app-icon';
+  for(const [stored,expected] of [['gamepad','gamepad'],['unknown','heart']]){
+    const context=page();
+    context.values.set(key,stored);
+    context.location.search='?icona=heart';
+    assertIcon(iconPage(context),expected);
+    assert.equal(context.values.get(key),expected);
+  }
+});
+
+test('restoring an invalid icon resets all paths and unknown picker options are ignored',()=>{
+  const context=iconPage(), {buttons,values,window}=context;
+  const key='tascabit-app-icon';
+  buttons.find(b=>b.dataset.icon==='heart').click();
+  const option=buttons.find(b=>b.dataset.icon==='joystick');
+  option.dataset.icon='unknown';
+  option.click();
+  assertIcon(context,'heart');
+  assert.equal(values.get(key),'heart');
+  values.set(key,'unknown');
+  window.dispatchEvent(Object.assign(new Event('storage'),{key}));
+  assertIcon(context,'arcade-cabinet-v1');
+  values.set(key,'cabinato');
+  window.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+  assertIcon(context,'cabinato');
+  values.clear();
+  window.dispatchEvent(new Event('tascabit-preferences-reset'));
+  assertIcon(context,'arcade-cabinet-v1');
+});
+
+test('a launch icon works when storage is blocked and its warning survives language changes',()=>{
+  const context=page();
+  context.location.search='?icona=joystick';
+  context.localStorage.getItem=context.localStorage.setItem=()=>{throw new Error('blocked')};
+  const picker=iconPage(context);
+  assertIcon(picker,'joystick');
+  assert.match(picker.get('icon-status').textContent,/impedisce/);
+  picker.window.dispatchEvent(new Event('tascabit-language-change'));
+  assertIcon(picker,'joystick');
+  assert.match(picker.get('icon-status').textContent,/impedisce/);
+});
+
+test('icon picker, install pages, standalone launches and manifest sizes agree',()=>{
+  assert.equal(icons.length,5);
+  assert.deepEqual(icons.map(id=>id+'.webmanifest').sort(),readdirSync(root).filter(f=>f.endsWith('.webmanifest')).sort());
+  const context=iconPage(), {get,buttons,values}=context;
   for(const button of buttons){
     const id=button.dataset.icon;
     button.click();
     assert.equal(values.get('tascabit-app-icon'),id);
-    assert.equal(get('install').href,'installa-'+id+'.html');
-    assert.equal(document.head.children[0].href,id+'.webmanifest');
+    assertIcon(context,id);
     const install=read(get('install').href);
     assert.ok(install.includes('href="'+id+'.webmanifest"'));
     const manifest=JSON.parse(read(id+'.webmanifest'));
