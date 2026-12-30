@@ -1,4 +1,4 @@
-<p align="center"><img src="dist/assets/icons/arcade-cabinet-v1-48.png" width="22" alt=""> &nbsp; <a href="README.md">English</a> · <strong>Italiano</strong></p>
+<p align="center"><img src="dist/assets/icons/joystick-48.png" width="22" alt=""> &nbsp; <a href="README.md">English</a> · <strong>Italiano</strong></p>
 
 # <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
 
@@ -102,7 +102,7 @@ In **Tema** puoi anche scegliere come organizzare la home. Sfoglia le schede gra
 
 Apri TascaBit nel browser del telefono usando un indirizzo web raggiungibile dal dispositivo. L’indirizzo locale indicato sopra funziona solo sul computer che esegue il server.
 
-Scegli un’icona in **Impostazioni → Icona dell’app**. Tocca **Come aggiungerla alla Home** per aprire la pagina dedicata all’icona scelta.
+L’icona predefinita è **Joystick**. Prima di installare TascaBit, scegli l’icona che preferisci in **Impostazioni → Icona dell’app**. Tocca **Come aggiungerla alla Home** per aprire la pagina dedicata all’icona scelta.
 
 <p align="center">
   <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="17%" title="Joystick" alt="Joystick rosso su fondo giallo"></a>

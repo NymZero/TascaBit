@@ -206,23 +206,45 @@ function assertIcon({get,document,buttons},id){
   assert.deepEqual(buttons.filter(b=>b['aria-pressed']==='true').map(b=>b.dataset.icon),[id]);
 }
 
-test('unknown launch and stored icon IDs use Neon without saving an invalid choice',()=>{
+test('Joystick is the default across the home, games and Apple fallback without saving a preference',()=>{
+  const context=iconPage();
+  assertIcon(context,'joystick');
+  assert.equal(context.values.has('tascabit-app-icon'),false);
+  for(const file of readdirSync(root).filter(name=>name.endsWith('.html')&&!name.startsWith('installa-'))){
+    const html=read(file);
+    assert.match(html,/<link rel="icon"[^>]+href="assets\/icons\/joystick-48\.png"/,file);
+    assert.match(html,/<link rel="apple-touch-icon"[^>]+href="assets\/icons\/joystick-180\.png"/,file);
+  }
+  assert.deepEqual(readFileSync(new URL('apple-touch-icon.png',root)),
+    readFileSync(new URL('assets/icons/joystick-180.png',root)));
+});
+
+test('the installation guide explains icon selection before both sets of instructions',()=>{
+  const guide=home.slice(home.indexOf('id="install-guide"'),home.indexOf('id="guide-done"'));
+  const note=guide.match(/<p class="icon-note">([^<]+) <strong>([^<]+)<\/strong>\.<\/p>/);
+  assert.ok(note && note.index<guide.indexOf('id="steps-ios"') && note.index<guide.indexOf('id="steps-android"'));
+  const en=JSON.parse(read('languages/en.json'));
+  assert.equal(en[note[1]],'Before installing TascaBit, choose your icon in');
+  assert.equal(en[note[2]],'Settings → App icon');
+});
+
+test('unknown launch and stored icon IDs use Joystick without saving an invalid choice',()=>{
   const key='tascabit-app-icon';
   for(const id of ['','unknown','Heart','heart.webmanifest','icons/heart','constructor']){
     const launch=page();
     launch.location.search='?icona='+encodeURIComponent(id);
-    assertIcon(iconPage(launch),'arcade-cabinet-v1');
+    assertIcon(iconPage(launch),'joystick');
     assert.equal(launch.values.has(key),false);
     const stored=page();
     stored.values.set(key,id);
-    assertIcon(iconPage(stored),'arcade-cabinet-v1');
+    assertIcon(iconPage(stored),'joystick');
     assert.equal(stored.values.get(key),id);
   }
 });
 
 test('a valid saved icon takes precedence and an invalid one can be seeded on launch',()=>{
   const key='tascabit-app-icon';
-  for(const [stored,expected] of [['gamepad','gamepad'],['unknown','heart']]){
+  for(const [stored,expected] of [['gamepad','gamepad'],['arcade-cabinet-v1','arcade-cabinet-v1'],['unknown','heart']]){
     const context=page();
     context.values.set(key,stored);
     context.location.search='?icona=heart';
@@ -235,31 +257,31 @@ test('restoring an invalid icon resets all paths and unknown picker options are 
   const context=iconPage(), {buttons,values,window}=context;
   const key='tascabit-app-icon';
   buttons.find(b=>b.dataset.icon==='heart').click();
-  const option=buttons.find(b=>b.dataset.icon==='joystick');
+  const option=buttons.find(b=>b.dataset.icon==='gamepad');
   option.dataset.icon='unknown';
   option.click();
   assertIcon(context,'heart');
   assert.equal(values.get(key),'heart');
   values.set(key,'unknown');
   window.dispatchEvent(Object.assign(new Event('storage'),{key}));
-  assertIcon(context,'arcade-cabinet-v1');
+  assertIcon(context,'joystick');
   values.set(key,'cabinato');
   window.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
   assertIcon(context,'cabinato');
   values.clear();
   window.dispatchEvent(new Event('tascabit-preferences-reset'));
-  assertIcon(context,'arcade-cabinet-v1');
+  assertIcon(context,'joystick');
 });
 
 test('a launch icon works when storage is blocked and its warning survives language changes',()=>{
   const context=page();
-  context.location.search='?icona=joystick';
+  context.location.search='?icona=arcade-cabinet-v1';
   context.localStorage.getItem=context.localStorage.setItem=()=>{throw new Error('blocked')};
   const picker=iconPage(context);
-  assertIcon(picker,'joystick');
+  assertIcon(picker,'arcade-cabinet-v1');
   assert.match(picker.get('icon-status').textContent,/impedisce/);
   picker.window.dispatchEvent(new Event('tascabit-language-change'));
-  assertIcon(picker,'joystick');
+  assertIcon(picker,'arcade-cabinet-v1');
   assert.match(picker.get('icon-status').textContent,/impedisce/);
 });
 

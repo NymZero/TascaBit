@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="TascaBit">
   <meta name="description" content="Otto giochi arcade da giocare con il touch. Scegli il tema di TascaBit e supera i tuoi record.">
   <title>TascaBit</title>
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/joystick-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/joystick-180.png">
   <script src="app-icon.js"></script>
   <link rel="stylesheet" href="arcade.css">
   <script src="arcade.js"></script>
@@ -42,7 +42,7 @@
       <h1><svg aria-hidden="true"><use href="#pad"/></svg><span translate="no">Tasca<em>Bit</em></span></h1>
       <span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
       <button id="theme" aria-label="Tema, icona, corse, flipper, mattoni, blocchi, pattuglia, bolle, labirinto e privacy" hidden aria-haspopup="dialog" aria-controls="picker">
-        <img id="icon-preview" width="23" height="23" alt="" src="assets/icons/arcade-cabinet-v1-48.png">Tema
+        <img id="icon-preview" width="23" height="23" alt="" src="assets/icons/joystick-48.png">Tema
       </button>
       <button id="settings" hidden aria-label="Impostazioni" title="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu">
         <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon">
@@ -167,7 +167,7 @@
     </div>
     <div id="icons" hidden>
       <div class="icon-grid" role="group" aria-label="Icona di TascaBit">
-        <button data-icon="joystick" aria-pressed="false">
+        <button data-icon="joystick" aria-pressed="true">
           <img width="68" height="68" src="assets/icons/joystick-180.png" alt="" loading="lazy">Joystick
         </button>
         <button data-icon="gamepad" aria-pressed="false">
@@ -185,7 +185,7 @@
       </div>
       <p class="icon-note" id="icon-status" role="status"></p>
       <p class="icon-note">L’icona scelta vale per i nuovi collegamenti. Quella già sulla schermata Home potrebbe restare invariata.</p>
-      <a id="install" href="installa-arcade-cabinet-v1.html">Come aggiungerla alla Home</a>
+      <a id="install" href="installa-joystick.html">Come aggiungerla alla Home</a>
       <div id="standalone-help" hidden>
         <p class="icon-note">Apri questo link in Safari o Chrome per aggiungere l’icona alla Home.</p>
         <button id="copy-install">Copia link</button>
@@ -267,7 +267,7 @@
         <span><strong>Aggiungi alla Home</strong>Guida per iPhone e Android</span>
       </button>
       <button id="settings-icon" aria-haspopup="dialog" aria-controls="picker">
-        <img id="settings-preview" alt="" width="34" height="34" src="assets/icons/arcade-cabinet-v1-180.png">
+        <img id="settings-preview" alt="" width="34" height="34" src="assets/icons/joystick-180.png">
         <span><strong>Icona dell’app</strong>Scegli l’icona per la Home</span>
       </button>
       <button id="settings-privacy" aria-haspopup="dialog" aria-controls="picker">
@@ -277,9 +277,10 @@
     </div>
     <div id="install-guide" hidden>
       <div class="guide-brand">
-        <img id="guide-icon" width="54" height="54" alt="" src="assets/icons/arcade-cabinet-v1-180.png">
+        <img id="guide-icon" width="54" height="54" alt="" src="assets/icons/joystick-180.png">
         <div><strong translate="no">TascaBit</strong><p>Apri i giochi con un tocco.</p></div>
       </div>
+      <p class="icon-note">Prima di installare TascaBit, scegli l’icona in <strong>Impostazioni → Icona dell’app</strong>.</p>
       <div class="platforms" role="group" aria-label="Scegli il dispositivo">
         <button id="guide-ios" aria-pressed="true" aria-controls="steps-ios">iPhone e iPad</button>
         <button id="guide-android" aria-pressed="false" aria-controls="steps-android">Android</button>

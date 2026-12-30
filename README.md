@@ -1,4 +1,4 @@
-<p align="center"><img src="dist/assets/icons/arcade-cabinet-v1-48.png" width="22" alt=""> &nbsp; <strong>English</strong> · <a href="README.it.md">Italiano</a></p>
+<p align="center"><img src="dist/assets/icons/joystick-48.png" width="22" alt=""> &nbsp; <strong>English</strong> · <a href="README.it.md">Italiano</a></p>
 
 # <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
 
@@ -102,7 +102,7 @@ For the home screen, choose a layout under **Theme**. You can browse large cards
 
 Open TascaBit in your phone’s browser using a web address the phone can reach. The local address above only works on the computer running the server.
 
-Choose an icon in **Settings → App icon**. Tap **How to add it to your Home Screen** to open the page for that icon.
+The default icon is **Joystick**. Before installing TascaBit, choose your preferred icon in **Settings → App icon**. Tap **How to add it to your Home Screen** to open the page for that icon.
 
 <p align="center">
   <a href="dist/assets/icons/joystick-180.png"><img src="dist/assets/icons/joystick-180.png" width="17%" title="Joystick" alt="Red joystick on yellow"></a>

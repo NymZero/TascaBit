@@ -38,8 +38,8 @@
       install: 'installa-heart.html'
     }
   ];
-  const fallback = icons[0];
   const findIcon = id => icons.find(icon => icon.id === id);
+  const fallback = findIcon('joystick');
   const favicon = document.querySelector('link[rel="icon"]');
   const touch = document.querySelector('link[rel="apple-touch-icon"]');
   const manifest = document.createElement('link');

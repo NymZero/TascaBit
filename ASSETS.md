@@ -61,7 +61,7 @@ Run these commands in order from the project root with Node.js and `@napi-rs/can
 ## Home screen and app icons
 
 - The [home artwork folder](dist/assets/home/) contains 50 WebP files, including game covers, icons, theme previews and thumbnails of the four layouts. The thumbnails show [Classic](dist/assets/home/classic.webp), [Mini arcade](dist/assets/home/mini.webp), [Best](dist/assets/home/records.webp) and [Last played](dist/assets/home/recent.webp). The four layout thumbnails were captured from a local browser session with no personal data.
-- The [app icons](dist/assets/icons/) are Joystick, Gamepad, Cabinet (`cabinato`), Pocket Heart (`heart`) and Neon (`arcade-cabinet-v1`). Each comes in 48, 180, 192 and 512 px PNG sizes. The [Apple touch icon](dist/apple-touch-icon.png) is a copy of [Neon at 180 px](dist/assets/icons/arcade-cabinet-v1-180.png).
+- The [app icons](dist/assets/icons/) are Joystick, Gamepad, Cabinet (`cabinato`), Pocket Heart (`heart`) and Neon (`arcade-cabinet-v1`). Each comes in 48, 180, 192 and 512 px PNG sizes. The [Apple touch icon](dist/apple-touch-icon.png) is a copy of [Joystick at 180 px](dist/assets/icons/joystick-180.png).
 - The home screen defines its interface symbols as [inline SVG](dist/index.html) and styles them with [CSS](dist/arcade.css).
 
 ## Sound effects

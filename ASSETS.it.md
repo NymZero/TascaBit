@@ -61,7 +61,7 @@ Esegui questi comandi in ordine dalla radice del progetto con Node.js e `@napi-r
 ## Home e icone dell’app
 
 - La [cartella della grafica della home](dist/assets/home/) contiene 50 file WebP tra copertine, icone, anteprime dei temi di gioco e miniature dei quattro temi della home. Le miniature mostrano [Classica](dist/assets/home/classic.webp), [Mini arcade](dist/assets/home/mini.webp), [Record](dist/assets/home/records.webp) e [Ultima partita](dist/assets/home/recent.webp). Le quattro miniature sono state acquisite in locale da una sessione del browser priva di dati personali.
-- Le cinque [icone dell’app](dist/assets/icons/) sono Joystick, Gamepad, Cabinato (`cabinato`), Pocket Heart (`heart`) e Neon (`arcade-cabinet-v1`). Ogni icona è disponibile in formato PNG da 48, 180, 192 e 512 px. L’[icona per i dispositivi Apple](dist/apple-touch-icon.png) è una copia di [Neon da 180 px](dist/assets/icons/arcade-cabinet-v1-180.png).
+- Le cinque [icone dell’app](dist/assets/icons/) sono Joystick, Gamepad, Cabinato (`cabinato`), Pocket Heart (`heart`) e Neon (`arcade-cabinet-v1`). Ogni icona è disponibile in formato PNG da 48, 180, 192 e 512 px. L’[icona per i dispositivi Apple](dist/apple-touch-icon.png) è una copia di [Joystick da 180 px](dist/assets/icons/joystick-180.png).
 - I simboli dell’interfaccia della home sono definiti in [SVG nel codice HTML](dist/index.html) e formattati tramite [CSS](dist/arcade.css).
 
 ## Effetti sonori
