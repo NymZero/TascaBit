@@ -516,7 +516,7 @@ header {container-type: inline-size}
   background: var(--panel); padding: 4px; border-radius: 15px; border: 1px solid var(--line)
 }
 .platforms button {min-height: 44px; border-radius: 11px; font-size: 15px; font-weight: 650}
-.platforms [aria-pressed=true], #guide-done {background: var(--accent); color: var(--bg)}
+.platforms [aria-pressed=true], #guide-done, #new-game-play {background: var(--accent); color: var(--bg)}
 .guide-steps {margin: 18px 0; padding: 0; list-style: none; counter-reset: step}
 .guide-steps li {
   position: relative; padding-left: 40px; margin-bottom: 15px;
@@ -531,7 +531,33 @@ header {container-type: inline-size}
 .guide-steps strong {color: var(--ink)}
 .share-icon {width: 18px; height: 18px; vertical-align: -3px; color: var(--accent)}
 #guide-hint {font-size: 14px; color: var(--quiet); text-align: center; text-wrap: balance}
-#guide-done {display: block; width: 100%; margin-top: 16px; min-height: 48px; border-radius: 14px; font-weight: 700}
+#guide-done, #new-game-play {width: 100%; margin-top: 16px; min-height: 48px; border-radius: 14px; font-weight: 700}
+#guide-done {display: block}
+#new-game {max-height: 90dvh; overflow-y: auto}
+#new-game .settings-head {justify-content: space-between}
+#new-game-label {
+  display: flex; align-items: center; gap: 10px; padding-left: 3px;
+  font: clamp(13px, 4vw, 16px)/1.35 "Pocket Bits", monospace;
+  text-transform: uppercase; letter-spacing: 0; color: var(--accent); outline: none;
+}
+#new-game-label svg {width: 28px; height: 16px}
+#new-game-close {width: 44px; height: 44px; flex: none}
+#new-game-cover {
+  background: linear-gradient(90deg, var(--tint) 6%, transparent 58%), var(--art) right center / cover no-repeat var(--tint);
+  image-rendering: pixelated; border-radius: 14px; aspect-ratio: 400/172;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 12px 0 12px 5%; color: #fff; text-shadow: 0 2px 6px var(--tint);
+}
+#new-game-title {font-size: clamp(22px, 8vw, 32px); line-height: 1.1; letter-spacing: -.04em; font-weight: 850}
+#new-game-theme {margin-top: 5px; font-size: 15px; font-weight: 650; color: var(--color)}
+#new-game-info {margin: 16px 3px 0; line-height: 1.45; text-wrap: pretty}
+#new-game-play {display: flex; gap: 9px}
+@media (max-height: 440px) {
+  #new-game {padding-block: 9px}
+  #new-game .settings-head {margin-bottom: 8px}
+  #new-game-cover {aspect-ratio: auto; min-height: 24dvh; background-size: 100% 100%, auto 100%}
+  #new-game-info, #new-game-play {margin-top: 10px}
+}
 @media (max-height: 550px) {
   #settings-menu {padding-block: 10px}
   .guide-brand {display: none}

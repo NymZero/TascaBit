@@ -7,7 +7,7 @@ const preferences = [
   'tascabit-brick-theme', 'tascabit-block-theme', 'tascabit-patrol-theme', 'tascabit-bubble-theme', 'tascabit-maze-theme', 'tascabit-racing-theme'
 ];
 const saves=gameIds.flatMap(slotKeys);
-const allData=[...saves,...preferences,'tascabit-install-guide-seen'];
+const allData=[...saves,...preferences,'tascabit-install-guide-seen','tascabit-new-game-seen'];
 const tabData=[...allData,...gameIds.map(id=>'tascabit-'+id+'-best')];
 const signal='tascabit-privacy-action';
 

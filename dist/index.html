@@ -59,7 +59,8 @@
       <span class="heading"><svg aria-hidden="true"><use href="#cup"/></svg>Record</span>
     </div>
     <nav aria-label="Scegli un gioco">
-      <a href="racing.html" class="game racing banner" data-game="racing">
+      <a href="racing.html" class="game racing banner" data-game="racing"
+         data-announce="Sorpassa le auto e raggiungi il checkpoint prima che scada il tempo.">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 008</span>
         <span class="name">Corse</span>
@@ -220,7 +221,7 @@
       <p id="maze-status" role="status"></p>
     </div>
     <div id="privacy" hidden>
-      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per frecce e audio. Ricorda anche se hai già visto la guida iniziale. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
+      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per frecce e audio. Ricorda anche se hai visto la guida iniziale e quale gioco ti ha già presentato. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
       <p>L’app non invia i punteggi e non usa pubblicità o tracciatori. Il servizio che ospita il sito gestisce le richieste e gli accessi. «Copia link» scrive solo il link di installazione negli appunti.</p>
       <p>Se cancelli i dati del sito, perdi record, partite in sospeso e preferenze. I dati non passano a un altro browser o dominio. Le icone già installate possono restare invariate.</p>
       <button id="reset-records">Azzera i record</button>
@@ -298,6 +299,18 @@
       <p id="guide-hint">Ritrovi la guida in <strong>Impostazioni</strong>, accanto a Tema.</p>
       <button id="guide-done">Ho capito</button>
     </div>
+  </dialog>
+  <dialog id="new-game" aria-labelledby="new-game-label new-game-title" aria-describedby="new-game-info">
+    <div class="settings-head">
+      <h2 id="new-game-label" tabindex="-1" autofocus><svg aria-hidden="true"><use href="#pad"/></svg>Nuovo gioco</h2>
+      <button type="button" class="close" id="new-game-close" aria-label="Chiudi">×</button>
+    </div>
+    <div id="new-game-cover">
+      <strong id="new-game-title"></strong>
+      <span id="new-game-theme"></span>
+    </div>
+    <p id="new-game-info"></p>
+    <button type="button" id="new-game-play" class="play">Prova ora</button>
   </dialog>
   <span class="sr-only" role="status" id="status"></span>
 </body>

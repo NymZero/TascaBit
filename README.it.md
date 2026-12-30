@@ -122,6 +122,8 @@ Le voci dei menu e le opzioni di installazione variano in base al browser. I col
 
 ## Privacy e salvataggi
 
+Quando arriva un nuovo gioco, la home te lo presenta una sola volta. Scegli **Prova ora** per aprirlo oppure chiudi l’avviso. Se alla prima visita compare la guida all’installazione, vedrai la novità alla successiva apertura della home.
+
 TascaBit salva automaticamente la partita mentre giochi, quando metti in pausa e quando esci dal gioco. Nella home, un piccolo cerchio con due barre verticali sulla copertina o sull’icona del gioco indica una **Partita in sospeso**. Riapri il gioco e scegli **Riprendi partita**. Se scegli **Nuova partita**, l’app ti chiede conferma prima di sostituire quella in sospeso.
 
 Record, salvataggi e preferenze restano nel profilo del browser per il sito corrente. Chi usa lo stesso profilo può vederli. Non c’è sincronizzazione cloud. Se il browser blocca il salvataggio permanente, alcuni dati potrebbero restare disponibili solo fino alla chiusura della scheda.
@@ -146,6 +148,8 @@ L’app usa HTML, CSS e moduli JavaScript. Disegna i giochi con Canvas, sintetiz
 | [`dist/languages/en.json`](dist/languages/en.json) | Traduzioni inglesi che usano come chiavi i testi italiani presenti in HTML e JavaScript |
 | [`art/`](art/) | Sorgenti grafici, generatori delle copertine e generatore del font |
 | [`tests/`](tests/) | Test automatici eseguiti con gli strumenti integrati in Node.js |
+
+Per annunciare un nuovo gioco, sposta l’attributo `data-announce` sulla sua scheda in `dist/index.html` e traduci il messaggio in `dist/languages/en.json`. L’avviso usa l’identificativo `data-game` della scheda e si apre una sola volta per gioco.
 
 ### Test
 

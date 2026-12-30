@@ -315,7 +315,7 @@ test('delete saves and erase app data require independent confirmation, scoped t
   const cabinets=[...games,'racing'];
   const prefs=['sound','language','home-theme','app-icon','last-game','caterpillar-arrows','maze-arrows',
     'pinball-theme','brick-theme','block-theme','patrol-theme','bubble-theme','maze-theme','racing-theme',
-    'install-guide-seen',...cabinets.map(id=>id+'-best')].map(k=>['tascabit-'+k,'1']);
+    'install-guide-seen','new-game-seen',...cabinets.map(id=>id+'-best')].map(k=>['tascabit-'+k,'1']);
   const saves=cabinets.flatMap(slotKeys).map(k=>[k,'test']);
   const all=[...other,...prefs,...saves],data=new Map(all),tab=new Map(all);
   const click=await privacy(data,tab);

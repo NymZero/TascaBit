@@ -4,21 +4,67 @@ const menu = byId('settings-menu');
 const title = byId('settings-title');
 const back = byId('settings-back');
 const installed = navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
-const seenKey = 'tascabit-install-guide-seen';
 
-// The guide is a one-time notice, independent of game records and theme resets.
-// If persistent storage is blocked, remember it for the tab when possible.
-function firstVisit() {
+// Notices survive preference resets. With blocked storage, remember them
+// for the tab if possible, otherwise avoid prompting on every visit.
+function firstNotice(key, value) {
   for (const name of ['localStorage', 'sessionStorage']) {
     try {
       const storage = window[name];
-      if (storage.getItem(seenKey) === '1') return false;
-      storage.setItem(seenKey, '1');
+      if (storage.getItem(key) === value) return false;
+      storage.setItem(key, value);
       return true;
     } catch { /* Try the next available store. */ }
   }
-  // With no storage, keep manual access instead of interrupting every visit.
   return false;
+}
+
+function dismissOnBackdrop(dialog) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+}
+
+// Move data-announce to the next game's card. Home layout and theme changes
+// don't affect the ID, and navigation stays on the original local game link.
+function announceGame() {
+  const card = document.querySelector('nav a[data-game][data-announce]');
+  const dialog = byId('new-game');
+  if (!card || !dialog || !firstNotice('tascabit-new-game-seen', card.dataset.game)) return;
+  const render = () => {
+    byId('new-game-title').textContent = card.querySelector('.name').textContent;
+    byId('new-game-theme').textContent = card.querySelector('.description').textContent;
+    const message = card.dataset.announce;
+    byId('new-game-info').textContent = window.TascaBitLanguage?.t(message) ?? message;
+  };
+  byId('new-game-cover').className = card.dataset.game;
+  render();
+  // The card can finish applying its saved theme after the language loads.
+  // Mirror the same text if the theme or language changes while we're open.
+  const observer = new MutationObserver(render);
+  observer.observe(card, {childList: true, characterData: true, subtree: true});
+  dialog.addEventListener('close', () => observer.disconnect(), {once: true});
+  byId('new-game-close').addEventListener('click', () => dialog.close());
+  byId('new-game-play').addEventListener('click', () => {
+    dialog.close();
+    card.click();
+  });
+  dismissOnBackdrop(dialog);
+  window.addEventListener('pagehide', () => dialog.close(), {once: true});
+  dialog.showModal();
+}
+
+function welcome() {
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', welcome, {once: true});
+    return;
+  }
+  if (menu.open || byId('picker').open) return;
+  if (!installed && firstNotice('tascabit-install-guide-seen', '1')) show(true);
+  else announceGame();
 }
 
 function platform(selected) {
@@ -61,12 +107,7 @@ if (typeof menu.showModal === 'function' && window.self === window.top) {
   for (const id of ['settings-close', 'guide-done']) {
     byId(id).addEventListener('click', () => menu.close());
   }
-  menu.addEventListener('click', event => {
-    if (event.target !== menu) return;
-    const rect = menu.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) menu.close();
-  });
+  dismissOnBackdrop(menu);
   for (const id of ['icon', 'privacy']) {
     byId('settings-' + id).addEventListener('click', () => {
       menu.close();
@@ -76,12 +117,8 @@ if (typeof menu.showModal === 'function' && window.self === window.top) {
       section.focus();
     });
   }
-  if (!installed && firstVisit()) {
-    // Let assistive technology announce the guide in the selected language.
-    const ready = window.TascaBitLanguage?.ready;
-    if (ready) ready.then(() => {
-      if (!menu.open && !byId('picker').open) show(true);
-    });
-    else show(true);
-  }
+  // Show at most one notice, in the selected language.
+  const ready = window.TascaBitLanguage?.ready;
+  if (ready) ready.then(welcome);
+  else welcome();
 }
