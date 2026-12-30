@@ -12,7 +12,7 @@ function readSound() {
 
 export function createCabinet(button, effect, feedback, setting = false) {
   let enabled = readSound(), ctx, bus, noise, background = document.hidden;
-  let localOnly = false;
+  let localOnly = false, layer;
   const active = new Set();
 
   function paint() {
@@ -25,6 +25,7 @@ export function createCabinet(button, effect, feedback, setting = false) {
     if (!enabled || background || document.hidden || !Context) return;
     try {
       if (!ctx || ctx.state === 'closed') {
+        if (ctx) stop();
         ctx = new Context();
         bus = ctx.createGain();
         bus.gain.value = .45;
@@ -61,12 +62,34 @@ export function createCabinet(button, effect, feedback, setting = false) {
     active.add(src);
   }
 
+  function audible() {
+    return ctx && enabled && !background && !document.hidden && ctx.state !== 'closed';
+  }
+
   function play(type, detail) {
-    if (!ctx || !enabled || background || document.hidden || ctx.state === 'closed') return;
+    if (!audible()) return;
     try { effect(hit, type, detail, ctx.currentTime); } catch { /* Optional feedback. */ }
   }
 
+  // A continuous sound shares the gesture unlock, master volume and all
+  // stop paths with short cues. Only its owner updates it while playing.
+  function sustain(create, state) {
+    if (!audible() || ctx.state !== 'running' || layer === false) return;
+    try {
+      layer ??= create(ctx, bus, hit);
+      layer.update(state);
+    } catch {
+      // Keep short effects available if a browser lacks a required node.
+      try { layer?.stop(); } catch {}
+      layer = false;
+    }
+  }
+
   function stop() {
+    if (layer) {
+      try { layer.stop(); } catch {}
+    }
+    layer = undefined;
     for (const src of active) {
       try { src.stop(); src.disconnect(); } catch {}
     }
@@ -123,7 +146,7 @@ export function createCabinet(button, effect, feedback, setting = false) {
     localOnly=false;
     sync();
   });
-  return {get enabled(){return enabled},unlock,play,stop};
+  return {get enabled(){return enabled},unlock,play,sustain,stop};
 }
 
 const control = globalThis.document?.getElementById?.('sound-setting');

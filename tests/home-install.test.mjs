@@ -7,6 +7,7 @@ import {blockThemes} from '../dist/blocks-scenes.mjs';
 import {brickThemes} from '../dist/brick-themes.mjs';
 import {mazeThemes} from '../dist/maze-themes.mjs';
 import {patrolThemes} from '../dist/patrol-themes.mjs';
+import {racingChoices,city,racingKey,saveRacingChoice} from '../dist/racing-choice.mjs';
 import {bubbleThemes} from '../dist/bubble-themes.mjs';
 
 const root = new URL('../dist/',import.meta.url);
@@ -55,7 +56,7 @@ test('home selects all four layouts and remembers records and the most recent ga
     button.querySelector=()=>({textContent:choice});
     return button;
   });
-  assert.equal(cards.length,7);
+  assert.equal(cards.length,8);
   assert.deepEqual(choices.map(b=>b.dataset.choice).sort(),['classic','mini','recent','records']);
   get('nav').querySelectorAll=()=>cards;
   get('nav').querySelector=()=>cards.find(c=>c.featured)??null;
@@ -85,27 +86,72 @@ test('home selects all four layouts and remembers records and the most recent ga
 
 test('every game keeps Play disabled until its click handler and save slot are ready',()=>{
   const games=[...home.matchAll(/data-game="([^"]+)"/g)].map(([,game])=>game);
-  assert.equal(games.length,7);
+  assert.equal(games.length,8);
   for(const game of games){
     const html=read(game+'.html');
     const play=html.match(/<button\b[^>]*\bid="play"[^>]*>/)?.[0];
     assert.match(play,/\sdisabled\b/,game);
-    const js=read(game+'.js');
-    const click=js.indexOf("$('play').addEventListener('click'");
+    const js=read(game+(game==='racing'?'.mjs':'.js'));
+    const click=js.indexOf(game==='racing'?"play.addEventListener('click'":"$('play').addEventListener('click'");
     const slot=js.indexOf('const slot=checkpoint(');
-    const enable=js.search(/\$\('play'\)\.disabled\s*=\s*false/);
+    const enable=game==='racing'?js.indexOf('play.disabled=false;',slot):js.search(/\$\('play'\)\.disabled\s*=\s*false/);
     assert.ok(click>=0 && slot>=0 && enable>Math.max(click,slot),game);
   }
 });
 
-test('all fourteen game themes resolve to their own local artwork',()=>{
-  const themes=[...tables,...blockThemes,...brickThemes,...mazeThemes,...patrolThemes,...bubbleThemes];
-  assert.equal(new Set(themes.map(t=>t.id)).size,14);
+test('all sixteen game themes resolve to their own local artwork',()=>{
+  const themes=[...tables,...blockThemes,...brickThemes,...mazeThemes,...patrolThemes,...bubbleThemes,...racingChoices];
+  assert.equal(new Set(themes.map(t=>t.id)).size,16);
   for(const theme of themes){
-    assert.equal(theme.id,theme.name.toLowerCase().replaceAll(' ','-'));
+    assert.equal(theme.id,theme===city?'metropolis':theme.name.toLowerCase().replaceAll(' ','-'));
     const path='assets/home/'+theme.id+(tables.includes(theme)?'':'-preview')+'.webp';
     assert.equal(readFileSync(new URL(path,root)).toString('ascii',8,12),'WEBP',path);
   }
+});
+
+test('Racing uses the same theme at home and in game, including after returning or resetting',async t=>{
+  const {get,window,document,localStorage,values}=page();
+  Object.assign(globalThis,{window,document,localStorage});
+  t.after(()=>{delete globalThis.window;delete globalThis.document;delete globalThis.localStorage});
+  const card=get('a.game.racing'),label=get('racing-name'),html=document.documentElement;
+  card.querySelector=()=>label;
+  html.lang='it';
+  values.set(racingKey,'invalid');
+  values.set('tascabit-racing-best','3021');
+  values.set('tascabit-save-racing','saved');
+  await import('../dist/racing-home.mjs');
+  const [day,night]=get('racing-grid').children;
+  assert.equal(html.dataset.racing,'riviera');
+  assert.equal(day['aria-pressed'],'true');
+  assert.equal(label.textContent,'Riviera');
+  assert.equal(saveRacingChoice('invalid'),false);
+  night.click();
+  assert.equal(card.href,'racing.html');
+  assert.equal(values.get(racingKey),'metropolis');
+  assert.equal(label.textContent,'Metropoli');
+  assert.equal(night['aria-pressed'],'true');
+  assert.equal(day['aria-pressed'],'false');
+  html.lang='en';
+  window.dispatchEvent(new Event('tascabit-language-change'));
+  assert.equal(night.children[0].src,'assets/home/metropolis-preview-en.webp');
+  assert.equal(readFileSync(new URL(night.children[0].src,root)).toString('ascii',8,12),'WEBP');
+  saveRacingChoice('riviera');
+  window.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+  assert.equal(html.dataset.racing,'riviera');
+  saveRacingChoice('metropolis');
+  window.dispatchEvent(Object.assign(new Event('storage'),{key:racingKey}));
+  assert.equal(html.dataset.racing,'metropolis');
+  values.delete(racingKey);
+  window.dispatchEvent(new Event('tascabit-preferences-reset'));
+  assert.equal(html.dataset.racing,'riviera');
+  localStorage.setItem=()=>{throw Error('Storage unavailable')};
+  night.click();
+  assert.equal(card.href,'racing.html?theme=metropolis');
+  assert.match(get('racing-status').textContent,/solo qui/);
+  day.click();
+  assert.equal(card.href,'racing.html?theme=riviera');
+  assert.equal(values.get('tascabit-racing-best'),'3021');
+  assert.equal(values.get('tascabit-save-racing'),'saved');
 });
 
 test('pinball can switch among all four tables without changing the shared record',t=>{

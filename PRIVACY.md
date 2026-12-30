@@ -23,9 +23,9 @@ On the home screen, open **Settings → Privacy and data** or **Theme → Privac
 
 | Action | Effect |
 | --- | --- |
-| **Reset high scores** | Resets all seven records. Saves and preferences remain. Resuming a game only updates its record after you earn more points. |
+| **Reset high scores** | Resets all records. Saves and preferences remain. Resuming a game only updates its record after you earn more points. |
 | **Reset preferences** | Restores defaults and forgets the last game. Keeps scores, saves and the welcome guide flag. Reopen games to apply the defaults. |
-| **Delete saved games** | Deletes saves and their backups for all seven games. Scores and preferences remain. |
+| **Delete saved games** | Deletes saves and their backups for all games. Scores and preferences remain. |
 | **Clear all app data** | Removes all of the above and the welcome guide flag. The guide may appear again. |
 
 **Deletion cannot be undone.** Close other game tabs first. If the app reports an incomplete operation, check site storage permissions and try again. As a last resort, clear site data in your browser. This may also remove data from other applications on the same origin. Repeat separately for any other profile or installation with its own storage.

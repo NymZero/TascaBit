@@ -2,14 +2,14 @@
 
 # <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
 
-<p align="center"><strong>Seven games. One arcade in your pocket.</strong></p>
+<p align="center"><strong>Eight games. One arcade in your pocket.</strong></p>
 
-TascaBit is a free, open source collection of arcade games for your browser. Play a quick round with one thumb, try a different pinball table or pick up a saved game. No account, ads or in-app purchases.
+TascaBit is a free, open source collection of arcade games for your browser. Steer through traffic with one thumb, try a different pinball table or pick up a saved game. No account, ads or in-app purchases.
 
 <p align="center">
-  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="29.97%" alt="Italian Mini arcade home screen showing all seven games, Sonar Squad in Patrol and pause badges for saved games"></a>
-  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="30.56%" alt="Rex Rebound pinball table with a dinosaur, two ramps and the Play button"></a>
-  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="33.44%" alt="Customize menu in Italian with Mini arcade selected from four home screen layouts"></a>
+  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="30.90%" alt="Mini arcade home screen with all eight games and a paused race in Riviera at the top"></a>
+  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="28.91%" alt="Rex Rebound pinball table with a dinosaur, two ramps and the Play button"></a>
+  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="34.20%" alt="Customize menu with Mini arcade selected from four home screen layouts"></a>
 </p>
 <p align="center"><em>Mini arcade &nbsp;·&nbsp; Rex Rebound &nbsp;·&nbsp; Customize</em></p>
 
@@ -29,10 +29,11 @@ This command makes [`dist/`](dist/) available only on your computer. Opening `in
 
 ## Games and controls
 
-On the TascaBit home screen, tap a cover to open a game. Six games offer **14 themes** between them. Each game keeps one high score across its themes. Caterpillar has a fixed look.
+On the TascaBit home screen, tap a cover to open a game. Choose from **16 themes** across seven of the eight games. Caterpillar has a fixed look. Each game keeps one high score across its themes.
 
 | Game | How to play | Themes |
 | --- | --- | --- |
+| <a href="dist/assets/home/riviera.webp"><img src="dist/assets/home/riviera.webp" width="116" alt="Racing cover with a turquoise convertible on the coast"></a><br>**Racing** | The car accelerates automatically. Drag left or right to steer and overtake. Each checkpoint you reach in time earns you extra seconds and 500 points. | Riviera · Metropolis |
 | <a href="dist/assets/home/patrol.webp"><img src="dist/assets/home/patrol.webp" width="116" alt="Cover for Patrol"></a><br>**Patrol** | Hold and drag to move and fire. Clear each wave before it reaches you. | Canyon Cadets · Sonar Squad |
 | <a href="dist/assets/home/maze.webp"><img src="dist/assets/home/maze.webp" width="116" alt="Cover for Maze"></a><br>**Maze** | Swipe before a junction to queue a turn. Collect dots and grab a star to turn the tables on your pursuers. | Astro Swerve · Goblin Juke |
 | <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="116" alt="Cover for Pinball"></a><br>**Pinball** | Hold **Launch** and release. Tap either side to work its pair of flippers and light the targets. | Temple Prowl · Rex Rebound · Plunder Tilt · Nitro Sundown |
@@ -48,6 +49,7 @@ Start a game and give the play area focus. To pause, press `Esc` or use the on-s
 
 | Game | Keys |
 | --- | --- |
+| Racing | Use `←` `→` or `A` `D` to steer and `Esc` to pause or resume. When no button or link has focus, press `Space` or `Enter` to start or resume the race. |
 | Patrol | `←` `→` move, `Space` fires |
 | Maze and Caterpillar | Arrow keys or `W` `A` `S` `D` steer |
 | Pinball | `←` `→` or `A` `D` operate the flippers. Hold and release `Space` to launch, then press it to nudge the table |
@@ -61,13 +63,22 @@ Start a game and give the play area focus. To pause, press `Esc` or use the on-s
 
 Open **Theme** on the home screen and select a game to change its artwork. In Maze and Caterpillar, tap **Arrows** if you prefer direction buttons to swipes.
 
+In **Theme → Racing**, choose **Riviera** for a coastal drive at sunset with analogue gauges or **Metropolis** for a night race with a digital dashboard. You can also switch themes while paused. Both themes share the same saved race and high score.
+
+<p align="center">
+  <a href="docs/screenshots/racing-riviera.jpg"><img src="docs/screenshots/racing-riviera.jpg" width="38.38%" alt="Riviera on stage 11, with a turquoise convertible rounding a coastal bend at sunset and analogue gauges below"></a>
+  <a href="docs/screenshots/racing-metropolis.jpg"><img src="docs/screenshots/racing-metropolis.jpg" width="39.62%" alt="Stage 1 of Metropolis, with a silver coupé on a wet, neon-lit road. The marker on the digital dashboard shows progress towards the next checkpoint."></a>
+</p>
+<p align="center"><em>Racing on iPhone &nbsp;·&nbsp; Riviera &nbsp;·&nbsp; Metropolis</em></p>
+
 <details>
-<summary><strong>Compare all 14 game themes</strong></summary>
+<summary><strong>Compare all 16 game themes</strong></summary>
 
 These are the previews from the theme picker and the covers of the four pinball tables. Select an image to see it at full size.
 
 | Game | Theme | Theme |
 | --- | :---: | :---: |
+| Racing | <a href="dist/assets/home/riviera-preview.webp"><img src="dist/assets/home/riviera-preview.webp" width="160" alt="A turquoise convertible on a palm-lined coastal road at sunset"></a><br>**Riviera** | <a href="dist/assets/home/metropolis-preview-en.webp"><img src="dist/assets/home/metropolis-preview-en.webp" width="160" alt="A silver coupé on a wet city street lit by neon signs"></a><br>**Metropolis** |
 | Patrol | <a href="dist/assets/home/canyon-cadets-preview.webp"><img src="dist/assets/home/canyon-cadets-preview.webp" width="160" alt="A biplane over the canyon at sunset"></a><br>**Canyon Cadets** | <a href="dist/assets/home/sonar-squad-preview.webp"><img src="dist/assets/home/sonar-squad-preview.webp" width="160" alt="A submarine among the corals"></a><br>**Sonar Squad** |
 | Maze | <a href="dist/assets/home/astro-swerve-preview.webp"><img src="dist/assets/home/astro-swerve-preview.webp" width="160" alt="A yellow spacecraft in a blue maze"></a><br>**Astro Swerve** | <a href="dist/assets/home/goblin-juke-preview.webp"><img src="dist/assets/home/goblin-juke-preview.webp" width="160" alt="A green goblin in a purple maze"></a><br>**Goblin Juke** |
 | Pinball | <a href="dist/assets/home/temple-prowl.webp"><img src="dist/assets/home/temple-prowl.webp" width="216" alt="Golden feline mask and green bumpers"></a><br>**Temple Prowl** | <a href="dist/assets/home/rex-rebound.webp"><img src="dist/assets/home/rex-rebound.webp" width="216" alt="Red dinosaur and fiery targets"></a><br>**Rex Rebound** |
@@ -85,7 +96,7 @@ For the home screen, choose a layout under **Theme**. You can browse large cards
 | <a href="dist/assets/home/classic.webp"><img src="dist/assets/home/classic.webp" width="146" alt="Large game cards in a single column"></a> | <a href="dist/assets/home/mini.webp"><img src="dist/assets/home/mini.webp" width="146" alt="Grid of pixel art covers"></a> | <a href="dist/assets/home/records.webp"><img src="dist/assets/home/records.webp" width="146" alt="High scores beside each game on a light background"></a> | <a href="dist/assets/home/recent.webp"><img src="dist/assets/home/recent.webp" width="146" alt="The last game played above the list"></a> |
 
 - **Language** — Under **Settings → Language**, choose **English**, **Italiano** or **Automatic**. Automatic uses Italian when the browser’s primary language is Italian and English otherwise.
-- **Sound** — **Settings → Sound effects** controls all seven games. The speaker button in each game changes the same setting.
+- **Sound** — **Settings → Sound effects** controls all eight games. The speaker button in each game changes the same setting.
 
 ## Add to Home Screen
 
@@ -130,7 +141,7 @@ The app uses HTML, CSS and JavaScript modules. It draws the games with Canvas, s
 | Path | Contents |
 | --- | --- |
 | [`dist/index.html`](dist/index.html) | Home screen and settings |
-| [`dist/`](dist/) | Seven game pages, engines, rendering, controls, shared modules and manifests |
+| [`dist/`](dist/) | Eight game pages, engines, rendering, controls, shared modules and manifests |
 | [`dist/assets/`](dist/assets/) | Local artwork, icons and font |
 | [`dist/languages/en.json`](dist/languages/en.json) | English translations keyed by the Italian text in HTML and JavaScript |
 | [`art/`](art/) | Artwork sources, cover generators and the font generator |
@@ -158,6 +169,14 @@ node art/brick-covers.mjs
 node art/bubble-covers.mjs
 node art/maze-covers.mjs
 node art/patrol-covers.mjs
+```
+
+For Racing, build both themes before generating the covers, icons and previews. Each theme build rewrites its panorama, sprite sheet and sprite coordinates.
+
+```sh
+node art/riviera/build.mjs
+node art/metropolis/build.mjs
+node art/racing-covers.mjs
 ```
 
 Both Blocks themes use the same 10 × 18 board. Both Maze themes use the same 21 × 25 map. Its 303 walkable squares each have at least two exits even without the side tunnel.

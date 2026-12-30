@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {saveKey,slotKeys,readSlot,storeSave,encodeSave,decodeSave,restoreEngine,advanceBoundary} from '../dist/save-state.mjs';
 import {checkpoint} from '../dist/checkpoint.mjs';
+import {RivieraRun} from '../dist/racing-engine.mjs';
 import {PinballGame} from '../dist/pinball-engine.mjs';
 import {MazeGame} from '../dist/maze-engine.mjs';
 import {BubbleGame} from '../dist/bubble-engine.mjs';
@@ -311,10 +312,11 @@ async function privacy(data,tab=new Map()){
 
 test('delete saves and erase app data require independent confirmation, scoped to TascaBit',async()=>{
   const other=[['pomodoro','x'],['tascabit-other-best','123'],['tascabit-save-unrelated','keep']];
+  const cabinets=[...games,'racing'];
   const prefs=['sound','language','home-theme','app-icon','last-game','caterpillar-arrows','maze-arrows',
-    'pinball-theme','brick-theme','block-theme','patrol-theme','bubble-theme','maze-theme',
-    'install-guide-seen',...games.map(id=>id+'-best')].map(k=>['tascabit-'+k,'1']);
-  const saves=games.flatMap(slotKeys).map(k=>[k,'test']);
+    'pinball-theme','brick-theme','block-theme','patrol-theme','bubble-theme','maze-theme','racing-theme',
+    'install-guide-seen',...cabinets.map(id=>id+'-best')].map(k=>['tascabit-'+k,'1']);
+  const saves=cabinets.flatMap(slotKeys).map(k=>[k,'test']);
   const all=[...other,...prefs,...saves],data=new Map(all),tab=new Map(all);
   const click=await privacy(data,tab);
   await click('delete-saves');await click('delete-all');
@@ -455,4 +457,25 @@ test('damaged tab copies still allow recovery from matching persistent storage',
   assert.equal(storeSave('blocks',first),'local');
   assert.equal(data.get(backup),first);
   assert.equal(tab.size,0);
+});
+
+test('Racing restart discards both copies before countdown but respects newer saves',()=>{
+  const data=new Map(),ui=page(data),r=new RivieraRun();
+  const slot=checkpoint('racing',{state:()=>r,phase:()=>r.phase});
+  r.start();
+  slot.begin();
+  r.step();
+  slot.save(true);
+  assert.ok(readSlot('racing').backup);
+  assert.equal(slot.discard(),true);
+  window.dispatchEvent(new Event('pagehide'));
+  assert.equal(data.size,0);
+
+  slot.begin();
+  r.step();
+  const newer=encodeSave('racing',r);
+  storeSave('racing',newer);
+  assert.equal(slot.discard(),false);
+  assert.ok(ui.dialog()?.open);
+  assert.equal(readSlot('racing').raw,newer);
 });

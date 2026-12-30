@@ -1,4 +1,4 @@
-TascaBit — A collection of seven browser-based arcade games
+TascaBit — A collection of eight browser-based arcade games
 Copyright (C) 2026 The TascaBit Authors
 SPDX-License-Identifier: GPL-3.0-or-later
 

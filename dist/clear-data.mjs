@@ -4,7 +4,7 @@ import {resetRecords} from './record.mjs';
 const preferences = [
   'tascabit-sound', 'tascabit-language', 'tascabit-home-theme', 'tascabit-app-icon', 'tascabit-last-game',
   'tascabit-caterpillar-arrows', 'tascabit-maze-arrows', 'tascabit-pinball-theme',
-  'tascabit-brick-theme', 'tascabit-block-theme', 'tascabit-patrol-theme', 'tascabit-bubble-theme', 'tascabit-maze-theme'
+  'tascabit-brick-theme', 'tascabit-block-theme', 'tascabit-patrol-theme', 'tascabit-bubble-theme', 'tascabit-maze-theme', 'tascabit-racing-theme'
 ];
 const saves=gameIds.flatMap(slotKeys);
 const allData=[...saves,...preferences,'tascabit-install-guide-seen'];

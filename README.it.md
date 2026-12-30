@@ -2,14 +2,14 @@
 
 # <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
 
-<p align="center"><strong>Sette giochi. Una sala giochi in tasca.</strong></p>
+<p align="center"><strong>Otto giochi. Una sala giochi in tasca.</strong></p>
 
-TascaBit è una raccolta gratuita e open source di giochi arcade per il browser. Gioca con un dito, prova un altro tavolo da flipper o riprendi una partita in sospeso. Nessun account, nessuna pubblicità e nessun acquisto in-app.
+TascaBit è una raccolta gratuita e open source di giochi arcade per il browser. Guida con un dito, prova un altro tavolo da flipper o riprendi una partita in sospeso. Nessun account, nessuna pubblicità e nessun acquisto in-app.
 
 <p align="center">
-  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="29.97%" alt="Home Mini arcade con i sette giochi, il tema Sonar Squad di Pattuglia e i simboli di pausa delle partite in sospeso"></a>
-  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="30.56%" alt="Tavolo da flipper Rex Rebound con il dinosauro, le due rampe e il pulsante per giocare"></a>
-  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="33.44%" alt="Menu Personalizza con Mini arcade selezionato tra i quattro temi della home"></a>
+  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="30.90%" alt="Home Mini arcade con tutti e otto i giochi e una gara in pausa su Riviera in cima alla pagina"></a>
+  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="28.91%" alt="Tavolo da flipper Rex Rebound con il dinosauro, le due rampe e il pulsante per giocare"></a>
+  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="34.20%" alt="Menu Personalizza con Mini arcade selezionato tra i quattro temi della home"></a>
 </p>
 <p align="center"><em>Mini arcade &nbsp;·&nbsp; Rex Rebound &nbsp;·&nbsp; Personalizza</em></p>
 
@@ -29,10 +29,11 @@ Il comando rende la cartella [`dist/`](dist/) accessibile solo da questo compute
 
 ## Giochi e comandi
 
-Nella home di TascaBit tocca una copertina per aprire il gioco. Sei giochi offrono in tutto **14 temi**. Ogni gioco mantiene un unico record per tutti i suoi temi. Bruco ha una grafica fissa.
+Nella home di TascaBit tocca una copertina per aprire il gioco. Puoi scegliere tra **16 temi** per sette degli otto giochi. Bruco ha una grafica fissa. Ogni gioco mantiene un unico record per tutti i suoi temi.
 
 | Gioco | Come si gioca | Temi |
 | --- | --- | --- |
+| <a href="dist/assets/home/riviera.webp"><img src="dist/assets/home/riviera.webp" width="116" alt="Copertina di Corse con la decappottabile turchese sulla costa"></a><br>**Corse** | L’auto accelera da sola. Trascina il dito di lato per sterzare e sorpassare. Ogni checkpoint raggiunto in tempo ti dà secondi extra e 500 punti. | Riviera · Metropoli |
 | <a href="dist/assets/home/patrol.webp"><img src="dist/assets/home/patrol.webp" width="116" alt="Copertina di Pattuglia"></a><br>**Pattuglia** | Tieni premuto e trascina per muoverti e sparare. Ferma ogni ondata prima che ti raggiunga. | Canyon Cadets · Sonar Squad |
 | <a href="dist/assets/home/maze.webp"><img src="dist/assets/home/maze.webp" width="116" alt="Copertina di Labirinto"></a><br>**Labirinto** | Scorri prima di un incrocio per anticipare la svolta. Raccogli i punti e prendi una stella per catturare chi ti insegue. | Astro Swerve · Goblin Juke |
 | <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="116" alt="Copertina di Flipper"></a><br>**Flipper** | Tieni premuto **Lancia** e rilascia. Tocca i lati del tavolo per azionare le due coppie di palette e accendere i bersagli. | Temple Prowl · Rex Rebound · Plunder Tilt · Nitro Sundown |
@@ -48,6 +49,7 @@ Avvia una partita e seleziona l’area di gioco. Per mettere in pausa, premi `Es
 
 | Gioco | Tasti |
 | --- | --- |
+| Corse | Usa `←` `→` o `A` `D` per sterzare e `Esc` per mettere in pausa o riprendere. Se nessun pulsante o link ha il focus, premi `Spazio` o `Invio` per avviare o riprendere la gara. |
 | Pattuglia | `←` `→` per muoverti, `Spazio` per sparare |
 | Labirinto e Bruco | Frecce direzionali o `W` `A` `S` `D` per cambiare direzione |
 | Flipper | `←` `→` o `A` `D` per le palette. Tieni premuto e rilascia `Spazio` per lanciare, poi premilo per dare una scossa al tavolo |
@@ -61,13 +63,22 @@ Avvia una partita e seleziona l’area di gioco. Per mettere in pausa, premi `Es
 
 Apri **Tema** nella home e seleziona un gioco per cambiarne la grafica. In Labirinto e Bruco puoi attivare **Frecce** se preferisci i pulsanti direzionali ai gesti.
 
+In **Tema → Corse** scegli **Riviera** per guidare lungo la costa al tramonto con strumenti analogici o **Metropoli** per correre di notte in città con il cruscotto digitale. Puoi cambiare tema anche in pausa. I due temi condividono la stessa partita salvata e lo stesso record.
+
+<p align="center">
+  <a href="docs/screenshots/racing-riviera.jpg"><img src="docs/screenshots/racing-riviera.jpg" width="38.38%" alt="Tappa 11 di Riviera, con la decappottabile turchese in curva sulla costa al tramonto e gli strumenti analogici in basso"></a>
+  <a href="docs/screenshots/racing-metropolis.jpg"><img src="docs/screenshots/racing-metropolis.jpg" width="39.62%" alt="Tappa 1 di Metropoli, con la coupé argentata e i riflessi dei neon sull’asfalto bagnato. Il cursore sul cruscotto digitale indica l’avanzamento verso il prossimo checkpoint."></a>
+</p>
+<p align="center"><em>Corse su iPhone &nbsp;·&nbsp; Riviera &nbsp;·&nbsp; Metropoli</em></p>
+
 <details>
-<summary><strong>Confronta tutti i 14 temi dei giochi</strong></summary>
+<summary><strong>Confronta tutti i 16 temi dei giochi</strong></summary>
 
 Qui trovi le anteprime del menu dei temi e le copertine dei quattro tavoli da flipper. Seleziona un’immagine per aprirla a grandezza naturale.
 
 | Gioco | Tema | Tema |
 | --- | :---: | :---: |
+| Corse | <a href="dist/assets/home/riviera-preview.webp"><img src="dist/assets/home/riviera-preview.webp" width="160" alt="Una decappottabile turchese sulla strada costiera tra le palme al tramonto"></a><br>**Riviera** | <a href="dist/assets/home/metropolis-preview.webp"><img src="dist/assets/home/metropolis-preview.webp" width="160" alt="Una coupé argentata sull’asfalto bagnato tra le insegne al neon della città"></a><br>**Metropoli** |
 | Pattuglia | <a href="dist/assets/home/canyon-cadets-preview.webp"><img src="dist/assets/home/canyon-cadets-preview.webp" width="160" alt="Un biplano sul canyon al tramonto"></a><br>**Canyon Cadets** | <a href="dist/assets/home/sonar-squad-preview.webp"><img src="dist/assets/home/sonar-squad-preview.webp" width="160" alt="Un sottomarino tra i coralli"></a><br>**Sonar Squad** |
 | Labirinto | <a href="dist/assets/home/astro-swerve-preview.webp"><img src="dist/assets/home/astro-swerve-preview.webp" width="160" alt="Una navicella gialla nel labirinto blu"></a><br>**Astro Swerve** | <a href="dist/assets/home/goblin-juke-preview.webp"><img src="dist/assets/home/goblin-juke-preview.webp" width="160" alt="Un goblin verde nel labirinto viola"></a><br>**Goblin Juke** |
 | Flipper | <a href="dist/assets/home/temple-prowl.webp"><img src="dist/assets/home/temple-prowl.webp" width="216" alt="Maschera felina dorata e respingenti verdi"></a><br>**Temple Prowl** | <a href="dist/assets/home/rex-rebound.webp"><img src="dist/assets/home/rex-rebound.webp" width="216" alt="Dinosauro rosso e bersagli infuocati"></a><br>**Rex Rebound** |
@@ -85,7 +96,7 @@ In **Tema** puoi anche scegliere come organizzare la home. Sfoglia le schede gra
 | <a href="dist/assets/home/classic.webp"><img src="dist/assets/home/classic.webp" width="146" alt="Grandi schede di gioco in una colonna"></a> | <a href="dist/assets/home/mini.webp"><img src="dist/assets/home/mini.webp" width="146" alt="Griglia di copertine in pixel art"></a> | <a href="dist/assets/home/records.webp"><img src="dist/assets/home/records.webp" width="146" alt="Punteggi accanto ai giochi su sfondo chiaro"></a> | <a href="dist/assets/home/recent.webp"><img src="dist/assets/home/recent.webp" width="146" alt="Ultimo gioco aperto sopra l’elenco"></a> |
 
 - **Lingua** — In **Impostazioni → Lingua** scegli **English**, **Italiano** o **Automatica**. La modalità automatica usa l’italiano se è la lingua principale del browser e l’inglese negli altri casi.
-- **Audio** — **Impostazioni → Effetti sonori** regola l’audio per tutti e sette i giochi. Il pulsante con l’altoparlante in ciascun gioco modifica la stessa preferenza.
+- **Audio** — **Impostazioni → Effetti sonori** regola l’audio per tutti e otto i giochi. Il pulsante con l’altoparlante in ciascun gioco modifica la stessa preferenza.
 
 ## Aggiungi alla Home
 
@@ -130,7 +141,7 @@ L’app usa HTML, CSS e moduli JavaScript. Disegna i giochi con Canvas, sintetiz
 | Percorso | Contenuto |
 | --- | --- |
 | [`dist/index.html`](dist/index.html) | Home e impostazioni |
-| [`dist/`](dist/) | Pagine dei sette giochi, motori, grafica, comandi, moduli condivisi e manifest |
+| [`dist/`](dist/) | Pagine degli otto giochi, motori, grafica, comandi, moduli condivisi e manifest |
 | [`dist/assets/`](dist/assets/) | Immagini, icone e font locali |
 | [`dist/languages/en.json`](dist/languages/en.json) | Traduzioni inglesi che usano come chiavi i testi italiani presenti in HTML e JavaScript |
 | [`art/`](art/) | Sorgenti grafici, generatori delle copertine e generatore del font |
@@ -158,6 +169,14 @@ node art/brick-covers.mjs
 node art/bubble-covers.mjs
 node art/maze-covers.mjs
 node art/patrol-covers.mjs
+```
+
+Per Corse, rigenera entrambi i temi prima di creare le copertine, le icone e le anteprime. Il generatore di ciascun tema sovrascrive il panorama, il foglio degli elementi grafici e le relative coordinate.
+
+```sh
+node art/riviera/build.mjs
+node art/metropolis/build.mjs
+node art/racing-covers.mjs
 ```
 
 I due temi di Blocchi condividono il campo da 10 × 18. Quelli di Labirinto usano la stessa mappa da 21 × 25. Ognuna delle 303 caselle percorribili ha almeno due uscite anche escludendo il tunnel laterale.

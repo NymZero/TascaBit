@@ -64,6 +64,8 @@ em {font-style: normal}
   border: 1px solid var(--line);
 }
 #theme svg {width: 17px; height: 17px; color: var(--accent)}
+.racing {--art: url("assets/home/riviera.webp"); --icon: url("assets/home/riviera-icon.webp"); --tint: #24143c; --color: #6affec}
+[data-racing=metropolis] .racing {--art: url("assets/home/metropolis.webp"); --icon: url("assets/home/metropolis-icon.webp"); --tint: #0c0937; --color: #ff9aee}
 .patrol {--art: url("assets/home/patrol.webp"); --icon: url("assets/home/patrol-icon.webp"); --tint: #27112d; --color: #ffd273}
 .maze {--art: url("assets/home/maze.webp"); --icon: url("assets/home/maze-icon.webp"); --tint: #071340; --color: #54faff}
 .pinball {--art: url("assets/home/plunder-tilt.webp"); --icon: url("assets/home/pinball-icon.webp"); --tint: #122443; --color: #59ebff}
@@ -129,14 +131,14 @@ em {font-style: normal}
   background: var(--panel);
   border: 1px solid #a3afed2e;
 }
-[data-theme=mini] .game:not(.patrol) {
+[data-theme=mini] .game:not(.banner) {
   grid-template-columns: 1fr auto;
   grid-template-rows: auto auto;
 }
 [data-theme=mini] .scene {grid-column: 1/-1; width: 100%; aspect-ratio: 1.6}
-[data-theme=mini] .patrol .scene {aspect-ratio: auto}
+[data-theme=mini] .banner .scene {aspect-ratio: auto}
 [data-theme=mini] .name {font-size: clamp(15px,10.5cqw,20px); margin: 14px 0 14px 12px}
-[data-theme=mini] .game:not(.patrol) .play {
+[data-theme=mini] .game:not(.banner) .play {
   display: flex;
   width: 25px;
   height: 25px;
@@ -145,23 +147,23 @@ em {font-style: normal}
   border-radius: 50%;
   margin: 0 11px 0 2px;
 }
-[data-theme=mini] .patrol, .featured {
+[data-theme=mini] .banner, .featured {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0,1fr);
   justify-items: start;
   align-content: center;
 }
-[data-theme=mini] .patrol {min-height: clamp(126px,16dvh,180px); padding: 10px 16px}
-[data-theme=mini] .patrol .scene, .featured .scene {
+[data-theme=mini] .banner {min-height: clamp(126px,16dvh,180px); padding: 10px 16px}
+[data-theme=mini] .banner .scene, .featured .scene {
   position: absolute;
   grid-column: auto; z-index: -1;
   inset: 0; width: 100%; height: 100%;
 }
-[data-theme=mini] .patrol .scene {
+[data-theme=mini] .banner .scene {
   background-image: linear-gradient(90deg,#091729eb, #09172970 40%,transparent 65%),var(--art);
   background-size: 100% 100%;
 }
-[data-theme=mini] .patrol .name {
+[data-theme=mini] .banner .name {
   max-width: 7em;
   width: 46%;
   margin: 0;
@@ -170,7 +172,7 @@ em {font-style: normal}
   font-weight: 850;
   color: #fff;
 }
-[data-theme=mini] .patrol .play, .featured .play {
+[data-theme=mini] .banner .play, .featured .play {
   display: flex;
   gap: 7px;
   margin-top: 13px;
@@ -180,7 +182,7 @@ em {font-style: normal}
   color: #10232c;
   background: #b5f7c3;
 }
-[data-theme=mini] .patrol .play::after, .featured .play::after {content:"Gioca"}
+[data-theme=mini] .banner .play::after, .featured .play::after {content:"Gioca"}
 
 /* Classica */
 [data-theme=classic] {--bg: #111411; --accent: #bcf86a; --quiet: #b5beb2; --panel: #202820}
@@ -206,6 +208,12 @@ em {font-style: normal}
   grid-column: auto; z-index: -1;
   background-position: center;
   mask-image: linear-gradient(90deg, transparent 3%, #0003 23%, black 70%);
+}
+[data-theme=classic] .racing .scene {
+  inset-inline-start: 0;
+  background-size: auto 100%;
+  background-position: right center;
+  mask-image: linear-gradient(90deg, transparent 10%, #0005 32%, black 57%);
 }
 [data-theme=classic] .patrol .scene {inset-inline-start: 22%; background-position: right; mask-image: linear-gradient(90deg, transparent 8%, #0003 40%, black 73%)}
 [data-theme=classic] .number {display: block; color: var(--color)}
@@ -237,7 +245,7 @@ em {font-style: normal}
   column-gap: clamp(10px,3.8vw,18px);
   padding-block: 10px;
 }
-[data-theme=records] .game {grid-template-columns: auto minmax(0,1fr) auto 7px; min-height: clamp(71px,10.8dvh,92px)}
+[data-theme=records] .game {grid-template-columns: auto minmax(0,1fr) auto 7px; min-height: clamp(71px,9.6dvh,92px)}
 [data-theme=records] .game + .game {border-top: 1px solid #d5cfc4}
 [data-theme=records] .scene, [data-theme=recent] .game:not(.featured) .scene {
   background-image: var(--icon);
@@ -269,6 +277,11 @@ em {font-style: normal}
 .featured .scene {
   background-image: linear-gradient(90deg, #0d0a23f5, #17132d9c 44%, transparent 85%), var(--art);
 }
+.featured.racing .scene {
+  background-image: linear-gradient(90deg, #100c24fa, #150e2b9c 38%, transparent 70%), var(--art);
+  background-position: 70% center;
+}
+.featured.racing .name {font-size: clamp(30px,11cqw,46px)}
 .featured.patrol .scene {background-position: right; background-size: 100% 100%}
 .featured.blocks .scene {--art: url("assets/home/blocks-wide.webp")}
 .feature-label {display: block; color: #ffdbbd}
@@ -339,32 +352,50 @@ dialog form {margin: 0 0 14px 3px}
   #theme {padding: 0 9px}
   [data-theme=classic] .game {padding-inline: 14px}
   [data-theme=mini] .name {margin-left: 9px}
-  [data-theme=mini] .game:not(.patrol) .play {margin-right: 7px}
+  [data-theme=mini] .game:not(.banner) .play {margin-right: 7px}
   [data-theme=classic] .count {font-size: 10px}
   .options button {padding: 9px; gap: 8px}
 }
 @media (min-width: 800px) {
   [data-theme=mini] main {max-width: 944px; padding-top: 40px}
   [data-theme=mini] .intro {margin: 28px 0 18px}
-  [data-theme=mini] nav {grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px}
-  [data-theme=mini] .game:not(.patrol) .scene {aspect-ratio: 1.65}
-  [data-theme=mini] .patrol {min-height: 222px; padding-left: 32px}
-  [data-theme=mini] .patrol .scene {background-size: 100% 100%, auto 100%; background-position: right; background-color: #092336}
-  [data-theme=mini] .patrol .name {width: auto; max-width: none; font-size: 41px}
-  [data-theme=mini] .patrol .play {padding: 10px 20px; font-size: 16px}
+  [data-theme=mini] nav {grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20px}
+  [data-theme=mini] .game:not(.banner) {grid-column: span 2}
+  [data-theme=mini] .game:not(.banner) .scene {aspect-ratio: 1.65}
+  [data-theme=mini] .banner {grid-column: span 3; min-height: 178px; padding-left: 20px}
+  [data-theme=mini] .banner .scene {background-position: right}
+  [data-theme=mini] .banner .name {width: auto; max-width: none; font-size: 32px}
+  [data-theme=mini] .banner .play {padding: 10px 20px; font-size: 16px}
   [data-theme=classic] main {max-width: 908px; padding-top: 35px}
   [data-theme=classic] nav {grid-template-columns: repeat(2, minmax(0,1fr))}
   [data-theme=classic] .ask br {display: none}
-  [data-theme=classic] .patrol {grid-column: 1/-1}
-  [data-theme=classic] .patrol .scene {background-size: auto 100%}
   [data-theme=records] main, [data-theme=recent] main {max-width: 640px}
 }
 
 /* Home screen artwork is independent of the four themes. */
 #theme {padding-left: 8px}
 #icon-preview, .icon-grid img {border-radius: 22%; box-shadow: 0 0 0 1px var(--line)}
-.sections {display: flex; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 14px}
-.sections button {flex: 1; font-size: clamp(13px, 3.5vw, 14px); padding: 12px 0; color: var(--quiet); font-weight: 650; border-radius: 10px}
+.sections {
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  gap: 2px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.sections button {
+  grid-column: span 4;
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 10px;
+}
+.sections :is(#racing-section,#table-section,#brick-section,#block-section) {grid-column: span 3}
+@media (max-width:355px) {.sections button {font-size: 13px}}
 .sections [aria-pressed=true], #install, #copy-install {background: var(--accent); color: var(--bg)}
 .icon-grid {
   display: grid;
@@ -406,17 +437,28 @@ dialog form {margin: 0 0 14px 3px}
 [data-blocks="brass-lift"] .featured.blocks .scene {--art:url("assets/home/brass-lift-wide.webp")}
 .blocks .scene {image-rendering:pixelated}
 [data-patrol="sonar-squad"] .patrol {--art:url("assets/home/sonar-squad.webp"); --icon:url("assets/home/sonar-squad-icon.webp"); --tint:#061934; --color:#70ffe7}
-.patrol .scene {image-rendering:pixelated}
-[data-theme=mini] .patrol .description,.featured.patrol .description {
+.banner .scene {image-rendering:pixelated}
+[data-theme=mini] .racing .scene {
+  background-image: linear-gradient(90deg,var(--tint), transparent 55%),var(--art);
+  background-size: 100% 100%, auto 100%;
+  background-position: right center;
+}
+[data-theme=mini] .racing .play {background:var(--color)}
+@media (max-width: 529px) {
+  [data-theme=mini] .intro {margin: 12px 1px}
+  [data-theme=mini] nav {row-gap: clamp(9px,1.25dvh,12px)}
+  [data-theme=mini] .banner {min-height: clamp(112px,14.5dvh,140px); padding-block: 8px}
+  [data-theme=mini] .banner .play {margin-top: 8px}
+  [data-theme=mini] .game:not(.banner) .name {margin-block: 10px}
+  [data-theme=mini] .game:not(.banner) .scene {aspect-ratio: 1.75; max-height: max(80px,11dvh)}
+}
+[data-theme=mini] .banner .description,.featured.banner .description {
   display:block;margin-top:4px;color:var(--color);font-weight:650;font-size:15px;text-shadow:0 2px 4px var(--tint)
 }
 [data-bubble="moon-fair"] .bubble {--art:url("assets/home/moon-fair.webp"); --icon:url("assets/home/moon-fair-icon.webp"); --tint:#24104d; --color:#ffaae2}
 .bubble .scene {image-rendering:pixelated}
 [data-maze="goblin-juke"] .maze {--art:url("assets/home/goblin-juke.webp"); --icon:url("assets/home/goblin-juke-icon.webp"); --tint:#230a37; --color:#ff8bff}
 .maze .scene {image-rendering:pixelated}
-.sections {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-.sections button {min-height:44px;font-size:14px}
-@media (max-width:355px) {.sections button{font-size:13px}}
 
 /* Home controls and the installation guide share the active home palette. */
 header {container-type: inline-size}
@@ -513,7 +555,7 @@ header {container-type: inline-size}
   .language-choice {grid-template-columns: 26px 1fr; gap: 8px}
   #language {grid-column: 1/-1; width: 100%}
 }
-html:lang(en)[data-theme=mini] .patrol .play::after,
+html:lang(en)[data-theme=mini] .banner .play::after,
 html:lang(en) .featured .play::after {content: "Play"}
 html:lang(en)[data-theme=mini] .caterpillar .name {font-size: clamp(13px,10cqw,20px)}
 

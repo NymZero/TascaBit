@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#0e101c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="TascaBit">
-  <meta name="description" content="Sette classici da giocare con il touch. Scegli il tema di TascaBit e supera i tuoi record.">
+  <meta name="description" content="Otto giochi arcade da giocare con il touch. Scegli il tema di TascaBit e supera i tuoi record.">
   <title>TascaBit</title>
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/arcade-cabinet-v1-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/arcade-cabinet-v1-180.png">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="brick-themes.css">
   <script type="module" src="maze-home.mjs"></script>
   <script type="module" src="bubble-home.mjs"></script>
+  <script type="module" src="racing-home.mjs"></script>
   <script type="module" src="patrol-home.mjs"></script>
   <script type="module" src="block-home.mjs"></script>
   <script type="module" src="brick-home.mjs"></script>
@@ -40,7 +41,7 @@
     <header>
       <h1><svg aria-hidden="true"><use href="#pad"/></svg><span translate="no">Tasca<em>Bit</em></span></h1>
       <span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
-      <button id="theme" aria-label="Tema, icona, flipper, mattoni, blocchi, pattuglia, bolle, labirinto e privacy" hidden aria-haspopup="dialog" aria-controls="picker">
+      <button id="theme" aria-label="Tema, icona, corse, flipper, mattoni, blocchi, pattuglia, bolle, labirinto e privacy" hidden aria-haspopup="dialog" aria-controls="picker">
         <img id="icon-preview" width="23" height="23" alt="" src="assets/icons/arcade-cabinet-v1-48.png">Tema
       </button>
       <button id="settings" hidden aria-label="Impostazioni" title="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu">
@@ -53,12 +54,20 @@
     <div class="intro">
       <span class="ask">A cosa <br>giochiamo<em>?</em></span>
       <span class="choose">Scegli un gioco</span>
-      <span class="count">07 giochi</span>
+      <span class="count">08 giochi</span>
       <span class="heading">I tuoi giochi</span>
       <span class="heading"><svg aria-hidden="true"><use href="#cup"/></svg>Record</span>
     </div>
     <nav aria-label="Scegli un gioco">
-      <a href="patrol.html" class="game patrol" data-game="patrol">
+      <a href="racing.html" class="game racing banner" data-game="racing">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 008</span>
+        <span class="name">Corse</span>
+        <span class="description">Riviera</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="patrol.html" class="game patrol banner" data-game="patrol">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 007</span>
         <span class="name">Pattuglia</span>
@@ -126,6 +135,7 @@
       <button id="theme-section" aria-pressed="true" aria-controls="themes">Tema</button>
       <button id="icon-section" aria-pressed="false" aria-controls="icons">Icona</button>
       <button id="privacy-section" aria-pressed="false" aria-controls="privacy">Privacy</button>
+      <button id="racing-section" aria-pressed="false" aria-controls="racing-themes">Corse</button>
       <button id="table-section" aria-pressed="false" aria-controls="tables">Flipper</button>
       <button id="brick-section" aria-pressed="false" aria-controls="brick-themes">Mattoni</button>
       <button id="block-section" aria-pressed="false" aria-controls="block-themes">Blocchi</button>
@@ -180,6 +190,10 @@
         <button id="copy-install">Copia link</button>
         <input id="install-url" aria-label="Link per il browser" readonly hidden>
       </div>
+    </div>
+    <div id="racing-themes" hidden>
+      <div id="racing-grid" role="group" aria-label="Tema di Corse"></div>
+      <p id="racing-status" role="status"></p>
     </div>
     <div id="tables" hidden>
       <div id="table-grid" role="group" aria-label="Tema del Flipper"></div>

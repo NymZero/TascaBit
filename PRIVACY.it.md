@@ -23,9 +23,9 @@ Dalla home apri **Impostazioni → Privacy e dati** oppure **Tema → Privacy**.
 
 | Azione | Effetto |
 | --- | --- |
-| **Azzera i record** | Azzera tutti e sette i record. Mantiene partite e preferenze. Quando riprendi una partita, il record si aggiorna solo dopo aver guadagnato altri punti. |
+| **Azzera i record** | Azzera tutti i record. Mantiene partite e preferenze. Quando riprendi una partita, il record si aggiorna solo dopo aver guadagnato altri punti. |
 | **Ripristina le preferenze** | Ripristina i valori predefiniti e dimentica l’ultimo gioco. Mantiene record, partite e l’informazione che la guida è già apparsa. Riapri i giochi per applicare le modifiche. |
-| **Elimina partite salvate** | Elimina le partite e le copie di sicurezza di tutti e sette i giochi. Mantiene record e preferenze. |
+| **Elimina partite salvate** | Elimina le partite e le copie di sicurezza di tutti i giochi. Mantiene record e preferenze. |
 | **Cancella tutti i dati dell’app** | Elimina tutti i dati indicati sopra, compresa l’informazione che la guida è già apparsa. La guida potrebbe ricomparire. |
 
 **La cancellazione è irreversibile.** Prima chiudi le altre schede di gioco. Se l’app segnala un’operazione incompleta, verifica i permessi di archiviazione del sito e riprova. Come ultima opzione, cancella i dati del sito dal browser. Potresti eliminare anche i dati di altre applicazioni sulla stessa origine. Ripeti l’operazione per ogni altro profilo o installazione con memoria separata.

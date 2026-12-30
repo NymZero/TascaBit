@@ -1,9 +1,10 @@
+import {HZ} from './racing-engine.mjs';
 import {t} from './language.mjs';
 import {watchErasure} from './clear-data.mjs';
 import {readSlot,sameSlot,saveKey,storeSave,encodeSave,restoreEngine,advanceBoundary,withSaveLock} from './save-state.mjs';
 
 const names={caterpillar:'Bruco',maze:'Labirinto',blocks:'Blocchi',patrol:'Pattuglia',
-  bubble:'Bolle',bricks:'Mattoni',pinball:'Flipper'};
+  bubble:'Bolle',bricks:'Mattoni',pinball:'Flipper',racing:'Corse'};
 
 function make(tag, label, cls) {
   const el=document.createElement(tag);
@@ -40,6 +41,10 @@ function promptForSave(id,slot,choose) {
       stats.append(entry);
     }
     add('Punti',s.score);
+    if (id==='racing') {
+      add('Tappa',s.stage);
+      add('Tempo',Math.ceil((s.deadline-s.ticks)/HZ)+' s');
+    }
     if (s.level) add('Livello',s.level);
     if (s.wave) add('Ondata',s.wave);
     if (id==='blocks') add('Righe',s.lines);
@@ -147,6 +152,18 @@ export function checkpoint(id,{state,phase,create,angle,resume,start,pause}) {
     if (urgent) commit();
     else withSaveLock(commit);
   }
+  // A restart with a countdown abandons the previous match immediately.
+  // Never save the countdown itself or erase a newer revision from another tab.
+  function discard(){
+    if (conflict) return true;
+    active=false;
+    ticket++;
+    const result=storeSave(id,null,previous);
+    if (result==='conflict') { changed(); return false; }
+    if (result==='blocked') warn('Operazione incompleta. Controlla se il browser consente l’accesso ai dati del sito.');
+    previous=readSlot(id);
+    return true;
+  }
   function begin(isNew=true){
     if (conflict) return;
     active=true;
@@ -190,7 +207,7 @@ export function checkpoint(id,{state,phase,create,angle,resume,start,pause}) {
   }
   function reconcile(){
     if (sameSlot(readSlot(id),previous)) return;
-    if (active) changed();
+    if (active||(id==='racing'&&phase()==='count')) changed();
     else if (!conflict) offer();
   }
   window.addEventListener('storage',e=>{
@@ -207,5 +224,5 @@ export function checkpoint(id,{state,phase,create,angle,resume,start,pause}) {
     if (e.target?.closest?.('a[href="index.html"]')) save(true);
   },true);
   offer();
-  return {begin,save,tick};
+  return {begin,save,tick,discard};
 }

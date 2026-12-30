@@ -1,5 +1,6 @@
 // Treat local data as untrusted. Validate before displaying a score or handing
 // an object to the renderer or physics code. Same checks for primary and backup.
+import {validRace} from './racing-save.mjs';
 import {MAP,MazeGame} from './maze-engine.mjs';
 import {SHAPES,BlocksGame} from './blocks-engine.mjs';
 import {makeBricks} from './bricks-levels.mjs';
@@ -127,7 +128,7 @@ function pinball(s){
     (s.combo===null||(integer(s.combo.next,0,1)&&number(s.combo.until,0,s.time+9)));
 }
 
-const checks={caterpillar,maze,bricks,bubble,blocks,patrol,pinball};
+const checks={caterpillar,maze,bricks,bubble,blocks,patrol,pinball,racing:validRace};
 export function valid(id,s,angle){
   if (!s||!Object.hasOwn(checks,id)||!integer(s.score)) return false;
   if (['bricks','maze','bubble','blocks'].includes(id)&&!integer(s.level,1,1000001)) return false;

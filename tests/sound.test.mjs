@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gameSound} from '../dist/game-sounds.mjs';
+import {racingAudio} from '../dist/racing-audio.mjs';
+import {RivieraRun} from '../dist/racing-engine.mjs';
 import {cabinet} from '../dist/pinball-audio.mjs';
 import {BricksGame} from '../dist/bricks-engine.mjs';
 
@@ -19,13 +21,14 @@ function stage(t,initial=[]) {
     sound:button,'sound-setting':master,overlay:{hidden:false}
   })[id]});
   const param=()=>({
-    setValueAtTime(v){this.from=v},
+    setValueAtTime(v){this.from=this.value=v},
+    setTargetAtTime(v,t,constant){this.value=v;this.time=t;this.constant=constant},
     linearRampToValueAtTime(v){this.peak=v},
     exponentialRampToValueAtTime(v){this.to=v}
   });
-  const node=()=>({connect(){},disconnect(){this.cut=true}});
+  const node=()=>({connect(to){this.output=to},disconnect(){this.cut=true}});
   function tone(type){
-    return {...node(),type,frequency:param(),start(time){this.startTime=time;started.push(this)},
+    return {...node(),type,frequency:param(),playbackRate:param(),start(time){this.startTime=time;started.push(this)},
       stop(time){this.stopTime=time}};
   }
   class Context {
@@ -36,7 +39,10 @@ function stage(t,initial=[]) {
     createGain(){return {...node(),gain:param()}}
     createOscillator(){return tone('sine')}
     createBufferSource(){return tone('noise')}
-    createBuffer(ch,length){return {getChannelData:()=>new Float32Array(length)}}
+    createBuffer(ch,length,rate){
+      const samples=new Float32Array(length);
+      return {sampleRate:rate,getChannelData:()=>samples};
+    }
     async resume(){this.state='running'}
     async suspend(){this.state='suspended'}
   }
@@ -51,17 +57,17 @@ function stage(t,initial=[]) {
   return {values,button,master,document,window,contexts,started,gesture,localStorage};
 }
 
-test('all seven pages have a single accessible toggle and load the sound controller',()=>{
+test('all eight pages have a single accessible toggle and load the sound controller',()=>{
   const home=source('index.html');
   assert.match(home,/id="sound-setting" role="switch"/);
   assert.match(home,/src="sound.mjs"/);
-  const pages=['caterpillar','maze','bubble','blocks','patrol','bricks','pinball'];
+  const pages=['caterpillar','maze','bubble','blocks','patrol','bricks','pinball','racing'];
   for (const page of pages) {
     assert.match(home,new RegExp('<a href="'+page+'\\.html"[^>]*data-game="'+page+'"'));
     const html=source(page+'.html');
     assert.equal(html.split('id="sound"').length,2,page);
     assert.match(html,/id="sound" aria-label="Audio"/);
-    const js=source(page+'.js');
+    const js=source(page+(page==='racing'?'.mjs':'.js'));
     assert.match(js,/audio.stop\(\)/);
     assert.match(js,/audio.play\(/);
   }
@@ -189,4 +195,118 @@ test('if persistent storage is blocked a mute follows the same tab into another 
   s.window.dispatchEvent(new Event('tascabit-preferences-reset'));
   assert.equal(pinball.enabled,true);
   assert.equal(tab.has(key),false);
+});
+
+test('Racing uses the dashboard ratios and sounds one change when crossing each gear boundary',t=>{
+  const s=stage(t),audio=racingAudio(s.button),race=new RivieraRun();
+  audio.update(race);
+  assert.equal(s.contexts.length,0);
+  s.gesture();
+  audio.update(race);
+  const [motor,road,tyres]=s.started;
+  assert.equal(s.started.length,3);
+  assert.ok(s.started.every(n=>n.loop));
+  assert.equal(road.output.gain.value,0);
+  assert.equal(tyres.output.gain.value,0);
+  const limits=[0,48,88,133,170],ratios=[119,70,47,37,29];
+  for(let kmh=0;kmh<=230;kmh++){
+    s.contexts[0].currentTime+=.02;
+    race.speed=kmh/3.6;
+    const index=limits.filter(k=>k<=race.kmh).length-1;
+    const rpm=Math.min(7800,950+race.kmh*ratios[index]);
+    assert.equal(race.gear,index+1);
+    assert.equal(race.rpm,rpm);
+    audio.update(race);
+    assert.ok(Math.abs(motor.playbackRate.value*2400/rpm-1)<.007);
+    assert.equal(s.started.length,3+2*index);
+  }
+  assert.ok(road.output.gain.value>0);
+  assert.equal(tyres.output.gain.value,0);
+  race.steer=.96;
+  s.contexts[0].currentTime+=.02;
+  audio.update(race);
+  assert.ok(tyres.output.gain.value>0);
+  audio.stop();
+  assert.ok(s.started.every(n=>n.cut));
+});
+
+test('both Racing themes have reusable, distinct waveforms and resume with the current rpm',t=>{
+  const s=stage(t),audio=racingAudio(s.button),race=new RivieraRun(123);
+  race.start();race.speed=50;
+  s.gesture();
+  const before=structuredClone(race);
+  const start=theme=>{
+    audio.setTheme(theme);
+    audio.update(race);
+    const loops=s.started.filter(n=>n.loop&&!n.cut);
+    assert.equal(loops.length,3);
+    const rate=loops[0].playbackRate.from;
+    assert.ok(Math.abs(rate*2400-race.rpm)<50);
+    for(const n of loops){
+      const data=n.buffer.getChannelData(0);
+      assert.equal(data.length,n.buffer.sampleRate);
+      assert.ok(data.every(v=>Number.isFinite(v)&&Math.abs(v)<=1));
+      assert.ok(data.some(v=>Math.abs(v)>.2));
+    }
+    audio.stop();
+    return loops.map(n=>n.buffer);
+  };
+  const day=start('riviera'),night=start('metropolis'),again=start('riviera');
+  assert.equal(day[0],again[0]);
+  for(const i of [0,1])assert.notDeepEqual(day[i].getChannelData(0),night[i].getChannelData(0));
+  assert.deepEqual(structuredClone(race),before);
+  assert.equal(s.contexts.length,1);
+});
+
+test('Racing prevents overlapping pass cues and silences scheduled sounds on hide and mute',t=>{
+  const s=stage(t),audio=racingAudio(s.button),r=new RivieraRun();
+  r.chain=2;r.deadline=2*120;
+  s.gesture();audio.update(r);
+  for(const event of ['count','go','pass','edge','impact','scrape','checkpoint','warning','over']){
+    const n=s.started.length;
+    audio.play(event,r);
+    const amount=s.started.length-n;
+    assert.ok(amount>=1&&amount<=5,event);
+    if(event==='pass'){
+      audio.play(event,r);
+      assert.equal(s.started.length,n+amount);
+    }
+    if(event==='warning')assert.equal(amount,2);
+  }
+  assert.ok(s.started.filter(n=>!n.loop).every(n=>n.stopTime>n.startTime&&n.stopTime<2));
+  s.document.hidden=true;
+  s.document.dispatchEvent(new Event('visibilitychange'));
+  audio.update(r);
+  assert.ok(s.started.every(n=>n.cut));
+  s.document.hidden=false;
+  s.document.dispatchEvent(new Event('visibilitychange'));
+  s.gesture();audio.update(r);
+  assert.equal(s.started.filter(n=>n.loop&&!n.cut).length,3);
+  s.values.set(key,'off');
+  s.window.dispatchEvent(Object.assign(new Event('storage'),{key}));
+  audio.play('go');audio.update(r);
+  assert.equal(audio.enabled,false);
+  assert.ok(s.started.every(n=>n.cut));
+  s.button.click();audio.update(r);
+  assert.equal(s.started.filter(n=>n.loop&&!n.cut).length,3);
+  s.button.click();audio.update(r);
+  assert.ok(s.started.every(n=>n.cut));
+});
+
+test('Racing starts muted and also works without continuous Web Audio support',t=>{
+  const s=stage(t,[[key,'off']]),audio=racingAudio(s.button),r=new RivieraRun();
+  s.gesture();audio.update(r);
+  assert.equal(s.contexts.length,0);
+  s.button.click();
+  const ctx=s.contexts[0];
+  const original=ctx.createBufferSource;
+  ctx.createBufferSource=()=>({...original(),playbackRate:undefined});
+  audio.update(r);
+  assert.ok(s.started.some(n=>n.loop));
+  assert.ok(s.started.filter(n=>n.loop).every(n=>n.cut));
+  const before=s.started.length;
+  audio.update(r);
+  assert.equal(s.started.length,before);
+  audio.play('count');
+  assert.ok(s.started.length>before);
 });

@@ -1,13 +1,15 @@
+import {raceSnapshot,restoreRace} from './racing-save.mjs';
 import {valid} from './save-validation.mjs';
 // One versioned checkpoint per cabinet. No DOM, artwork, audio or input devices.
 export const saveKey = id => 'tascabit-save-' + id;
 const phases = {
   caterpillar:['running','paused'], maze:['ready','playing','lost','won'],
   bricks:['serve','playing','lost','won'], bubble:['playing','won'],
-  blocks:['playing'], patrol:['playing'], pinball:['serve','playing','lost']
+  racing:['playing'], blocks:['playing'], patrol:['playing'], pinball:['serve','playing','lost']
 };
 
 export function encodeSave(id, game, angle) {
+  if (id==='racing') game=raceSnapshot(game);
   const revision=globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random();
   return JSON.stringify({version:1,id,savedAt:Date.now(),revision,state:game,angle}, (key,value)=>{
     if (key==='events') return undefined;
@@ -33,6 +35,7 @@ export function decodeSave(id,raw) {
 // cross the storage boundary. Keep prototype methods and random generators.
 export function restoreEngine(engine, saved) {
   const {id,state}=saved;
+  if (id==='racing') return restoreRace(engine,state);
   for (const key of Object.keys(engine)) {
     const current=engine[key];
     if (typeof current==='function'||key==='events') continue;

@@ -91,7 +91,7 @@
     install.hidden = Boolean(standalone);
     get('standalone-help').hidden = !standalone;
 
-    const sections = {theme: 'themes', icon: 'icons', table: 'tables', brick: 'brick-themes', block: 'block-themes', patrol: 'patrol-themes', bubble: 'bubble-themes', maze: 'maze-themes', privacy: 'privacy'};
+    const sections = {theme: 'themes', icon: 'icons', racing: 'racing-themes', table: 'tables', brick: 'brick-themes', block: 'block-themes', patrol: 'patrol-themes', bubble: 'bubble-themes', maze: 'maze-themes', privacy: 'privacy'};
     function panel(active) {
       for (const [section, id] of Object.entries(sections)) {
         get(id).hidden = active !== section;

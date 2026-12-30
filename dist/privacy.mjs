@@ -23,13 +23,13 @@ function bind(id, question, reset, event, result) {
 }
 
 bind('reset-records',
-  'Azzerare i record di tutti e sette i giochi in questo browser? Le partite e le preferenze resteranno invariate. Riprendendo una partita, il record si aggiornerà solo dopo aver guadagnato altri punti.',
+  'Azzerare i record di tutti i giochi in questo browser? Le partite e le preferenze resteranno invariate. Riprendendo una partita, il record si aggiornerà solo dopo aver guadagnato altri punti.',
   resetRecords, 'tascabit-records-reset', 'Record azzerati.');
 bind('reset-settings',
   'Ripristinare la lingua, i temi della home e dei giochi, icona, frecce e audio e dimenticare l’ultimo gioco? Non si può annullare. I record resteranno invariati.',
   resetPreferences, 'tascabit-preferences-reset', 'Preferenze ripristinate. Riapri i giochi per applicarle.');
 bind('delete-saves',
-  'Eliminare le partite salvate di tutti e sette i giochi e le relative copie di sicurezza in questo browser? Non si può annullare. Record e preferenze resteranno invariati.',
+  'Eliminare le partite salvate di tutti i giochi e le relative copie di sicurezza in questo browser? Non si può annullare. Record e preferenze resteranno invariati.',
   () => clearData(), null, 'Partite salvate e copie di sicurezza eliminate.');
 bind('delete-all',
   'Cancellare tutti i dati di TascaBit in questo browser? Perderai partite, copie di sicurezza, record e preferenze. La guida iniziale potrà ricomparire. Non si può annullare.',
