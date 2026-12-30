@@ -2,6 +2,13 @@
 
 # TascaBit changelog
 
+## 1.1.1 — 2026-12-30
+
+[Release notes in English and Italian](docs/releases/v1.1.1.md)
+
+- **Joystick** is now the default icon on the home screen and in all eight games. TascaBit keeps your saved icon choice, including **Neon**.
+- The [installation guide](README.md#add-to-home-screen) now shows where to choose an icon before adding TascaBit to your Home Screen.
+
 ## 1.1.0 — 2026-12-30
 
 [Release notes in English and Italian](docs/releases/v1.1.0.md)

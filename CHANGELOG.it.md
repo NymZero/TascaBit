@@ -2,6 +2,13 @@
 
 # Cronologia delle modifiche di TascaBit
 
+## 1.1.1 — 2026-12-30
+
+[Note di rilascio in inglese e italiano](docs/releases/v1.1.1.md)
+
+- **Joystick** è la nuova icona predefinita della home e degli otto giochi. Se hai già scelto un’icona, anche **Neon**, TascaBit mantiene la tua preferenza.
+- La [guida all’installazione](README.it.md#aggiungi-alla-home) ora indica dove scegliere l’icona prima di aggiungere TascaBit alla schermata Home.
+
 ## 1.1.0 — 2026-12-30
 
 [Note di rilascio in inglese e italiano](docs/releases/v1.1.0.md)
