@@ -2,6 +2,22 @@
 
 # TascaBit changelog
 
+## 1.1.0 — Unreleased
+
+[Release notes in English and Italian](docs/releases/v1.1.0.md)
+
+### Racing
+
+- **Racing** brings TascaBit to eight games. Steer through traffic on a hilly, winding road. The car accelerates automatically. Use [touch or keyboard controls](README.md#games-and-controls) to overtake and reach each checkpoint in time.
+- Chain clean overtakes for up to 300 bonus points per car. Each checkpoint adds 500 points and extra time. Collisions slow you down and break the chain.
+- Choose [Riviera or Metropolis](README.md#make-it-yours) for a coastal sunset or a night drive through the city. Each theme has its own car, dashboard and [engine sound](ASSETS.md#racing-sounds). TascaBit now has 16 game themes.
+- Switch themes while paused and keep racing. Both themes share one high score and one automatically saved race.
+
+### Home screen
+
+- All four home screen layouts now include Racing. Choose its look under **Theme → Racing**.
+- The home screen introduces each new game once. Select **Try it now** or close the notice. Either way, TascaBit [remembers the last game announced](PRIVACY.md) locally. The installation guide takes priority on a first visit.
+
 ## 1.0.0 — 2026-12-28
 
 TascaBit’s first public release.

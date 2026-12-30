@@ -2,6 +2,22 @@
 
 # Cronologia delle modifiche di TascaBit
 
+## 1.1.0 — Non ancora pubblicata
+
+[Note di rilascio in inglese e italiano](docs/releases/v1.1.0.md)
+
+### Corse
+
+- Con **Corse** i giochi di TascaBit diventano otto. Guida nel traffico tra curve, salite e discese. L’auto accelera da sola. Usa i [comandi touch o la tastiera](README.it.md#giochi-e-comandi) per sorpassare e raggiungere ogni checkpoint in tempo.
+- Con una serie di sorpassi senza contatto guadagni fino a 300 punti bonus per auto. Ogni checkpoint aggiunge 500 punti e secondi extra. Gli urti ti rallentano e interrompono la serie.
+- Scegli [Riviera o Metropoli](README.it.md#personalizzazione) per guidare lungo la costa al tramonto o in città di notte. Cambiano l’auto, il cruscotto e il [suono del motore](ASSETS.it.md#suoni-di-corse). TascaBit offre ora 16 temi di gioco.
+- Puoi cambiare tema in pausa e riprendere la gara. I due temi condividono il record e la stessa partita salvata automaticamente.
+
+### Home
+
+- Corse è disponibile in tutti e quattro i temi della home. Scegli l’ambientazione in **Tema → Corse**.
+- La home presenta ogni nuovo gioco una sola volta. Puoi scegliere **Prova ora** oppure chiudere l’avviso. In entrambi i casi TascaBit [ricorda in locale l’ultimo gioco presentato](PRIVACY.it.md). Alla prima visita la guida all’installazione ha la precedenza.
+
 ## 1.0.0 — 2026-12-28
 
 Prima versione di TascaBit destinata al pubblico.
