@@ -5,7 +5,7 @@ run-name: ${{ inputs.deploy && 'Test and publish TascaBit' || 'Test TascaBit onl
   workflow_dispatch:
     inputs:
       deploy:
-        description: "Publish dist/ to GitHub Pages after checks pass (leave unchecked to test only)"
+        description: "Publish the tested site to GitHub Pages (leave unchecked to test only)"
         type: boolean
         default: false
 
@@ -53,11 +53,14 @@ jobs:
             exit 1
           fi
 
+      - name: Prepare versioned files for Pages
+        run: node scripts/prepare-pages.mjs "$RUNNER_TEMP/tascabit-pages"
+
       - name: Upload the tested site
         if: inputs.deploy
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist/
+          path: ${{ runner.temp }}/tascabit-pages
 
   deploy:
     name: Publish to GitHub Pages

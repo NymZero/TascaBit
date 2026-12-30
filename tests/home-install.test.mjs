@@ -178,10 +178,23 @@ function iconPage(context=page()){
   const {get,document}=context;
   const buttons=icons.map(icon=>Object.assign(new Element(),{dataset:{icon},textContent:icon}));
   get('icons').querySelectorAll=()=>buttons;
+  const sections=[...home.matchAll(/<button id="([\w-]+-section)"[^>]*aria-controls="([\w-]+)"/g)]
+    .map(([,id,panel])=>Object.assign(get(id),{getAttribute:name=>name==='aria-controls'?panel:null}));
+  get('picker').querySelectorAll=selector=>selector==='.sections button[aria-controls]'?sections:[];
   runInNewContext(read('app-icon.js'),context);
   document.dispatchEvent(new Event('DOMContentLoaded'));
   return {...context,buttons};
 }
+
+test('the icon picker uses the sections present in the loaded home page',()=>{
+  const {get}=iconPage();
+  get('racing-section').click();
+  assert.equal(get('racing-themes').hidden,false);
+  assert.equal(get('themes').hidden,true);
+  get('picker').dispatchEvent(new Event('close'));
+  assert.equal(get('themes').hidden,false);
+  assert.equal(get('racing-themes').hidden,true);
+});
 
 function assertIcon({get,document,buttons},id){
   assert.equal(document.head.children[0].href,id+'.webmanifest');

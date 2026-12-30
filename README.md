@@ -151,6 +151,12 @@ The app uses HTML, CSS and JavaScript modules. It draws the games with Canvas, s
 
 To announce a new game, move the `data-announce` attribute to its card in `dist/index.html` and translate the message in `dist/languages/en.json`. The announcement uses the card’s `data-game` ID to appear once per game.
 
+### Updates on GitHub Pages
+
+The manual Pages workflow runs [the packaging script](scripts/prepare-pages.mjs) after the checks, including in test-only mode. It builds a separate copy of `dist/` and adds a shared revision to local resource URLs and game navigation. A change to any site file updates the revision automatically. Installation links and saved games stay the same.
+
+A browser may briefly show the previous home screen until its cached copy expires. Reopen the home screen later and keep your site data. To inspect the package locally, run `node scripts/prepare-pages.mjs ../tascabit-pages` with Node.js 24 and serve the resulting directory. Choose a new directory each time.
+
 ### Tests
 
 From the project root, run the following command with Node.js (tested with version 24).

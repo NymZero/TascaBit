@@ -18,6 +18,10 @@
 - Corse è disponibile in tutti e quattro i temi della home. Scegli l’ambientazione in **Tema → Corse**.
 - La home presenta ogni nuovo gioco una sola volta. Puoi scegliere **Prova ora** oppure chiudere l’avviso. In entrambi i casi TascaBit [ricorda in locale l’ultimo gioco presentato](PRIVACY.it.md). Alla prima visita la guida all’installazione ha la precedenza.
 
+### Aggiornamenti
+
+- Il pacchetto per GitHub Pages ora aggiunge automaticamente la versione agli indirizzi delle risorse. La nuova home carica gli script, gli stili e le immagini dei giochi della stessa versione anche quando il browser conserva in cache i file precedenti.
+
 ## 1.0.0 — 2026-12-28
 
 Prima versione di TascaBit destinata al pubblico.

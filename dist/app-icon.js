@@ -91,18 +91,19 @@
     install.hidden = Boolean(standalone);
     get('standalone-help').hidden = !standalone;
 
-    const sections = {theme: 'themes', icon: 'icons', racing: 'racing-themes', table: 'tables', brick: 'brick-themes', block: 'block-themes', patrol: 'patrol-themes', bubble: 'bubble-themes', maze: 'maze-themes', privacy: 'privacy'};
+    // An older cached home may still request this script without a version.
+    const sections = dialog.querySelectorAll('.sections button[aria-controls]');
     function panel(active) {
-      for (const [section, id] of Object.entries(sections)) {
-        get(id).hidden = active !== section;
-        get(section + '-section').setAttribute('aria-pressed', String(active === section));
+      for (const button of sections) {
+        get(button.getAttribute('aria-controls')).hidden = button !== active;
+        button.setAttribute('aria-pressed', String(button === active));
       }
       get('privacy-status').textContent = '';
     }
-    for (const section of Object.keys(sections)) {
-      get(section + '-section').addEventListener('click', () => panel(section));
+    for (const button of sections) {
+      button.addEventListener('click', () => panel(button));
     }
-    dialog.addEventListener('close', () => panel('theme'));
+    dialog.addEventListener('close', () => panel(get('theme-section')));
 
     const t = source => globalThis.TascaBitLanguage?.t(source) ?? source;
     updatePicker = () => {

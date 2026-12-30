@@ -18,6 +18,10 @@
 - All four home screen layouts now include Racing. Choose its look under **Theme → Racing**.
 - The home screen introduces each new game once. Select **Try it now** or close the notice. Either way, TascaBit [remembers the last game announced](PRIVACY.md) locally. The installation guide takes priority on a first visit.
 
+### Updates
+
+- The GitHub Pages package now versions resource URLs automatically so the new home screen loads matching scripts, styles and game assets even when the browser has cached an earlier version.
+
 ## 1.0.0 — 2026-12-28
 
 TascaBit’s first public release.

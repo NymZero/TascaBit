@@ -84,7 +84,7 @@ async function setup(){
         status.textContent=t(next.name)+t(' attivo solo qui. Il browser impedisce il salvataggio.');
         status.hidden=false;
       }
-      try{history.replaceState(null,'',next===metropolis?'?theme=metropolis':'?theme=riviera')}catch{}
+      try{history.replaceState(null,'',next===metropolis?'racing.html?theme=metropolis':'racing.html?theme=riviera')}catch{}
     }catch{
       status.textContent=failure(next);
       status.hidden=false;

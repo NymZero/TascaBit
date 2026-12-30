@@ -151,6 +151,12 @@ L’app usa HTML, CSS e moduli JavaScript. Disegna i giochi con Canvas, sintetiz
 
 Per annunciare un nuovo gioco, sposta l’attributo `data-announce` sulla sua scheda in `dist/index.html` e traduci il messaggio in `dist/languages/en.json`. L’avviso usa l’identificativo `data-game` della scheda e si apre una sola volta per gioco.
 
+### Aggiornamenti su GitHub Pages
+
+Dopo i controlli il workflow manuale di Pages esegue lo [script di preparazione](scripts/prepare-pages.mjs), anche in modalità solo test. Lo script crea una copia separata di `dist/` e aggiunge lo stesso identificativo di versione agli indirizzi delle risorse locali e ai collegamenti tra home e giochi. L’identificativo cambia automaticamente quando cambia un file del sito. I link di installazione e i salvataggi restano invariati.
+
+Il browser può mostrare la home precedente finché la copia in cache non scade. In quel caso riapri la home più tardi, senza cancellare i dati del sito. Per provare il pacchetto in locale, esegui `node scripts/prepare-pages.mjs ../tascabit-pages` con Node.js 24 e avvia il server nella cartella generata. Scegli una cartella nuova a ogni esecuzione.
+
 ### Test
 
 Dalla cartella principale del progetto esegui il comando seguente con Node.js (versione verificata 24).
