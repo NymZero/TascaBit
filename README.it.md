@@ -2,14 +2,14 @@
 
 # <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
 
-<p align="center"><strong>Otto giochi. Una sala giochi in tasca.</strong></p>
+<p align="center"><strong>Nove giochi. Una sala giochi in tasca.</strong></p>
 
-TascaBit è una raccolta gratuita e open source di giochi arcade per il browser. Guida con un dito, prova un altro tavolo da flipper o riprendi una partita in sospeso. Nessun account, nessuna pubblicità e nessun acquisto in-app.
+TascaBit è una raccolta gratuita e open source di giochi arcade per il browser. Apri un varco tra le rocce, sfreccia lungo la costa o prova un nuovo tavolo da flipper. Nessun account, nessuna pubblicità e nessun acquisto in-app.
 
 <p align="center">
-  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="30.90%" alt="Home Mini arcade con tutti e otto i giochi e una gara in pausa su Riviera in cima alla pagina"></a>
-  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="28.91%" alt="Tavolo da flipper Rex Rebound con il dinosauro, le due rampe e il pulsante per giocare"></a>
-  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="34.20%" alt="Menu Personalizza con Mini arcade selezionato tra i quattro temi della home"></a>
+  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="30.45%" alt="Home Mini arcade con tutti e nove i giochi e Dinamite in pausa in Miniera"></a>
+  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="30.03%" alt="Tavolo da flipper Rex Rebound con il dinosauro, le due rampe e il pulsante per giocare"></a>
+  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="33.52%" alt="Menu Personalizza con le quattro miniature della home e Mini arcade selezionato"></a>
 </p>
 <p align="center"><em>Mini arcade &nbsp;·&nbsp; Rex Rebound &nbsp;·&nbsp; Personalizza</em></p>
 
@@ -29,10 +29,11 @@ Il comando rende la cartella [`dist/`](dist/) accessibile solo da questo compute
 
 ## Giochi e comandi
 
-Nella home di TascaBit tocca una copertina per aprire il gioco. Puoi scegliere tra **16 temi** per sette degli otto giochi. Bruco ha una grafica fissa. Ogni gioco mantiene un unico record per tutti i suoi temi.
+Nella home di TascaBit tocca una copertina per aprire il gioco. Puoi scegliere tra **18 temi** per otto dei nove giochi. Bruco ha una grafica fissa. Ogni gioco mantiene un unico record per tutti i suoi temi.
 
 | Gioco | Come si gioca | Temi |
 | --- | --- | --- |
+| <a href="dist/assets/home/mine.webp"><img src="dist/assets/home/mine.webp" width="116" alt="Il minatore con casco giallo accanto ai binari"></a><br>**[Dinamite](#dinamite)** | Piazza cariche a tempo e riparati dietro un angolo. Raccogli cinque cristalli o celle di energia prima che scada il tempo. Ogni quattro livelli devi anche sconfiggere il guardiano. | Miniera · Fabbrica |
 | <a href="dist/assets/home/riviera.webp"><img src="dist/assets/home/riviera.webp" width="116" alt="Copertina di Corse con la decappottabile turchese sulla costa"></a><br>**Corse** | L’auto accelera da sola. Trascina il dito di lato per sterzare e sorpassare. Ogni checkpoint raggiunto in tempo ti dà secondi extra e 500 punti. | Riviera · Metropoli |
 | <a href="dist/assets/home/patrol.webp"><img src="dist/assets/home/patrol.webp" width="116" alt="Copertina di Pattuglia"></a><br>**Pattuglia** | Tieni premuto e trascina per muoverti e sparare. Ferma ogni ondata prima che ti raggiunga. | Canyon Cadets · Sonar Squad |
 | <a href="dist/assets/home/maze.webp"><img src="dist/assets/home/maze.webp" width="116" alt="Copertina di Labirinto"></a><br>**Labirinto** | Scorri prima di un incrocio per anticipare la svolta. Raccogli i punti e prendi una stella per catturare chi ti insegue. | Astro Swerve · Goblin Juke |
@@ -49,6 +50,7 @@ Avvia una partita e seleziona l’area di gioco. Per mettere in pausa, premi `Es
 
 | Gioco | Tasti |
 | --- | --- |
+| Dinamite | Muoviti con le frecce o con `W` `A` `S` `D`. Premi `Spazio` per piazzare una carica e `P` o `Esc` per mettere in pausa o riprendere. |
 | Corse | Usa `←` `→` o `A` `D` per sterzare e `Esc` per mettere in pausa o riprendere. Se nessun pulsante o link ha il focus, premi `Spazio` o `Invio` per avviare o riprendere la gara. |
 | Pattuglia | `←` `→` per muoverti, `Spazio` per sparare |
 | Labirinto e Bruco | Frecce direzionali o `W` `A` `S` `D` per cambiare direzione |
@@ -70,9 +72,32 @@ Completa la missione facoltativa e libera il campo per ottenere **500 punti extr
 
 </details>
 
+### Dinamite
+
+Scegli i comandi prima di giocare o durante la pausa. Puoi muoverti in quattro direzioni.
+
+| Comandi | Come muoverti | Come piazzare una carica |
+| --- | --- | --- |
+| **Croce** | Premi una direzione sulla croce. | Premi il tasto della carica. |
+| **Touch + tasto** | Trascina il dito sull’arena. | Premi il tasto della carica. |
+| **Solo touch** | Trascina il dito sull’arena. | Tocca brevemente l’arena. Puoi usare un secondo dito mentre ti muovi. |
+
+**Occhio al carrello.** La prima spinta accende la miccia. Hai quattro secondi per metterti al riparo. Le spinte successive spostano il carrello senza far ripartire il conto alla rovescia. Un’esplosione vicina può farlo saltare prima.
+
+Dal secondo livello, nelle arene senza guardiano, puoi guadagnare da 500 a 1.250 punti extra. Al livello 2, per esempio, basta spingere il carrello una volta e superare il livello per ottenere 500 punti extra. Puoi controllare i progressi in pausa.
+
 ## Personalizzazione
 
 Apri **Tema** nella home e seleziona un gioco per cambiarne la grafica. In Labirinto e Bruco puoi attivare **Frecce** se preferisci i pulsanti direzionali ai gesti.
+
+In **Tema → Dinamite** scegli **Miniera** per cercare cristalli con il minatore o **Fabbrica** per raccogliere celle di energia con il robot cingolato. Puoi cambiare tema in pausa e riprendere la stessa partita. I due temi condividono il record.
+
+<p align="center">
+  <a href="docs/screenshots/livefuse-themes.jpg"><img src="docs/screenshots/livefuse-themes.jpg" width="34.95%" alt="Scelta del tema di Dinamite con Miniera selezionata e Fabbrica accanto"></a>
+  <a href="docs/screenshots/livefuse-mine.jpg"><img src="docs/screenshots/livefuse-mine.jpg" width="29.78%" alt="Miniera in modalità Solo touch. Il minatore ha raccolto quattro cristalli su cinque e ha piazzato una carica sotto i binari."></a>
+  <a href="docs/screenshots/livefuse-factory.jpg"><img src="docs/screenshots/livefuse-factory.jpg" width="29.27%" alt="Fabbrica in modalità Solo touch. Il robot ha raccolto quattro celle su cinque e una carica è sui binari."></a>
+</p>
+<p align="center"><em>Dinamite su iPhone &nbsp;·&nbsp; Scelta del tema &nbsp;·&nbsp; Miniera &nbsp;·&nbsp; Fabbrica</em></p>
 
 In **Tema → Corse** scegli **Riviera** per guidare lungo la costa al tramonto con strumenti analogici o **Metropoli** per correre di notte in città con il cruscotto digitale. Puoi cambiare tema anche in pausa. I due temi condividono la stessa partita salvata e lo stesso record.
 
@@ -83,12 +108,13 @@ In **Tema → Corse** scegli **Riviera** per guidare lungo la costa al tramonto 
 <p align="center"><em>Corse su iPhone &nbsp;·&nbsp; Riviera &nbsp;·&nbsp; Metropoli</em></p>
 
 <details>
-<summary><strong>Confronta tutti i 16 temi dei giochi</strong></summary>
+<summary><strong>Confronta tutti i 18 temi dei giochi</strong></summary>
 
 Qui trovi le anteprime del menu dei temi e le copertine dei quattro tavoli da flipper. Seleziona un’immagine per aprirla a grandezza naturale.
 
 | Gioco | Tema | Tema |
 | --- | :---: | :---: |
+| Dinamite | <a href="dist/assets/home/mine-preview.webp"><img src="dist/assets/home/mine-preview.webp" width="160" alt="Minatore e carrello sui binari tra cristalli, rocce e lanterne"></a><br>**Miniera** | <a href="dist/assets/home/factory-preview.webp"><img src="dist/assets/home/factory-preview.webp" width="160" alt="Robot cingolato sui binari tra droni, tubature e scariche elettriche"></a><br>**Fabbrica** |
 | Corse | <a href="dist/assets/home/riviera-preview.webp"><img src="dist/assets/home/riviera-preview.webp" width="160" alt="Una decappottabile turchese sulla strada costiera tra le palme al tramonto"></a><br>**Riviera** | <a href="dist/assets/home/metropolis-preview.webp"><img src="dist/assets/home/metropolis-preview.webp" width="160" alt="Una coupé argentata sull’asfalto bagnato tra le insegne al neon della città"></a><br>**Metropoli** |
 | Pattuglia | <a href="dist/assets/home/canyon-cadets-preview.webp"><img src="dist/assets/home/canyon-cadets-preview.webp" width="160" alt="Un biplano sul canyon al tramonto"></a><br>**Canyon Cadets** | <a href="dist/assets/home/sonar-squad-preview.webp"><img src="dist/assets/home/sonar-squad-preview.webp" width="160" alt="Un sottomarino tra i coralli"></a><br>**Sonar Squad** |
 | Labirinto | <a href="dist/assets/home/astro-swerve-preview.webp"><img src="dist/assets/home/astro-swerve-preview.webp" width="160" alt="Una navicella gialla nel labirinto blu"></a><br>**Astro Swerve** | <a href="dist/assets/home/goblin-juke-preview.webp"><img src="dist/assets/home/goblin-juke-preview.webp" width="160" alt="Un goblin verde nel labirinto viola"></a><br>**Goblin Juke** |
@@ -107,7 +133,7 @@ In **Tema** puoi anche scegliere come organizzare la home. Sfoglia le schede gra
 | <a href="dist/assets/home/classic.webp"><img src="dist/assets/home/classic.webp" width="146" alt="Grandi schede di gioco in una colonna"></a> | <a href="dist/assets/home/mini.webp"><img src="dist/assets/home/mini.webp" width="146" alt="Griglia di copertine in pixel art"></a> | <a href="dist/assets/home/records.webp"><img src="dist/assets/home/records.webp" width="146" alt="Punteggi accanto ai giochi su sfondo chiaro"></a> | <a href="dist/assets/home/recent.webp"><img src="dist/assets/home/recent.webp" width="146" alt="Ultimo gioco aperto sopra l’elenco"></a> |
 
 - **Lingua** — In **Impostazioni → Lingua** scegli **English**, **Italiano** o **Automatica**. La modalità automatica usa l’italiano se è la lingua principale del browser e l’inglese negli altri casi.
-- **Audio** — **Impostazioni → Effetti sonori** regola l’audio per tutti e otto i giochi. Il pulsante con l’altoparlante in ciascun gioco modifica la stessa preferenza.
+- **Audio** — **Impostazioni → Effetti sonori** regola l’audio per tutti e nove i giochi. Il pulsante con l’altoparlante in ciascun gioco modifica la stessa preferenza.
 
 ## Aggiungi alla Home
 
@@ -154,7 +180,7 @@ L’app usa HTML, CSS e moduli JavaScript. Disegna i giochi con Canvas, sintetiz
 | Percorso | Contenuto |
 | --- | --- |
 | [`dist/index.html`](dist/index.html) | Home e impostazioni |
-| [`dist/`](dist/) | Pagine degli otto giochi, motori, grafica, comandi, moduli condivisi e manifest |
+| [`dist/`](dist/) | Pagine dei nove giochi, motori, grafica, comandi, moduli condivisi e manifest |
 | [`dist/assets/`](dist/assets/) | Immagini, icone e font locali |
 | [`dist/languages/en.json`](dist/languages/en.json) | Traduzioni inglesi che usano come chiavi i testi italiani presenti in HTML e JavaScript |
 | [`art/`](art/) | Sorgenti grafici, generatori delle copertine e generatore del font |
@@ -192,6 +218,12 @@ node art/maze-covers.mjs
 node art/patrol-covers.mjs
 ```
 
+Per Dinamite, [il generatore](art/livefuse/build.mjs) crea in un solo passaggio i due fogli degli elementi grafici, le copertine, le icone e le anteprime di [Miniera e Fabbrica](ASSETS.it.md#dinamite).
+
+```sh
+node art/livefuse/build.mjs
+```
+
 Per Corse, rigenera entrambi i temi prima di creare le copertine, le icone e le anteprime. Il generatore di ciascun tema sovrascrive il panorama, il foglio degli elementi grafici e le relative coordinate.
 
 ```sh
@@ -199,6 +231,8 @@ node art/riviera/build.mjs
 node art/metropolis/build.mjs
 node art/racing-covers.mjs
 ```
+
+Dopo aver aggiornato l’elenco dei giochi o le copertine, esegui [`node art/home-previews.mjs`](art/home-previews.mjs) per aggiornare le quattro miniature della home nel menu Tema e in entrambi i README.
 
 I due temi di Blocchi condividono il campo da 10 × 18. Quelli di Labirinto usano la stessa mappa da 21 × 25. Ognuna delle 303 caselle percorribili ha almeno due uscite anche escludendo il tunnel laterale.
 

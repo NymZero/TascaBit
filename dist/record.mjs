@@ -1,4 +1,5 @@
-const games = ['caterpillar','maze','bubble','bricks','patrol','blocks','pinball','racing'];
+import {betaId} from './livefuse-choice.mjs';
+const games = ['caterpillar','maze','bubble','bricks','patrol','blocks','pinball','racing','livefuse'];
 const keyFor = game => 'tascabit-' + game + '-best';
 
 // Serialize the read/compare/write and explicit resets across tabs where supported.
@@ -23,7 +24,7 @@ function withRecords(action) {
 export function resetRecords() {
   return withRecords(() => {
     let ok=true;
-    for (const game of games) {
+    for (const game of [...games,betaId]) {
       try { localStorage.removeItem(keyFor(game)); } catch { ok=false; }
     }
     if (!ok) throw Error('Incomplete reset');

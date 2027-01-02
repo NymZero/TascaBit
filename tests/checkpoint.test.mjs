@@ -313,9 +313,9 @@ async function privacy(data,tab=new Map()){
 
 test('delete saves and erase app data require independent confirmation, scoped to TascaBit',async()=>{
   const other=[['pomodoro','x'],['tascabit-other-best','123'],['tascabit-save-unrelated','keep']];
-  const cabinets=[...games,'racing'];
+  const cabinets=[...games,'racing','livefuse'];
   const prefs=['sound','language','home-theme','app-icon','last-game','caterpillar-arrows','maze-arrows',
-    'pinball-theme','brick-theme','block-theme','patrol-theme','bubble-theme','maze-theme','racing-theme',
+    'pinball-theme','brick-theme','block-theme','patrol-theme','bubble-theme','maze-theme','racing-theme','livefuse-theme','livefuse-controls',
     'install-guide-seen','new-game-seen','game-update-seen',...cabinets.map(id=>id+'-best')].map(k=>['tascabit-'+k,'1']);
   const saves=cabinets.flatMap(slotKeys).map(k=>[k,'test']);
   const all=[...other,...prefs,...saves],data=new Map(all),tab=new Map(all);
@@ -479,4 +479,121 @@ test('Racing restart discards both copies before countdown but respects newer sa
   assert.equal(slot.discard(),false);
   assert.ok(ui.dialog()?.open);
   assert.equal(readSlot('racing').raw,newer);
+});
+
+test('Live Fuse plays in three control modes and resumes the same match across skins',async()=>{
+  const data=new Map([['tascabit-racing-best','7420']]);
+  const key=saveKey('livefuse');
+  const current=()=>decodeSave('livefuse',data.get(key)).state;
+  async function visitCabinet(){
+    const ui=page(data);
+    Object.assign(globalThis,{
+      Image:class {set src(v){queueMicrotask(()=>this.onload())}},
+      location:{search:''},matchMedia:()=>({matches:false}),
+      ResizeObserver:class {observe(){}},cancelAnimationFrame(){}
+    });
+    for(const [id,values] of [['themes',['mine','factory']],['schemes',['classic','hybrid','touch']]]){
+      ui.el(id).append(...values.map(value=>Object.assign(ui.el(value),{value})));
+    }
+    const padRight=Object.assign(ui.el('right'),{dataset:{dir:'1'}});
+    ui.el('pad').append(padRight);
+    document.elementFromPoint=()=>({closest:()=>padRight});
+    ui.el('pad').setPointerCapture=ui.el('arena').setPointerCapture=()=>{};
+    await import('../dist/livefuse.js?visit='+ ++visit);
+    await new Promise(resolve=>setImmediate(resolve));
+    return ui;
+  }
+  let ui=await visitCabinet();
+  const tap=(id,type,x=80,y=80)=>ui.el(id).dispatchEvent(Object.assign(new Event(type),{pointerId:1,button:0,clientX:x,clientY:y}));
+  const click=id=>ui.el(id).click();
+  assert.equal(ui.el('play').disabled,false);
+  click('play');
+  tap('pad','pointerdown');ui.frame(performance.now()+100);
+  tap('pad','lostpointercapture');
+  click('pull');
+  assert.equal(current().player.place,current().home+1);
+  click('hybrid');click('factory');click('play');
+  tap('arena','pointerdown');tap('arena','pointerup');
+  tap('charge','pointerdown');
+  tap('arena','pointerdown');tap('arena','pointermove',20);
+  ui.frame(performance.now()+100);tap('arena','pointerup',20);
+  click('pause');
+  assert.equal(current().bombs.length,1);
+  assert.equal(current().player.place,current().home);
+  click('touch');click('play');
+  tap('arena','pointerdown');tap('arena','pointerup');
+  window.dispatchEvent(new Event('blur'));
+  assert.equal(current().bombs.length,2);
+  const state=current();
+  ui=await visitCabinet();
+  clickChoice(ui,'continue-save');
+  assert.equal(ui.el('cabinet').dataset.theme,'factory');
+  assert.equal(ui.el('cabinet').dataset.style,'touch');
+  assert.equal(ui.el('menu').hidden,false);
+  assert.deepEqual(current(),state);
+  click('mine');click('play');
+  window.dispatchEvent(Object.assign(new Event('keydown'),{code:'ArrowUp'}));
+  ui.frame(performance.now()+100);
+  window.dispatchEvent(new Event('pagehide'));
+  assert.ok(current().ticks>state.ticks);
+  assert.equal(data.get('tascabit-racing-best'),'7420');
+});
+
+test('Live Fuse consumes a quick turn once and keeps two-finger gestures independent',async()=>{
+  for(const theme of ['mine','factory']){
+    const data=new Map([['tascabit-livefuse-theme',theme]]);
+    const ui=page(data),el=ui.el;
+    Object.assign(globalThis,{
+      Image:class {set src(v){queueMicrotask(()=>this.onload())}},
+      location:{search:''},matchMedia:()=>({matches:false}),
+      ResizeObserver:class {observe(){}},cancelAnimationFrame(){}
+    });
+    for(const [id,values] of [['themes',['mine','factory']],['schemes',['classic','hybrid','touch']]]){
+      el(id).append(...values.map(value=>Object.assign(el(value),{value})));
+    }
+    const pad=el('pad');
+    pad.getBoundingClientRect=()=>({left:0,top:0,width:120,height:120});
+    pad.setPointerCapture=el('arena').setPointerCapture=()=>{};
+    document.elementFromPoint=()=>pad;
+    pad.closest=()=>null;
+    await import('../dist/livefuse.js?visit='+ ++visit);
+    await new Promise(resolve=>setImmediate(resolve));
+    const input=(id,type,x,pointerId=1)=>el(id).dispatchEvent(Object.assign(new Event(type),{
+      pointerId,button:0,clientX:x,clientY:60
+    }));
+    const saved=()=>decodeSave('livefuse',data.get(saveKey('livefuse'))).state;
+    const frame=()=>ui.frame(now+=50);
+    el('play').click();
+    let now=performance.now();
+    input('pad','pointerdown',105);
+    frame();
+    input('pad','pointerup',105);
+    // Tap the other way during a step, then wait long enough for an unwanted repeat.
+    input('pad','pointerdown',15);
+    input('pad','pointerup',15);
+    for(let i=0;i<8;i++)frame();
+    el('pause').click();
+    assert.equal(saved().player.place,saved().home);
+    el('touch').click();el('play').click();now=performance.now();
+    input('arena','pointerdown',80);
+    input('arena','pointermove',109);
+    input('arena','pointerdown',40,2);
+    input('arena','pointercancel',40,2);
+    assert.equal(el('cabinet').dataset.direction,'1');
+    frame(); // Leave the starting cell free for the quick return.
+    input('arena','pointerdown',40,3);
+    input('arena','pointerup',40,3);
+    input('arena','lostpointercapture',109);
+    assert.equal(el('cabinet').dataset.direction,'0');
+    input('arena','pointerdown',80,4);
+    input('arena','pointerup',55,4);
+    for(let i=0;i<8;i++)frame();
+    el('pause').click();
+    const after=saved();
+    assert.equal(after.player.place,after.home);
+    assert.equal(after.bombs.length,1);
+    assert.equal(after.bombs[0].place,after.home+1);
+    assert.equal(el('cabinet').dataset.theme,theme);
+    assert.equal(el('power').getAttribute('aria-label'),'Cariche disponibili 1 su 2. Raggio 2.');
+  }
 });

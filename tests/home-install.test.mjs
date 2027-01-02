@@ -7,6 +7,7 @@ import {blockThemes} from '../dist/blocks-scenes.mjs';
 import {brickThemes} from '../dist/brick-themes.mjs';
 import {mazeThemes} from '../dist/maze-themes.mjs';
 import {patrolThemes} from '../dist/patrol-themes.mjs';
+import {themes as liveFuseThemes} from '../dist/livefuse-choice.mjs';
 import {racingChoices,city,racingKey,saveRacingChoice} from '../dist/racing-choice.mjs';
 import {bubbleThemes} from '../dist/bubble-themes.mjs';
 
@@ -56,7 +57,7 @@ test('home selects all four layouts and remembers records and the most recent ga
     button.querySelector=()=>({textContent:choice});
     return button;
   });
-  assert.equal(cards.length,8);
+  assert.equal(cards.length,9);
   assert.deepEqual(choices.map(b=>b.dataset.choice).sort(),['classic','mini','recent','records']);
   get('nav').querySelectorAll=()=>cards;
   get('nav').querySelector=()=>cards.find(c=>c.featured)??null;
@@ -86,7 +87,7 @@ test('home selects all four layouts and remembers records and the most recent ga
 
 test('every game keeps Play disabled until its click handler and save slot are ready',()=>{
   const games=[...home.matchAll(/data-game="([^"]+)"/g)].map(([,game])=>game);
-  assert.equal(games.length,8);
+  assert.equal(games.length,9);
   for(const game of games){
     const html=read(game+'.html');
     const play=html.match(/<button\b[^>]*\bid="play"[^>]*>/)?.[0];
@@ -99,11 +100,11 @@ test('every game keeps Play disabled until its click handler and save slot are r
   }
 });
 
-test('all sixteen game themes resolve to their own local artwork',()=>{
-  const themes=[...tables,...blockThemes,...brickThemes,...mazeThemes,...patrolThemes,...bubbleThemes,...racingChoices];
-  assert.equal(new Set(themes.map(t=>t.id)).size,16);
+test('all eighteen game themes resolve to their own local artwork',()=>{
+  const themes=[...tables,...blockThemes,...brickThemes,...mazeThemes,...patrolThemes,...bubbleThemes,...racingChoices,...liveFuseThemes];
+  assert.equal(new Set(themes.map(t=>t.id)).size,18);
   for(const theme of themes){
-    assert.equal(theme.id,theme===city?'metropolis':theme.name.toLowerCase().replaceAll(' ','-'));
+    assert.equal(theme.id,liveFuseThemes.includes(theme)?(theme.name==='Miniera'?'mine':'factory'):theme===city?'metropolis':theme.name.toLowerCase().replaceAll(' ','-'));
     const path='assets/home/'+theme.id+(tables.includes(theme)?'':'-preview')+'.webp';
     assert.equal(readFileSync(new URL(path,root)).toString('ascii',8,12),'WEBP',path);
   }
@@ -347,4 +348,35 @@ test('all pages keep their frame guard, local content policy and referrer protec
     const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
     assert.ok(read('_headers').includes(policy+"; frame-ancestors 'none'"));
   }
+});
+
+test('Live Fuse covers, translations and theme choice follow the active cabinet',async t=>{
+  const {get,window,document,localStorage,values}=page();
+  Object.assign(globalThis,{window,document,localStorage});
+  t.after(()=>{for(const key of ['window','document','localStorage'])delete globalThis[key]});
+  const card=get('a.game.livefuse'),label=get('livefuse-name');
+  card.querySelector=()=>label;
+  const en=JSON.parse(read('languages/en.json'));
+  values.set('tascabit-livefuse-theme','untrusted');
+  await import('../dist/livefuse-home.mjs');
+  assert.equal(document.documentElement.dataset.livefuse,'mine');
+  for(const [i,choice] of liveFuseThemes.entries()){
+    const btn=get('livefuse-grid').children[i];
+    btn.click();
+    assert.equal(values.get('tascabit-livefuse-theme'),choice.id);
+    assert.equal(label.textContent,choice.name);
+    assert.ok(en[choice.detail]&&en[choice.name]);
+    for(const suffix of ['','-preview','-icon']){
+      const path='assets/home/'+choice.id+suffix+'.webp';
+      assert.equal(readFileSync(new URL(path,root)).toString('ascii',8,12),'WEBP');
+    }
+  }
+  localStorage.setItem=()=>{throw Error('disabled')};
+  get('livefuse-grid').children[0].click();
+  assert.equal(card.href,'livefuse.html?theme=mine');
+  window.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+  assert.equal(document.documentElement.dataset.livefuse,'factory');
+  values.clear();
+  window.dispatchEvent(new Event('tascabit-preferences-reset'));
+  assert.equal(document.documentElement.dataset.livefuse,'mine');
 });

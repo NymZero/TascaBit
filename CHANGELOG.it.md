@@ -2,6 +2,12 @@
 
 # Cronologia delle modifiche di TascaBit
 
+## Modifiche non ancora pubblicate
+
+- [**Dinamite**](README.it.md#dinamite) è il nono gioco di TascaBit. Raccogli cinque tesori, innesca reazioni a catena e affronta un guardiano ogni quattro livelli.
+- Scegli tra [Miniera e Fabbrica](ASSETS.it.md#dinamite) e cambia tema anche in pausa. La partita e il record sono condivisi.
+- Puoi usare la tastiera o scegliere **Croce**, **Touch + tasto** o **Solo touch**. Il browser ricorda la [modalità di controllo](PRIVACY.it.md#dinamite).
+
 ## 1.2.1 — 2027-01-02
 
 [Note di rilascio in inglese e italiano](docs/releases/v1.2.1.md)

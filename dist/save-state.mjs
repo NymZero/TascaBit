@@ -1,3 +1,4 @@
+import {betaId} from './livefuse-choice.mjs';
 import {raceSnapshot,restoreRace} from './racing-save.mjs';
 import {valid} from './save-validation.mjs';
 // One versioned checkpoint per cabinet. No DOM, artwork, audio or input devices.
@@ -5,7 +6,7 @@ export const saveKey = id => 'tascabit-save-' + id;
 const phases = {
   caterpillar:['running','paused'], maze:['ready','playing','lost','won'],
   bricks:['serve','playing','lost','won'], bubble:['playing','won'],
-  racing:['playing'], blocks:['playing'], patrol:['playing'], pinball:['serve','playing','lost']
+  livefuse:['playing','won'], racing:['playing'], blocks:['playing'], patrol:['playing'], pinball:['serve','playing','lost']
 };
 
 export function encodeSave(id, game, angle) {
@@ -27,6 +28,8 @@ export function decodeSave(id,raw) {
     const saved=JSON.parse(raw);
     if (saved.version!==1||saved.id!==id||!integer(saved.savedAt)||
         !Object.hasOwn(phases,id)||!phases[id].includes(saved.state?.phase)||!valid(id,saved.state,saved.angle)) return null;
+    // Finish a pre-challenge Live Fuse map with its original guardian.
+    if(id==='livefuse'&&!Object.hasOwn(saved.state,'progress'))saved.state.progress=-1;
     // Older Bubbles boards keep their original grid even on a multiple of five.
     if(id==='bubble'){
       if(!Object.hasOwn(saved.state,'special'))saved.state.special=false;
@@ -147,12 +150,15 @@ export function sameSlot(a,b){
 }
 
 export function eraseSlot(id){
+  // A leftover beta backup must never reappear after game over or deletion.
+  const keys=slotKeys(id);
+  if(id==='livefuse')keys.push(...slotKeys(betaId));
   let success=true;
   for(const name of ['localStorage','sessionStorage']){
     try {
       const storage=globalThis[name];
       if (!storage) continue;
-      for(const key of slotKeys(id)){
+      for(const key of keys){
         try { storage.removeItem(key); } catch { success=false; }
       }
     } catch { success=false; }

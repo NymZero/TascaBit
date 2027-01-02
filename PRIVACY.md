@@ -10,13 +10,19 @@ TascaBit runs in your browser without an account. The app uses no cookies, adver
 | --- | --- |
 | High scores | Show one personal best per game across its themes. |
 | Saved games | Resume a game from its state, including the score. A timestamp and revision help distinguish saves. When space permits, the app keeps a backup to recover from an unreadable save. |
-| Preferences | Remember language, sound, home layout, game themes, app icon, arrow controls and the last game played. |
+| Preferences | Remember language, sound, home layout, game themes, app icon, arrow controls, the Live Fuse control scheme and the last game played. |
 | Installation guide | Remember that the welcome guide has already appeared. |
 | Home screen notices | Store the ID of the last new game announced and, separately, the game ID and version of the last update shown. Closing a notice without playing still counts as seeing it. |
 
 TascaBit uses browser storage with keys beginning with `tascabit-`. Persistent data in `localStorage` has no expiry set by the app. It can remain until replaced or deleted, or until the browser clears it. If storage is full or blocked, some data can fall back to `sessionStorage` for the current tab. Other changes may last only on the current page. **Saving can fail if neither store is available.**
 
 Data belongs to a browser profile and an origin (scheme, host and port). Another browser, device or installed copy may have separate storage. Anyone using the same profile may see your progress. Other pages on the same origin can access the same persistent storage, even under a different path.
+
+### Live Fuse
+
+Mine and Factory share a high score and one saved game, including progress towards the bonus objective. The browser stores your [theme and controls](dist/livefuse-choice.mjs) separately under `tascabit-livefuse-theme` and `tascabit-livefuse-controls`. You can reset these preferences without losing your game.
+
+If you played the beta on the same site in the same browser profile, the [upgrade script](dist/livefuse-beta.mjs) looks for earlier data and converts it locally. It does not transfer data between sites or devices.
 
 ## How to delete data
 

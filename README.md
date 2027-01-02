@@ -2,14 +2,14 @@
 
 # <img src="docs/images/tascabit.svg" width="100%" alt="TascaBit">
 
-<p align="center"><strong>Eight games. One arcade in your pocket.</strong></p>
+<p align="center"><strong>Nine games. One arcade in your pocket.</strong></p>
 
-TascaBit is a free, open source collection of arcade games for your browser. Steer through traffic with one thumb, try a different pinball table or pick up a saved game. No account, ads or in-app purchases.
+TascaBit is a free, open source collection of arcade games for your browser. Blast a path through rock, race along the coast or try a new pinball table. No account, ads or in-app purchases.
 
 <p align="center">
-  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="30.90%" alt="Mini arcade home screen with all eight games and a paused race in Riviera at the top"></a>
-  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="28.91%" alt="Rex Rebound pinball table with a dinosaur, two ramps and the Play button"></a>
-  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="34.20%" alt="Customize menu with Mini arcade selected from four home screen layouts"></a>
+  <a href="docs/screenshots/home-mini-arcade.jpg"><img src="docs/screenshots/home-mini-arcade.jpg" width="30.45%" alt="Mini arcade showing all nine games, with Live Fuse (Dinamite) paused in Mine at the top"></a>
+  <a href="docs/screenshots/pinball-rex-rebound.jpg"><img src="docs/screenshots/pinball-rex-rebound.jpg" width="30.03%" alt="Rex Rebound pinball table with a dinosaur, two ramps and the Play button"></a>
+  <a href="docs/screenshots/customize.jpg"><img src="docs/screenshots/customize.jpg" width="33.52%" alt="Customize menu showing the four home layouts with Mini arcade selected"></a>
 </p>
 <p align="center"><em>Mini arcade &nbsp;·&nbsp; Rex Rebound &nbsp;·&nbsp; Customize</em></p>
 
@@ -29,10 +29,11 @@ This command makes [`dist/`](dist/) available only on your computer. Opening `in
 
 ## Games and controls
 
-On the TascaBit home screen, tap a cover to open a game. Choose from **16 themes** across seven of the eight games. Caterpillar has a fixed look. Each game keeps one high score across its themes.
+On the TascaBit home screen, tap a cover to open a game. Choose from **18 themes** across eight of the nine games. Caterpillar has a fixed look. Each game keeps one high score across its themes.
 
 | Game | How to play | Themes |
 | --- | --- | --- |
+| <a href="dist/assets/home/mine.webp"><img src="dist/assets/home/mine.webp" width="116" alt="Miner in a yellow helmet beside the tracks"></a><br>**[Live Fuse](#live-fuse)** | Plant timed charges and take cover around a corner. Collect five crystals or power cells before time runs out. Every fourth level, you also have to defeat the guardian. | Mine · Factory |
 | <a href="dist/assets/home/riviera.webp"><img src="dist/assets/home/riviera.webp" width="116" alt="Racing cover with a turquoise convertible on the coast"></a><br>**Racing** | The car accelerates automatically. Drag left or right to steer and overtake. Each checkpoint you reach in time earns you extra seconds and 500 points. | Riviera · Metropolis |
 | <a href="dist/assets/home/patrol.webp"><img src="dist/assets/home/patrol.webp" width="116" alt="Cover for Patrol"></a><br>**Patrol** | Hold and drag to move and fire. Clear each wave before it reaches you. | Canyon Cadets · Sonar Squad |
 | <a href="dist/assets/home/maze.webp"><img src="dist/assets/home/maze.webp" width="116" alt="Cover for Maze"></a><br>**Maze** | Swipe before a junction to queue a turn. Collect dots and grab a star to turn the tables on your pursuers. | Astro Swerve · Goblin Juke |
@@ -49,6 +50,7 @@ Start a game and give the play area focus. To pause, press `Esc` or use the on-s
 
 | Game | Keys |
 | --- | --- |
+| Live Fuse | Move with the arrow keys or `W` `A` `S` `D`. Press `Space` to plant a charge and `P` or `Esc` to pause or resume. |
 | Racing | Use `←` `→` or `A` `D` to steer and `Esc` to pause or resume. When no button or link has focus, press `Space` or `Enter` to start or resume the race. |
 | Patrol | `←` `→` move, `Space` fires |
 | Maze and Caterpillar | Arrow keys or `W` `A` `S` `D` steer |
@@ -70,9 +72,32 @@ Complete the optional mission and clear the board for **500 extra points**. You 
 
 </details>
 
+### Live Fuse
+
+Choose your controls before you play or while paused. You can move in four directions.
+
+| Controls | Move | Plant a charge |
+| --- | --- | --- |
+| **D-pad** | Press a direction on the pad. | Press the charge button. |
+| **Drag + button** | Drag on the arena. | Press the charge button. |
+| **Touch only** | Drag on the arena. | Tap the arena. You can tap with a second finger while moving. |
+
+**Watch the cart.** Your first push along the tracks lights a four-second fuse. Further pushes move the cart without restarting the countdown. A nearby blast can set it off early.
+
+From level two onwards, levels without a guardian offer an optional objective worth 500 to 1,250 extra points. For example, push the cart once on level 2 and clear the level to earn 500 extra points. Pause to check your progress.
+
 ## Make it yours
 
 Open **Theme** on the home screen and select a game to change its artwork. In Maze and Caterpillar, tap **Arrows** if you prefer direction buttons to swipes.
+
+In **Theme → Live Fuse**, choose **Mine** to hunt for crystals as a miner or **Factory** to collect power cells as a tracked robot. You can switch themes while paused and resume the same game. Both themes share one high score.
+
+<p align="center">
+  <a href="docs/screenshots/livefuse-themes.jpg"><img src="docs/screenshots/livefuse-themes.jpg" width="34.95%" alt="Live Fuse theme picker with Mine selected next to Factory"></a>
+  <a href="docs/screenshots/livefuse-mine.jpg"><img src="docs/screenshots/livefuse-mine.jpg" width="29.78%" alt="Mine with touch-only controls. The miner has collected four of five crystals and planted a charge below the tracks."></a>
+  <a href="docs/screenshots/livefuse-factory.jpg"><img src="docs/screenshots/livefuse-factory.jpg" width="29.27%" alt="Factory with touch-only controls. The robot has collected four of five power cells. A charge sits on the tracks."></a>
+</p>
+<p align="center"><em>Live Fuse on iPhone (Dinamite in Italian) &nbsp;·&nbsp; Theme picker &nbsp;·&nbsp; Mine &nbsp;·&nbsp; Factory</em></p>
 
 In **Theme → Racing**, choose **Riviera** for a coastal drive at sunset with analogue gauges or **Metropolis** for a night race with a digital dashboard. You can also switch themes while paused. Both themes share the same saved race and high score.
 
@@ -83,12 +108,13 @@ In **Theme → Racing**, choose **Riviera** for a coastal drive at sunset with a
 <p align="center"><em>Racing on iPhone &nbsp;·&nbsp; Riviera &nbsp;·&nbsp; Metropolis</em></p>
 
 <details>
-<summary><strong>Compare all 16 game themes</strong></summary>
+<summary><strong>Compare all 18 game themes</strong></summary>
 
 These are the previews from the theme picker and the covers of the four pinball tables. Select an image to see it at full size.
 
 | Game | Theme | Theme |
 | --- | :---: | :---: |
+| Live Fuse | <a href="dist/assets/home/mine-preview.webp"><img src="dist/assets/home/mine-preview.webp" width="160" alt="Miner and cart on tracks among crystals, rocks and lanterns"></a><br>**Mine** | <a href="dist/assets/home/factory-preview.webp"><img src="dist/assets/home/factory-preview.webp" width="160" alt="Tracked robot on rails among drones, pipes and electrical arcs"></a><br>**Factory** |
 | Racing | <a href="dist/assets/home/riviera-preview.webp"><img src="dist/assets/home/riviera-preview.webp" width="160" alt="A turquoise convertible on a palm-lined coastal road at sunset"></a><br>**Riviera** | <a href="dist/assets/home/metropolis-preview-en.webp"><img src="dist/assets/home/metropolis-preview-en.webp" width="160" alt="A silver coupé on a wet city street lit by neon signs"></a><br>**Metropolis** |
 | Patrol | <a href="dist/assets/home/canyon-cadets-preview.webp"><img src="dist/assets/home/canyon-cadets-preview.webp" width="160" alt="A biplane over the canyon at sunset"></a><br>**Canyon Cadets** | <a href="dist/assets/home/sonar-squad-preview.webp"><img src="dist/assets/home/sonar-squad-preview.webp" width="160" alt="A submarine among the corals"></a><br>**Sonar Squad** |
 | Maze | <a href="dist/assets/home/astro-swerve-preview.webp"><img src="dist/assets/home/astro-swerve-preview.webp" width="160" alt="A yellow spacecraft in a blue maze"></a><br>**Astro Swerve** | <a href="dist/assets/home/goblin-juke-preview.webp"><img src="dist/assets/home/goblin-juke-preview.webp" width="160" alt="A green goblin in a purple maze"></a><br>**Goblin Juke** |
@@ -107,7 +133,7 @@ For the home screen, choose a layout under **Theme**. You can browse large cards
 | <a href="dist/assets/home/classic.webp"><img src="dist/assets/home/classic.webp" width="146" alt="Large game cards in a single column"></a> | <a href="dist/assets/home/mini.webp"><img src="dist/assets/home/mini.webp" width="146" alt="Grid of pixel art covers"></a> | <a href="dist/assets/home/records.webp"><img src="dist/assets/home/records.webp" width="146" alt="High scores beside each game on a light background"></a> | <a href="dist/assets/home/recent.webp"><img src="dist/assets/home/recent.webp" width="146" alt="The last game played above the list"></a> |
 
 - **Language** — Under **Settings → Language**, choose **English**, **Italiano** or **Automatic**. Automatic uses Italian when the browser’s primary language is Italian and English otherwise.
-- **Sound** — **Settings → Sound effects** controls all eight games. The speaker button in each game changes the same setting.
+- **Sound** — **Settings → Sound effects** controls all nine games. The speaker button in each game changes the same setting.
 
 ## Add to Home Screen
 
@@ -154,7 +180,7 @@ The app uses HTML, CSS and JavaScript modules. It draws the games with Canvas, s
 | Path | Contents |
 | --- | --- |
 | [`dist/index.html`](dist/index.html) | Home screen and settings |
-| [`dist/`](dist/) | Eight game pages, engines, rendering, controls, shared modules and manifests |
+| [`dist/`](dist/) | Nine game pages, engines, rendering, controls, shared modules and manifests |
 | [`dist/assets/`](dist/assets/) | Local artwork, icons and font |
 | [`dist/languages/en.json`](dist/languages/en.json) | English translations keyed by the Italian text in HTML and JavaScript |
 | [`art/`](art/) | Artwork sources, cover generators and the font generator |
@@ -192,6 +218,12 @@ node art/maze-covers.mjs
 node art/patrol-covers.mjs
 ```
 
+For Live Fuse, [the generator](art/livefuse/build.mjs) builds both sprite sheets, covers, icons and previews for [Mine and Factory](ASSETS.md#live-fuse) in one pass.
+
+```sh
+node art/livefuse/build.mjs
+```
+
 For Racing, build both themes before generating the covers, icons and previews. Each theme build rewrites its panorama, sprite sheet and sprite coordinates.
 
 ```sh
@@ -199,6 +231,8 @@ node art/riviera/build.mjs
 node art/metropolis/build.mjs
 node art/racing-covers.mjs
 ```
+
+After updating the game list or cover art, run [`node art/home-previews.mjs`](art/home-previews.mjs) to refresh the four home layout thumbnails in the theme picker and both READMEs.
 
 Both Blocks themes use the same 10 × 18 board. Both Maze themes use the same 21 × 25 map. Its 303 walkable squares each have at least two exits even without the side tunnel.
 

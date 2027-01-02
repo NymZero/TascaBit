@@ -21,6 +21,7 @@ The table links each game to its drawing code and any source images it uses. The
 
 | Game and themes | How the game draws the scene | Home artwork |
 | --- | --- | --- |
+| **Live Fuse** · Mine, Factory | The [renderer](dist/livefuse-render.mjs) combines the selected artwork with the arena state and [animation data](dist/livefuse-motion.mjs). | [Covers, icons and previews](art/livefuse/build.mjs) |
 | **Racing** · Riviera, Metropolis | The [renderer](dist/racing-render.mjs) combines the shared course with the cars, scenery and instruments of the [selected theme](dist/racing-themes.mjs). | [Covers, icons and previews](art/racing-covers.mjs) |
 | **Patrol** · Canyon Cadets, Sonar Squad | [Sprite grids and drawing routines](dist/patrol-art.mjs) define the aircraft, submarine, targets and scenery. | [Patrol covers](art/patrol-covers.mjs) |
 | **Maze** · Astro Swerve, Goblin Juke | Both themes use [pixel masks](dist/maze-art.mjs) and the same [21 × 25 map](dist/maze-engine.mjs). | [Maze covers](art/maze-covers.mjs) |
@@ -30,7 +31,20 @@ The table links each game to its drawing code and any source images it uses. The
 | **Bubbles** · Bumble Blips, Moon Fair | [Drawing code](dist/bubble-art.mjs) combines one half of the [background image](dist/assets/bubble/worlds.webp) with the characters and bubbles. It draws a distinct symbol for each of the six colours and places the shield around the rim so the symbol stays visible. | [Bubbles covers](art/bubble-covers.mjs) |
 | **Caterpillar** · One fixed design | The [game script](dist/caterpillar.js) draws the board, caterpillar and food directly on the canvas. | [Cover](dist/assets/home/caterpillar.webp) and [icon](dist/assets/home/caterpillar-icon.webp) supplied as WebP files |
 
-The [development instructions](README.md#development) explain how to rebuild the two Blocks frames and 39 home screen images, including seven for Racing, with Node.js and `@napi-rs/canvas`. The repository includes no generator for the base illustrations, app icons, home layout thumbnails or the Pinball and Caterpillar covers and icons.
+The [development instructions](README.md#development) explain how to rebuild the two Blocks frames and 49 home screen images, including six for Live Fuse and seven for Racing, with Node.js and `@napi-rs/canvas`. The repository includes no generator for the base illustrations, app icons or the Pinball and Caterpillar covers and icons.
+
+### Live Fuse
+
+The [generator](art/livefuse/build.mjs) draws characters and objects on a 24 × 24 pixel grid. The [terrain code](art/livefuse/terrain.mjs) creates rock walls and metal pipes. The [animation frames](art/livefuse/motion.mjs) show the miner, robot and enemies in motion. The project defines the artwork in code and needs no external source images.
+
+Both themes share the [game engine](dist/livefuse-engine.mjs) and [additional arenas](dist/livefuse-arenas.mjs). The [interface code](dist/livefuse-hud.mjs) draws the pixel lettering for **Live Fuse** and **Dinamite**. The counters use Pocket Bits.
+
+From the project root, run `node art/livefuse/build.mjs` with Node.js and `@napi-rs/canvas` to rebuild the eight files below. The game renders the [theme picker](dist/livefuse-home.mjs) previews using the first arena as a starting point.
+
+| Theme | Sprite sheet (PNG) | Cover (WebP) | Icon (WebP) | Preview (WebP) |
+| --- | --- | --- | --- | --- |
+| Mine | [`mine.png`](dist/assets/livefuse/mine.png) | [`mine.webp`](dist/assets/home/mine.webp) | [`mine-icon.webp`](dist/assets/home/mine-icon.webp) | [`mine-preview.webp`](dist/assets/home/mine-preview.webp) |
+| Factory | [`factory.png`](dist/assets/livefuse/factory.png) | [`factory.webp`](dist/assets/home/factory.webp) | [`factory-icon.webp`](dist/assets/home/factory-icon.webp) | [`factory-preview.webp`](dist/assets/home/factory-preview.webp) |
 
 ### Racing
 
@@ -60,13 +74,19 @@ Run these commands in order from the project root with Node.js and `@napi-rs/can
 
 ## Home screen and app icons
 
-- The [home artwork folder](dist/assets/home/) contains 50 WebP files, including game covers, icons, theme previews and thumbnails of the four layouts. The thumbnails show [Classic](dist/assets/home/classic.webp), [Mini arcade](dist/assets/home/mini.webp), [Best](dist/assets/home/records.webp) and [Last played](dist/assets/home/recent.webp). The four layout thumbnails were captured from a local browser session with no personal data.
+- The [home artwork folder](dist/assets/home/) contains 56 WebP files, including game covers, icons, theme previews and thumbnails of the four layouts. The thumbnails show [Classic](dist/assets/home/classic.webp), [Mini arcade](dist/assets/home/mini.webp), [Best](dist/assets/home/records.webp) and [Last played](dist/assets/home/recent.webp). The [thumbnail generator](art/home-previews.mjs) uses the home screen game order, local covers and icons. It shows Live Fuse with Mine in the first three layouts and Factory in Last played. It does not read player saves.
 - The [app icons](dist/assets/icons/) are Joystick, Gamepad, Cabinet (`cabinato`), Pocket Heart (`heart`) and Neon (`arcade-cabinet-v1`). Each comes in 48, 180, 192 and 512 px PNG sizes. The [Apple touch icon](dist/apple-touch-icon.png) is a copy of [Joystick at 180 px](dist/assets/icons/joystick-180.png).
 - The home screen defines its interface symbols as [inline SVG](dist/index.html) and styles them with [CSS](dist/arcade.css).
 
 ## Sound effects
 
 TascaBit synthesizes game effects in the browser. The [shared Web Audio code](dist/sound.mjs) generates tones and noise and controls how their pitch and volume change over time. The [game effects module](dist/game-sounds.mjs) maps events to sounds for six games. [Pinball](dist/pinball-audio.mjs) has its own effects for impacts, flippers and nudges. TascaBit ships no recorded samples or music tracks and downloads no audio during play.
+
+### Live Fuse sounds
+
+The [Live Fuse audio module](dist/livefuse-audio.mjs) uses Web Audio oscillators and noise to generate the effects. The pitch rises with each crystal you collect in Mine or power cell you collect in Factory. The first push of the cart sounds different from later pushes. Warning sounds follow the fuse closest to detonation.
+
+The [audio tests](tests/sound.test.mjs) compare 21 effects per theme and check that pausing or muting the game also stops scheduled sounds.
 
 ### Racing sounds
 
@@ -82,9 +102,12 @@ Other font names in the code, including DejaVu Sans and DejaVu Serif, refer to f
 
 ## Documentation images
 
-The project maintainer captured the [Mini arcade home](docs/screenshots/home-mini-arcade.jpg), [Rex Rebound](docs/screenshots/pinball-rex-rebound.jpg), the [Customize menu](docs/screenshots/customize.jpg) and races in [Riviera](docs/screenshots/racing-riviera.jpg) and [Metropolis](docs/screenshots/racing-metropolis.jpg) on an iPhone. The READMEs use the English interface screenshots at their original resolution. The JPEGs retain the original pixels and omit EXIF metadata.
+The project maintainer captured all eight README screenshots on an iPhone. The JPEGs retain the original resolution and pixels without EXIF metadata.
 
-The [TascaBit banner](docs/images/tascabit.svg) combines Pocket Bits lettering, the Canyon Cadets plane and the home screen hearts. The [social preview](docs/images/social-preview.png) adds a Pocket Bits caption and eight icons in home screen order. Racing uses the turquoise convertible from the [Riviera sprite sheet](dist/assets/racing/riviera/atlas.png). The other seven icons come from the [home screen](dist/assets/home/).
+- The Italian interface appears in the [Mini arcade home](docs/screenshots/home-mini-arcade.jpg), the [Customize menu](docs/screenshots/customize.jpg), the [Live Fuse theme picker](docs/screenshots/livefuse-themes.jpg) and the [Mine](docs/screenshots/livefuse-mine.jpg) and [Factory](docs/screenshots/livefuse-factory.jpg) games with touch-only controls. Live Fuse is called Dinamite in Italian.
+- The English interface appears on the [Rex Rebound](docs/screenshots/pinball-rex-rebound.jpg) table and in the [Riviera](docs/screenshots/racing-riviera.jpg) and [Metropolis](docs/screenshots/racing-metropolis.jpg) races.
+
+The [TascaBit banner](docs/images/tascabit.svg) combines Pocket Bits lettering, the Canyon Cadets plane and the home screen hearts. The [social preview](docs/images/social-preview.png) adds the caption “Nine games. One arcade in your pocket.” and nine icons in the default home screen order. Live Fuse uses the miner from the [Mine sprite sheet](dist/assets/livefuse/mine.png). Racing uses the turquoise convertible from the [Riviera sprite sheet](dist/assets/racing/riviera/atlas.png). The other seven icons come from the [home screen](dist/assets/home/).
 
 To rebuild the 1280 × 640 PNG locally, run [`node art/social-preview.mjs`](art/social-preview.mjs) from the project root with `@napi-rs/canvas` available.
 

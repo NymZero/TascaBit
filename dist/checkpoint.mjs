@@ -4,7 +4,7 @@ import {watchErasure} from './clear-data.mjs';
 import {readSlot,sameSlot,saveKey,storeSave,encodeSave,restoreEngine,advanceBoundary,withSaveLock} from './save-state.mjs';
 
 const names={caterpillar:'Bruco',maze:'Labirinto',blocks:'Blocchi',patrol:'Pattuglia',
-  bubble:'Bolle',bricks:'Mattoni',pinball:'Flipper',racing:'Corse'};
+  bubble:'Bolle',bricks:'Mattoni',pinball:'Flipper',racing:'Corse',livefuse:'Dinamite'};
 
 function make(tag, label, cls) {
   const el=document.createElement(tag);

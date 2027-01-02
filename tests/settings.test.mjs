@@ -31,10 +31,15 @@ function load({local=new Map(),session=new Map(),android=false,iosApp=false,andr
   const el=Object.fromEntries([...html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)]
     .map(([tag,id])=>[id,Object.assign(new Element(),{id,hidden:/\bhidden\b/.test(tag)})]));
   const touch={href:'assets/icons/gamepad-180.png'};
-  const theme={textContent:game==='bubble'?'Bumble Blips':'Riviera'};
+  const markup=html.split('data-game="'+game+'"')[1]?.split('</a>')[0];
+  const label=key=>{
+    const value=markup?.split('class="'+key+'">')[1]?.split('<')[0]??game;
+    return language?.t(value)??value;
+  };
+  const theme={textContent:label('description')};
   const card=Object.assign(new Element(),{
     dataset:{game,update:release,announce:announcement[2]},
-    querySelector:key=>key==='.name'?{textContent:game==='bubble'?'Bolle':'Corse'}:theme
+    querySelector:key=>key==='.name'?{textContent:label('name')}:theme
   });
   card.addEventListener('click',()=>events.push([game,el['new-game'].open]));
   const document=Object.assign(new EventTarget(),{
@@ -166,39 +171,59 @@ test('new games still use their own announcement history',()=>{
   assert.equal(local.get(updateSeen),'bubble@1.2.0');
 });
 
-test('each major game update appears once even for returning players',()=>{
-  const local=new Map([[seen,'1'],[announced,'racing'],['tascabit-save-bubble','saved']]);
+test('a returning player sees Live Fuse once without losing the Bubbles update or saved game',()=>{
+  const local=new Map([[seen,'1'],[announced,'racing'],[updateSeen,'bubble@1.2.0'],['tascabit-save-bubble','saved']]);
   const ui=load({local});
   assert.equal(ui.notice.open,true);
+  assert.equal(ui.el['new-game-title'].textContent,'Dinamite');
+  assert.equal(ui.el['new-game-theme'].textContent,'Miniera');
   assert.equal(ui.el['new-game-info'].textContent,announcement[2]);
-  assert.equal(local.get(updateSeen),'bubble@1.2.0');
-  assert.equal(load({local}).notice.open,false);
   ui.el['new-game-close'].click();
-  assert.equal(load({local,release:'1.3.0'}).notice.open,true);
-  assert.equal(load({local,release:'1.3.0'}).notice.open,false);
-  assert.equal(local.get(announced),'racing');
+  assert.equal(load({local}).notice.open,false);
+  assert.equal(local.get(announced),'livefuse');
+  assert.equal(local.get(updateSeen),'bubble@1.2.0');
   assert.equal(local.get('tascabit-save-bubble'),'saved');
 });
 
-test('one update after the install guide, independent of theme',()=>{
-  assert.equal(announcement[1],'bubble');
-  assert.equal(version,'1.2.0');
+test('each major game update still appears once and leaves the new game history intact',()=>{
+  const local=new Map([[seen,'1'],[announced,'livefuse'],['tascabit-save-bubble','saved']]);
+  const open=release=>load({local,game:'bubble',release});
+  const ui=open('1.2.0');
+  assert.equal(ui.notice.open,true);
+  assert.equal(ui.el['new-game-kind'].textContent,'Aggiornamento');
+  assert.equal(ui.el['new-game-title'].textContent,'Bolle');
+  assert.equal(ui.el['new-game-cover'].className,'bubble');
+  ui.changeTheme('Moon Fair');
+  assert.equal(ui.el['new-game-theme'].textContent,'Moon Fair');
+  assert.equal(local.get(updateSeen),'bubble@1.2.0');
+  ui.el['new-game-play'].click();
+  assert.deepEqual(ui.events,[['bubble',false]]);
+  assert.equal(open('1.2.0').notice.open,false);
+  assert.equal(open('1.3.0').notice.open,true);
+  assert.equal(open('1.3.0').notice.open,false);
+  assert.equal(local.get(announced),'livefuse');
+  assert.equal(local.get('tascabit-save-bubble'),'saved');
+});
+
+test('one Live Fuse announcement after the install guide, independent of theme',()=>{
+  assert.equal(announcement[1],'livefuse');
+  assert.equal(version,undefined);
   assert.equal([...html.matchAll(/data-announce=/g)].length,1);
   const local=new Map();
   const first=load({local});
   assert.equal(first.dialog.open,true);
   first.el['guide-done'].click();
   assert.equal(first.notice.open,false);
-  assert.equal(local.has(updateSeen),false);
+  assert.equal(local.has(announced),false);
   const next=load({local});
   assert.equal(next.dialog.open,false);
   assert.equal(next.notice.open,true);
-  assert.equal(local.get(updateSeen),'bubble@1.2.0');
-  assert.equal(next.el['new-game-kind'].textContent,'Aggiornamento');
-  assert.equal(next.el['new-game-title'].textContent,'Bolle');
-  assert.equal(next.el['new-game-cover'].className,'bubble');
-  next.changeTheme('Moon Fair');
-  assert.equal(next.el['new-game-theme'].textContent,'Moon Fair');
+  assert.equal(local.get(announced),'livefuse');
+  assert.equal(next.el['new-game-kind'].textContent,'Nuovo gioco');
+  assert.equal(next.el['new-game-title'].textContent,'Dinamite');
+  assert.equal(next.el['new-game-cover'].className,'livefuse');
+  next.changeTheme('Fabbrica');
+  assert.equal(next.el['new-game-theme'].textContent,'Fabbrica');
   next.el['new-game-close'].click();
   assert.equal(next.notice.open,false);
   assert.deepEqual(next.events,[]);
@@ -216,7 +241,7 @@ test('standalone offers the game once and delegates play to its existing card',(
     assert.equal(ui.dialog.open,false);
     assert.equal(local.has(seen),false);
     ui.el['new-game-play'].click();
-    assert.deepEqual(ui.events,[['bubble',false]]);
+    assert.deepEqual(ui.events,[['livefuse',false]]);
     assert.equal(local.get('tascabit-save-bubble'),'saved');
     assert.equal(load({...mode,local}).notice.open,false);
   }
@@ -229,10 +254,12 @@ test('waits for the selected language and a visible page, without covering an op
   const local=new Map([[seen,'1']]);
   const ui=load({local,hidden:true,language});
   await language.ready;
-  assert.equal(local.has(updateSeen),false);
+  assert.equal(local.has(announced),false);
   ui.document.hidden=false;
   ui.document.dispatchEvent(new Event('visibilitychange'));
-  assert.equal(ui.el['new-game-kind'].textContent,'Game update');
+  assert.equal(ui.el['new-game-kind'].textContent,'New game');
+  assert.equal(ui.el['new-game-title'].textContent,'Live Fuse');
+  assert.equal(ui.el['new-game-theme'].textContent,'Mine');
   assert.equal(ui.el['new-game-info'].textContent,en[announcement[2]]);
   ui.window.dispatchEvent(new Event('pagehide'));
   assert.equal(ui.notice.open,false);
@@ -241,7 +268,7 @@ test('waits for the selected language and a visible page, without covering an op
     const other=load({local:data,language});
     other.el[id].open=true;
     await language.ready;
-    assert.equal(data.has(updateSeen),false);
+    assert.equal(data.has(announced),false);
     assert.equal(other.notice.open,false);
   }
 });

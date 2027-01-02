@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gameSound} from '../dist/game-sounds.mjs';
 import {racingAudio} from '../dist/racing-audio.mjs';
+import {liveFuseAudio,frameCues,timerCue} from '../dist/livefuse-audio.mjs';
+import {LiveFuse,HZ} from '../dist/livefuse-engine.mjs';
 import {RivieraRun} from '../dist/racing-engine.mjs';
 import {cabinet} from '../dist/pinball-audio.mjs';
 import {BricksGame} from '../dist/bricks-engine.mjs';
@@ -57,11 +59,11 @@ function stage(t,initial=[]) {
   return {values,button,master,document,window,contexts,started,gesture,localStorage};
 }
 
-test('all eight pages have a single accessible toggle and load the sound controller',()=>{
+test('all nine pages have a single accessible toggle and load the sound controller',()=>{
   const home=source('index.html');
   assert.match(home,/id="sound-setting" role="switch"/);
   assert.match(home,/src="sound.mjs"/);
-  const pages=['caterpillar','maze','bubble','blocks','patrol','bricks','pinball','racing'];
+  const pages=['caterpillar','maze','bubble','blocks','patrol','bricks','pinball','racing','livefuse'];
   for (const page of pages) {
     assert.match(home,new RegExp('<a href="'+page+'\\.html"[^>]*data-game="'+page+'"'));
     const html=source(page+'.html');
@@ -309,4 +311,153 @@ test('Racing starts muted and also works without continuous Web Audio support',t
   assert.equal(s.started.length,before);
   audio.play('count');
   assert.ok(s.started.length>before);
+});
+
+const liveFuseEffects=[
+  'on','start','boss','step','fuse','tick','urgent','armed','cart',
+  'blast','chain','debris','gem','bonus','hit','armor','break',
+  'damage','clock','win','over'
+];
+
+test('Live Fuse has distinct, finite effects for both themes on one audio context',t=>{
+  const s=stage(t),game=new LiveFuse();
+  let factory=false;
+  const audio=liveFuseAudio(s.button,()=>factory);
+  audio.play('start');
+  assert.equal(s.contexts.length,0);
+  s.gesture();
+  const before=structuredClone(game);
+  function bank(){
+    return liveFuseEffects.map(name=>{
+      const start=s.started.length;
+      s.contexts[0].currentTime+=1;
+      const now=s.contexts[0].currentTime;
+      audio.play(name,game);
+      const voices=s.started.slice(start);
+      assert.ok(voices.length>0&&voices.length<=6,name);
+      for(const src of voices){
+        assert.ok(src.startTime>=now&&src.stopTime>src.startTime&&src.stopTime<=now+.72,name);
+        assert.ok(src.output.gain.peak>0&&src.output.gain.peak<=.4,name);
+        if(src.type!=='noise'){
+          assert.ok(src.frequency.from>0&&src.frequency.to>0,name);
+          assert.ok(src.frequency.from<3000&&src.frequency.to<3000,name);
+        }
+      }
+      return voices.map(v=>[v.type,v.frequency.from,v.frequency.to,v.output.gain.peak]);
+    });
+  }
+  const mine=bank();
+  factory=true;
+  const factoryBank=bank();
+  assert.equal(s.contexts.length,1);
+  for(const [i,name] of liveFuseEffects.entries())assert.notDeepEqual(mine[i],factoryBank[i],name);
+  for(const sounds of [mine,factoryBank]){
+    assert.equal(new Set(sounds.map(sound=>JSON.stringify(sound))).size,liveFuseEffects.length);
+  }
+  assert.deepEqual(structuredClone(game),before);
+});
+
+test('Live Fuse tracks the shortest live fuse, without scheduling ticks after a chain',()=>{
+  const game=new LiveFuse();
+  game.enemies=[];
+  game.cart=-1;
+  game.plant();
+  function advance(ticks,dir=0){
+    const warnings=[];
+    for(let i=0;i<ticks;i++){
+      game.step(dir);
+      const cue=timerCue(game);
+      if(cue)warnings.push([game.ticks,cue]);
+    }
+    return warnings;
+  }
+  assert.deepEqual(advance(12,1),[]);
+  assert.equal(game.plant(),true);
+  assert.deepEqual(advance(103),[[43,'tick'],[79,'tick'],[97,'urgent'],[107,'urgent']]);
+  assert.equal(game.bombs.length,0);
+  assert.ok(game.events.includes('chain'));
+  assert.deepEqual(advance(120),[]);
+  game.clock=10*HZ+1;
+  assert.equal(advance(10*HZ).filter(([,n])=>n==='clock').length,6);
+  assert.equal(timerCue(game),undefined);
+});
+
+test('Live Fuse separates arming from rolling, with one countdown for the cart',()=>{
+  const g=new LiveFuse();
+  g.enemies=[];
+  const log=[];
+  for(let i=0;i<260;i++){
+    g.step(i<20?1:0);
+    log.push(...frameCues(new Set(g.events),timerCue(g)));
+    g.events.length=0;
+  }
+  assert.deepEqual(log.slice(0,3),['step','armed','cart']);
+  assert.deepEqual(log.slice(3,9),['tick','tick','tick','tick','urgent','urgent']);
+  assert.ok(['blast','debris','chain'].includes(log[9]));
+  assert.equal(g.cart,-1);
+});
+
+test('Live Fuse prioritises danger and outcomes over a crowd of simultaneous events',()=>{
+  const cues=(events,warning)=>frameCues(new Set(events.split(' ')),warning);
+  assert.deepEqual(cues('fuse step'),['fuse']);
+  assert.deepEqual(cues('step','urgent'),['urgent']);
+  assert.deepEqual(cues('blast hit hit damage chain debris step','tick'),['chain','damage']);
+  assert.deepEqual(cues('blast debris armor hit'),['debris','armor']);
+  assert.deepEqual(cues('blast break hit'),['blast','break']);
+  assert.deepEqual(cues('blast break win damage','urgent'),['win']);
+  for(const [loot,expected] of [['g','gem'],['a','bonus'],['f','bonus'],['x','bonus']]){
+    const g=new LiveFuse();
+    g.tiles[g.home+1]=loot;g.step(1);
+    assert.deepEqual(frameCues(new Set(g.events)),[expected]);
+  }
+  const g=new LiveFuse(4);
+  const boss=g.enemies.find(e=>e.kind==='boss');
+  for(const expected of ['armor','armor','break']){
+    g.events.length=0;
+    boss.shield=0;
+    g.blast([{place:boss.place,radius:1}]);
+    g.step();
+    assert.equal(frameCues(new Set(g.events)).at(-1),expected);
+  }
+});
+
+test('Live Fuse cuts delayed impacts on pause, mute or hide, with no replay on wake',t=>{
+  const s=stage(t,[[key,'off']]),audio=liveFuseAudio(s.button,()=>true);
+  s.gesture();audio.play('blast');
+  assert.equal(s.contexts.length,0);
+  s.button.click();
+  const ctx=s.contexts[0];
+  audio.play('chain');
+  const first=s.started.length;
+  assert.ok(s.started.some(n=>n.startTime>ctx.currentTime+.12));
+  ctx.currentTime+=.02;
+  audio.play('blast');
+  assert.equal(s.started.length,first);
+  audio.stop();
+  assert.ok(s.started.every(n=>n.cut));
+  audio.play('debris');
+  assert.ok(s.started.length>first);
+  s.button.click();
+  assert.ok(s.started.every(n=>n.cut));
+  const muted=s.started.length;
+  audio.play('win');
+  assert.equal(s.started.length,muted);
+  ctx.currentTime+=1;
+  s.button.click();audio.play('chain');
+  assert.ok(s.started.some(n=>!n.cut));
+  s.document.hidden=true;
+  s.document.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(ctx.state,'suspended');
+  assert.ok(s.started.every(n=>n.cut));
+  const hidden=s.started.length;
+  audio.play('tick');
+  s.document.hidden=false;
+  s.document.dispatchEvent(new Event('visibilitychange'));
+  s.gesture();
+  assert.equal(s.started.length,hidden);
+  audio.play('fuse');
+  assert.ok(s.started.length>hidden);
+  s.values.set(key,'off');
+  s.window.dispatchEvent(Object.assign(new Event('storage'),{key}));
+  assert.ok(s.started.every(n=>n.cut));
 });

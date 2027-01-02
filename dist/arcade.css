@@ -394,7 +394,7 @@ dialog form {margin: 0 0 14px 3px}
   font-weight: 650;
   border-radius: 10px;
 }
-.sections :is(#racing-section,#table-section,#brick-section,#block-section) {grid-column: span 3}
+.sections button:nth-child(n+4) {grid-column: span 3}
 @media (max-width:355px) {.sections button {font-size: 13px}}
 .sections [aria-pressed=true], #install, #copy-install {background: var(--accent); color: var(--bg)}
 .icon-grid {
@@ -438,12 +438,12 @@ dialog form {margin: 0 0 14px 3px}
 .blocks .scene {image-rendering:pixelated}
 [data-patrol="sonar-squad"] .patrol {--art:url("assets/home/sonar-squad.webp"); --icon:url("assets/home/sonar-squad-icon.webp"); --tint:#061934; --color:#70ffe7}
 .banner .scene {image-rendering:pixelated}
-[data-theme=mini] .racing .scene {
+[data-theme=mini] .livefuse .scene {
   background-image: linear-gradient(90deg,var(--tint), transparent 55%),var(--art);
   background-size: 100% 100%, auto 100%;
   background-position: right center;
 }
-[data-theme=mini] .racing .play {background:var(--color)}
+[data-theme=mini] .livefuse .play {background:var(--color)}
 @media (max-width: 529px) {
   [data-theme=mini] .intro {margin: 12px 1px}
   [data-theme=mini] nav {row-gap: clamp(9px,1.25dvh,12px)}
@@ -618,3 +618,14 @@ html:lang(en)[data-theme=mini] .caterpillar .name {font-size: clamp(13px,10cqw,2
 }
 [data-theme=records] .game .save-badge::before,
 [data-theme=recent] .game:not(.featured) .save-badge::before {height:9px;width:3px}
+
+.livefuse {--art:url("assets/home/mine.webp");--icon:url("assets/home/mine-icon.webp");--tint:#271126;--color:#ffcb54}
+[data-livefuse=factory] .livefuse {--art:url("assets/home/factory.webp");--icon:url("assets/home/factory-icon.webp");--tint:#090e30;--color:#5bf4ff}
+.livefuse .scene,.racing .scene,.patrol .scene {image-rendering:pixelated}
+[data-theme=classic] .livefuse .scene {inset-inline-start:5%;background-position:right}
+.featured.livefuse .name {font-size:clamp(28px,10.5cqw,42px)}
+.featured.livefuse .scene {background-position:72% center}
+#livefuse-grid img {aspect-ratio:264/360;border-radius:8px}
+@media (max-width:385px) {
+  .sections button:nth-child(n+4){font-size:12px;letter-spacing:-.03em}
+}

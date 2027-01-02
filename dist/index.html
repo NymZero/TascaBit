@@ -5,13 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="no-referrer">
   <script src="guard.js"></script>
+  <script type="module" src="livefuse-beta.mjs"></script>
   <script type="module" src="language.mjs"></script>
   <script type="module" src="saved-home.mjs"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0e101c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="TascaBit">
-  <meta name="description" content="Otto giochi arcade da giocare con il touch. Scegli il tema di TascaBit e supera i tuoi record.">
+  <meta name="description" content="Nove giochi arcade da giocare con il touch. Scegli il tema di TascaBit e supera i tuoi record.">
   <title>TascaBit</title>
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/joystick-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/joystick-180.png">
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="brick-themes.css">
   <script type="module" src="maze-home.mjs"></script>
   <script type="module" src="bubble-home.mjs"></script>
+  <script type="module" src="livefuse-home.mjs"></script>
   <script type="module" src="racing-home.mjs"></script>
   <script type="module" src="patrol-home.mjs"></script>
   <script type="module" src="block-home.mjs"></script>
@@ -41,7 +43,7 @@
     <header>
       <h1><svg aria-hidden="true"><use href="#pad"/></svg><span translate="no">Tasca<em>Bit</em></span></h1>
       <span class="hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
-      <button id="theme" aria-label="Tema, icona, corse, flipper, mattoni, blocchi, pattuglia, bolle, labirinto e privacy" hidden aria-haspopup="dialog" aria-controls="picker">
+      <button id="theme" aria-label="Tema, icona, dinamite, corse, flipper, mattoni, blocchi, pattuglia, bolle, labirinto e privacy" hidden aria-haspopup="dialog" aria-controls="picker">
         <img id="icon-preview" width="23" height="23" alt="" src="assets/icons/joystick-48.png">Tema
       </button>
       <button id="settings" hidden aria-label="Impostazioni" title="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu">
@@ -54,12 +56,21 @@
     <div class="intro">
       <span class="ask">A cosa <br>giochiamo<em>?</em></span>
       <span class="choose">Scegli un gioco</span>
-      <span class="count">08 giochi</span>
+      <span class="count">09 giochi</span>
       <span class="heading">I tuoi giochi</span>
       <span class="heading"><svg aria-hidden="true"><use href="#cup"/></svg>Record</span>
     </div>
     <nav aria-label="Scegli un gioco">
-      <a href="racing.html" class="game racing banner" data-game="racing">
+      <a href="livefuse.html" class="game livefuse banner" data-game="livefuse"
+         data-announce="Apri un varco con la dinamite e raccogli cinque tesori prima che scada il tempo.">
+        <span class="scene" aria-hidden="true"></span>
+        <span class="number">N° 009</span>
+        <span class="name">Dinamite</span>
+        <span class="description">Miniera</span>
+        <span class="record"><span>Record </span><b>—</b></span>
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <a href="racing.html" class="game racing" data-game="racing">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 008</span>
         <span class="name">Corse</span>
@@ -67,7 +78,7 @@
         <span class="record"><span>Record </span><b>—</b></span>
         <span class="play" aria-hidden="true"></span>
       </a>
-      <a href="patrol.html" class="game patrol banner" data-game="patrol">
+      <a href="patrol.html" class="game patrol" data-game="patrol">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 007</span>
         <span class="name">Pattuglia</span>
@@ -107,8 +118,7 @@
         <span class="record"><span>Record </span><b>—</b></span>
         <span class="play" aria-hidden="true"></span>
       </a>
-      <a href="bubble.html" class="game bubble" data-game="bubble" data-update="1.2.0"
-         data-announce="Ogni 5 livelli trovi scudi e una missione da 500 punti. Dal livello 16 arriva il sesto colore. Dopo 15 secondi di inattività le bolle scendono.">
+      <a href="bubble.html" class="game bubble" data-game="bubble">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 002</span>
         <span class="name">Bolle</span>
@@ -136,6 +146,7 @@
       <button id="theme-section" aria-pressed="true" aria-controls="themes">Tema</button>
       <button id="icon-section" aria-pressed="false" aria-controls="icons">Icona</button>
       <button id="privacy-section" aria-pressed="false" aria-controls="privacy">Privacy</button>
+      <button id="livefuse-section" aria-pressed="false" aria-controls="livefuse-themes">Dinamite</button>
       <button id="racing-section" aria-pressed="false" aria-controls="racing-themes">Corse</button>
       <button id="table-section" aria-pressed="false" aria-controls="tables">Flipper</button>
       <button id="brick-section" aria-pressed="false" aria-controls="brick-themes">Mattoni</button>
@@ -192,6 +203,10 @@
         <input id="install-url" aria-label="Link per il browser" readonly hidden>
       </div>
     </div>
+    <div id="livefuse-themes" hidden>
+      <div id="livefuse-grid" role="group" aria-label="Tema di Dinamite"></div>
+      <p id="livefuse-status" role="status"></p>
+    </div>
     <div id="racing-themes" hidden>
       <div id="racing-grid" role="group" aria-label="Tema di Corse"></div>
       <p id="racing-status" role="status"></p>
@@ -221,7 +236,7 @@
       <p id="maze-status" role="status"></p>
     </div>
     <div id="privacy" hidden>
-      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per frecce e audio. Ricorda anche se hai visto la guida iniziale e quali avvisi di nuovi giochi e aggiornamenti hai già visto. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
+      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per comandi e audio. Ricorda anche se hai visto la guida iniziale e quali avvisi di nuovi giochi e aggiornamenti hai già visto. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
       <p>L’app non invia i punteggi e non usa pubblicità o tracciatori. Il servizio che ospita il sito gestisce le richieste e gli accessi. «Copia link» scrive solo il link di installazione negli appunti.</p>
       <p>Se cancelli i dati del sito, perdi record, partite in sospeso e preferenze. I dati non passano a un altro browser o dominio. Le icone già installate possono restare invariate.</p>
       <button id="reset-records">Azzera i record</button>

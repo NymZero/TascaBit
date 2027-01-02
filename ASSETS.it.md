@@ -21,6 +21,7 @@ Per ogni gioco la tabella indica il codice che disegna la scena e le eventuali i
 
 | Gioco e temi | Come viene disegnata la scena | Grafica della home |
 | --- | --- | --- |
+| **Dinamite** · Miniera, Fabbrica | Il [motore grafico](dist/livefuse-render.mjs) combina i disegni del tema con lo stato dell’arena e le [animazioni](dist/livefuse-motion.mjs). | [Copertine, icone e anteprime](art/livefuse/build.mjs) |
 | **Corse** · Riviera, Metropoli | Il [motore grafico](dist/racing-render.mjs) combina il percorso comune con le auto, il paesaggio e gli strumenti del [tema selezionato](dist/racing-themes.mjs). | [Copertine, icone e anteprime](art/racing-covers.mjs) |
 | **Pattuglia** · Canyon Cadets, Sonar Squad | Le [griglie di pixel e le funzioni di disegno](dist/patrol-art.mjs) definiscono l’aereo, il sottomarino, i bersagli e il paesaggio. | [Copertine di Pattuglia](art/patrol-covers.mjs) |
 | **Labirinto** · Astro Swerve, Goblin Juke | I due temi usano [maschere di pixel](dist/maze-art.mjs) e la stessa [mappa di 21 × 25 caselle](dist/maze-engine.mjs). | [Copertine di Labirinto](art/maze-covers.mjs) |
@@ -30,7 +31,20 @@ Per ogni gioco la tabella indica il codice che disegna la scena e le eventuali i
 | **Bolle** · Bumble Blips, Moon Fair | Il [codice di disegno](dist/bubble-art.mjs) combina una delle due metà dello [sfondo](dist/assets/bubble/worlds.webp) con i personaggi e le bolle. Disegna un simbolo diverso per ciascuno dei sei colori e posiziona lo scudo sul bordo per lasciare visibile il simbolo. | [Copertine di Bolle](art/bubble-covers.mjs) |
 | **Bruco** · Grafica fissa | Lo [script del gioco](dist/caterpillar.js) disegna il campo, il bruco e il cibo direttamente sul canvas. | [Copertina](dist/assets/home/caterpillar.webp) e [icona](dist/assets/home/caterpillar-icon.webp) in formato WebP |
 
-Le [istruzioni di sviluppo](README.it.md#sviluppo) spiegano come rigenerare con Node.js e `@napi-rs/canvas` le due cornici di Blocchi e 39 immagini della home, comprese le sette di Corse. Il repository non include generatori per le illustrazioni di base, le icone dell’app, le miniature dei temi della home o le copertine e le icone di Flipper e Bruco.
+Le [istruzioni di sviluppo](README.it.md#sviluppo) spiegano come rigenerare con Node.js e `@napi-rs/canvas` le due cornici di Blocchi e 49 immagini della home, comprese le sei di Dinamite e le sette di Corse. Il repository non include generatori per le illustrazioni di base, le icone dell’app o le copertine e le icone di Flipper e Bruco.
+
+### Dinamite
+
+Il [generatore](art/livefuse/build.mjs) disegna i personaggi e gli oggetti su una griglia di 24 × 24 pixel. Il [codice degli scenari](art/livefuse/terrain.mjs) crea le pareti di roccia e le tubature metalliche. I [fotogrammi](art/livefuse/motion.mjs) animano il minatore, il robot e i nemici. I disegni sono definiti nel codice del progetto e non richiedono immagini esterne.
+
+I due temi condividono il [motore di gioco](dist/livefuse-engine.mjs) e le [arene aggiuntive](dist/livefuse-arenas.mjs). Il [codice dell’interfaccia](dist/livefuse-hud.mjs) disegna a pixel i titoli **Dinamite** e **Live Fuse**. I contatori usano Pocket Bits.
+
+Dalla radice del progetto, esegui `node art/livefuse/build.mjs` con Node.js e `@napi-rs/canvas`. Il comando rigenera gli otto file della tabella. Le anteprime del [menu dei temi](dist/livefuse-home.mjs) sono scene disegnate dal gioco a partire dalla prima arena.
+
+| Tema | Foglio grafico PNG | Copertina WebP | Icona WebP | Anteprima WebP |
+| --- | --- | --- | --- | --- |
+| Miniera | [`mine.png`](dist/assets/livefuse/mine.png) | [`mine.webp`](dist/assets/home/mine.webp) | [`mine-icon.webp`](dist/assets/home/mine-icon.webp) | [`mine-preview.webp`](dist/assets/home/mine-preview.webp) |
+| Fabbrica | [`factory.png`](dist/assets/livefuse/factory.png) | [`factory.webp`](dist/assets/home/factory.webp) | [`factory-icon.webp`](dist/assets/home/factory-icon.webp) | [`factory-preview.webp`](dist/assets/home/factory-preview.webp) |
 
 ### Corse
 
@@ -60,13 +74,19 @@ Esegui questi comandi in ordine dalla radice del progetto con Node.js e `@napi-r
 
 ## Home e icone dell’app
 
-- La [cartella della grafica della home](dist/assets/home/) contiene 50 file WebP tra copertine, icone, anteprime dei temi di gioco e miniature dei quattro temi della home. Le miniature mostrano [Classica](dist/assets/home/classic.webp), [Mini arcade](dist/assets/home/mini.webp), [Record](dist/assets/home/records.webp) e [Ultima partita](dist/assets/home/recent.webp). Le quattro miniature sono state acquisite in locale da una sessione del browser priva di dati personali.
+- La [cartella della grafica della home](dist/assets/home/) contiene 56 file WebP tra copertine, icone, anteprime dei temi di gioco e miniature dei quattro temi della home. Le miniature mostrano [Classica](dist/assets/home/classic.webp), [Mini arcade](dist/assets/home/mini.webp), [Record](dist/assets/home/records.webp) e [Ultima partita](dist/assets/home/recent.webp). Il [generatore delle miniature](art/home-previews.mjs) usa l’ordine dei giochi nella home, le copertine e le icone locali. Mostra Dinamite con Miniera nelle prime tre miniature e con Fabbrica in Ultima partita. Non legge i salvataggi del giocatore.
 - Le cinque [icone dell’app](dist/assets/icons/) sono Joystick, Gamepad, Cabinato (`cabinato`), Pocket Heart (`heart`) e Neon (`arcade-cabinet-v1`). Ogni icona è disponibile in formato PNG da 48, 180, 192 e 512 px. L’[icona per i dispositivi Apple](dist/apple-touch-icon.png) è una copia di [Joystick da 180 px](dist/assets/icons/joystick-180.png).
 - I simboli dell’interfaccia della home sono definiti in [SVG nel codice HTML](dist/index.html) e formattati tramite [CSS](dist/arcade.css).
 
 ## Effetti sonori
 
 TascaBit sintetizza gli effetti dei giochi nel browser. Il [codice comune basato sulla Web Audio API](dist/sound.mjs) genera toni e rumore e ne regola l’altezza e il volume nel tempo. Il [modulo degli effetti di gioco](dist/game-sounds.mjs) associa i suoni agli eventi di sei giochi. [Flipper](dist/pinball-audio.mjs) ha effetti dedicati per gli urti, le palette e i colpi al tavolo. TascaBit non include campioni registrati o tracce musicali e non scarica audio durante il gioco.
+
+### Suoni di Dinamite
+
+Il [modulo audio di Dinamite](dist/livefuse-audio.mjs) genera gli effetti con oscillatori e rumore tramite Web Audio. Il tono sale a ogni cristallo raccolto in Miniera o cella di energia raccolta in Fabbrica. La prima spinta del carrello ha un suono diverso dalle successive. I segnali di avvertimento seguono la miccia più vicina all’esplosione.
+
+I [test audio](tests/sound.test.mjs) confrontano 21 effetti per tema e verificano che la pausa e la disattivazione dell’audio interrompano anche i suoni programmati.
 
 ### Suoni di Corse
 
@@ -82,9 +102,12 @@ Gli altri nomi di font presenti nel codice, tra cui DejaVu Sans e DejaVu Serif, 
 
 ## Immagini della documentazione
 
-Il responsabile del progetto ha acquisito su iPhone le schermate della [home Mini arcade](docs/screenshots/home-mini-arcade.jpg), di [Rex Rebound](docs/screenshots/pinball-rex-rebound.jpg), del [menu di personalizzazione](docs/screenshots/customize.jpg) e delle gare in [Riviera](docs/screenshots/racing-riviera.jpg) e [Metropoli](docs/screenshots/racing-metropolis.jpg). I README mostrano l’interfaccia in inglese. I JPEG conservano i pixel e la risoluzione originali, senza metadati EXIF.
+Il responsabile del progetto ha acquisito su iPhone le otto schermate dei README. I JPEG conservano la risoluzione e i pixel originali, senza metadati EXIF.
 
-Il [banner di TascaBit](docs/images/tascabit.svg) combina la scritta in Pocket Bits, l’aereo di Canyon Cadets e i cuori della home. L’[anteprima per i social](docs/images/social-preview.png) aggiunge una frase in Pocket Bits e le otto icone nello stesso ordine della home. Per Corse usa la decappottabile turchese del [foglio di elementi di Riviera](dist/assets/racing/riviera/atlas.png). Le altre sette icone provengono dalla [home](dist/assets/home/).
+- In italiano, la [home Mini arcade](docs/screenshots/home-mini-arcade.jpg), il [menu Personalizza](docs/screenshots/customize.jpg), la [scelta del tema di Dinamite](docs/screenshots/livefuse-themes.jpg) e le partite in [Miniera](docs/screenshots/livefuse-mine.jpg) e [Fabbrica](docs/screenshots/livefuse-factory.jpg) in modalità Solo touch.
+- In inglese, il tavolo [Rex Rebound](docs/screenshots/pinball-rex-rebound.jpg) e le gare in [Riviera](docs/screenshots/racing-riviera.jpg) e [Metropoli](docs/screenshots/racing-metropolis.jpg).
+
+Il [banner di TascaBit](docs/images/tascabit.svg) combina la scritta in Pocket Bits, l’aereo di Canyon Cadets e i cuori della home. L’[anteprima per i social](docs/images/social-preview.png) aggiunge la frase «Nine games. One arcade in your pocket.» e le nove icone nell’ordine predefinito della home. Per Dinamite usa il minatore del [foglio grafico di Miniera](dist/assets/livefuse/mine.png). Per Corse usa la decappottabile turchese del [foglio di elementi di Riviera](dist/assets/racing/riviera/atlas.png). Le altre sette icone provengono dalla [home](dist/assets/home/).
 
 Per rigenerare in locale il PNG da 1280 × 640 pixel, esegui [`node art/social-preview.mjs`](art/social-preview.mjs) dalla radice del progetto con `@napi-rs/canvas` disponibile.
 

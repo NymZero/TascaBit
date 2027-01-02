@@ -1,14 +1,17 @@
+import {betaId} from './livefuse-choice.mjs';
 import {gameIds,slotKeys,withSaveLock} from './save-state.mjs';
 import {resetRecords} from './record.mjs';
 
 const preferences = [
   'tascabit-sound', 'tascabit-language', 'tascabit-home-theme', 'tascabit-app-icon', 'tascabit-last-game',
   'tascabit-caterpillar-arrows', 'tascabit-maze-arrows', 'tascabit-pinball-theme',
-  'tascabit-brick-theme', 'tascabit-block-theme', 'tascabit-patrol-theme', 'tascabit-bubble-theme', 'tascabit-maze-theme', 'tascabit-racing-theme'
+  'tascabit-brick-theme', 'tascabit-block-theme', 'tascabit-patrol-theme', 'tascabit-bubble-theme', 'tascabit-maze-theme', 'tascabit-racing-theme', 'tascabit-livefuse-theme', 'tascabit-livefuse-controls',
+  'tascabit-'+betaId+'-theme','tascabit-'+betaId+'-controls'
 ];
-const saves=gameIds.flatMap(slotKeys);
+const storedGames=[...gameIds,betaId];
+const saves=storedGames.flatMap(slotKeys);
 const allData=[...saves,...preferences,'tascabit-install-guide-seen','tascabit-new-game-seen','tascabit-game-update-seen'];
-const tabData=[...allData,...gameIds.map(id=>'tascabit-'+id+'-best')];
+const tabData=[...allData,...storedGames.map(id=>'tascabit-'+id+'-best')];
 const signal='tascabit-privacy-action';
 
 // Only known TascaBit keys. A denied removal must not skip the remaining keys.

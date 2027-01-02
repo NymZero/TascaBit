@@ -10,13 +10,19 @@ TascaBit funziona nel browser senza un account. L’app non imposta cookie e non
 | --- | --- |
 | Record | Mostrare un unico punteggio migliore per ciascun gioco, condiviso tra i suoi temi. |
 | Partite salvate | Riprendere una partita dal suo stato, punteggio compreso. Data, ora e identificativo di revisione distinguono i salvataggi. Se c’è spazio, l’app conserva una copia di sicurezza per recuperare una partita il cui salvataggio principale è illeggibile. |
-| Preferenze | Ricordare lingua, audio, aspetto della home, temi dei giochi, icona dell’app, frecce e ultimo gioco aperto. |
+| Preferenze | Ricordare lingua, audio, aspetto della home, temi dei giochi, icona dell’app, frecce, modalità di controllo di Dinamite e ultimo gioco aperto. |
 | Guida all’installazione | Ricordare che la guida iniziale è già apparsa. |
 | Avvisi nella home | Ricordare l’identificativo dell’ultimo nuovo gioco presentato e, separatamente, il gioco e la versione dell’ultimo aggiornamento mostrato. L’avviso risulta visto anche se lo chiudi senza giocare. |
 
 TascaBit usa la memoria del browser con chiavi che iniziano per `tascabit-`. L’app non imposta una scadenza per i dati persistenti in `localStorage`. Questi dati possono restare in memoria finché non vengono sostituiti o cancellati. Se lo spazio è esaurito o l’accesso è bloccato, alcuni dati possono essere salvati in `sessionStorage` per la scheda corrente. Altre modifiche possono valere solo per la pagina aperta. **Se entrambi gli spazi sono indisponibili, il salvataggio può fallire.**
 
 I dati sono legati al profilo del browser e all’origine del sito (protocollo, host e porta). Un altro browser, dispositivo o una copia installata possono avere uno spazio separato. Chi usa lo stesso profilo può vedere i tuoi progressi. Altre pagine sulla stessa origine possono accedere alla stessa memoria persistente, anche se hanno percorsi diversi.
+
+### Dinamite
+
+Miniera e Fabbrica condividono un record e una partita salvata, inclusi i progressi dell’obiettivo bonus. Il browser memorizza separatamente il [tema e i comandi](dist/livefuse-choice.mjs) con le chiavi `tascabit-livefuse-theme` e `tascabit-livefuse-controls`. Puoi ripristinare queste preferenze senza perdere la partita.
+
+Se hai giocato alla beta sullo stesso sito e nello stesso profilo, la [procedura di aggiornamento](dist/livefuse-beta.mjs) cerca i dati precedenti e li converte in locale. Non trasferisce dati tra siti o dispositivi.
 
 ## Come eliminare i dati
 
