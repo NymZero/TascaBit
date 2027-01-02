@@ -23,14 +23,16 @@ export const jewels=[
   ['#002568','#0636c9','#087cf9','#13cfff','#9ffbff'],
   ['#863107','#db6509','#ffab09','#ffde32','#ffff91'],
   ['#004334','#008046','#00c16e','#49f66b','#b6ffab'],
-  ['#40096f','#7421bc','#b537f2','#f073ff','#ffc7ff']
+  ['#40096f','#7421bc','#b537f2','#f073ff','#ffc7ff'],
+  ['#243153','#7387aa','#c0d0e6','#e8f4ff','#ffffff']
 ];
 const marks=[
   ['.##.##.','#######','#######','#######','.#####.','..###..','...#...'],
   ['...#...','..###..','.#####.','###.###','.#####.','..###..','...#...'],
   ['...#...','...#...','#######','.#####.','..###..','.##.##.','.#...#.'],
   ['..###..','..###..','##.#.##','#######','##.#.##','...#...','..##...'],
-  ['...####','..####.','.###...','#######','...###.','..###..','.##....']
+  ['...####','..####.','.###...','#######','...###.','..###..','.##....'],
+  ['..###..','.#####.','##...##','##...##','##...##','.#####.','..###..']
 ];
 function orb(i,fair){
   const p=jewels[i];
@@ -50,6 +52,31 @@ function orb(i,fair){
     r(3,8,1,2,white);r(13,15,2,1,p[4]);r(15,13,1,2,p[4]);
     if(fair){r(14,3,1,5,white);r(12,5,5,1,white)}
     else {r(13,4,2,1,p[4]);r(14,5,1,1,p[4])}
+  });
+}
+// Draw the plating at the rim, leaving each colour's central glyph clear.
+function shield(fair){
+  const palette={x:edge,w:white,g:fair?'#5df6ff':'#ffdf49',s:fair?'#317fc2':'#cf6820'};
+  const corner=[
+    '...xxxxxxx',
+    '..xwwggggg',
+    '.xwggssxxx',
+    'xwgxxx....',
+    'xwgx......',
+    'xgsx......',
+    'xgs.......',
+    'xgx.......',
+    'xgx.......',
+    'xgx.......'
+  ];
+  return bitmap(20,20,r=>{
+    for(const right of [false,true])for(const bottom of [false,true]){
+      const rows=corner.map(line=>right?[...line].reverse().join(''):line);
+      stamp(r,right?10:0,bottom?10:0,bottom?rows.reverse():rows,palette);
+    }
+    for(const x of [3,16])for(const y of [3,16]){
+      r(x-1,y-1,3,3,edge);r(x,y,1,1,white);
+    }
   });
 }
 const glyphs={
@@ -190,6 +217,6 @@ export function createArt(theme=bubbleThemes[0],atlas){
       for(let i=0;i<18;i++)r(4+(i*79+level*7)%191,Math.floor(h*(.29+((i*23)%40)/100)),1,1,fair?'#ffc8f4':'#fff885');
     });
   }
-  return {fair,landscape,balls:jewels.map((_,i)=>orb(i,fair)),title:logo(fair,theme.name),base:stand(fair),
+  return {fair,landscape,shield:shield(fair),balls:jewels.map((_,i)=>orb(i,fair)),title:logo(fair,theme.name),base:stand(fair),
     helpers:[0,1].map(side=>[0,1].map(pose=>helper(fair,side,pose))),arrow:pointer(fair)};
 }

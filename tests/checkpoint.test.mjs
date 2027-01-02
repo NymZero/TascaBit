@@ -19,7 +19,7 @@ const ctx=new Proxy({
 
 class Element extends EventTarget {
   constructor(id=''){super();this.id=id}
-  children=[];style={};dataset={};textContent='';width=400;height=700;
+  children=[];style={setProperty(name,value){this[name]=value}};dataset={};textContent='';width=400;height=700;
   classList={remove(){},toggle(){},add(){}};
   setAttribute(k,v){this[k]=v}
   getAttribute(k){return this[k]}
@@ -134,7 +134,8 @@ test('maze items and thresholds keep collection types, velocities, positions and
   copy.update(.01);
 });
 test('mid-flight bubble, active brick bonuses, projectiles and falling pieces survive reload',()=>{
-  const b=new BubbleGame(610);
+  const b=new BubbleGame();
+  b.height=610; // Simulate a pre-update board with a device-specific height.
   b.launch(-1.3);b.update(.03);
   const copy=roundtrip('bubble',b,-1.3);
   assert.ok(copy.grid instanceof Map);

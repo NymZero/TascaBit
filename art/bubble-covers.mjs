@@ -13,8 +13,9 @@ for(const theme of bubbleThemes){
   const fair=theme.id==='moon-fair',base=fair?theme.id:'bubble';
   const screen=createCanvas(W,660),view=createRenderer(screen.getContext('2d'),theme,atlas);
   let seed=97;
-  const game=new BubbleGame(660,()=>((seed=seed*16807%2147483647)/2147483647));
+  const game=new BubbleGame(undefined,()=>((seed=seed*16807%2147483647)/2147483647));
   game.level=7;game.beginLevel();game.current=0;game.next=3;
+  game.height=screen.height; // Keep the original crop for the non-playable cover.
   for(const [key,b] of game.grid)if(b.r>4+Math.floor(Math.abs(b.c-4.5)/2))game.grid.delete(key);
   const a=-1.05;
   view.draw(game,'playing',.7,a,game.trace(a),[]);

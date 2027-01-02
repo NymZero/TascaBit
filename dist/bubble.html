@@ -14,7 +14,7 @@
   <meta name="description" content="Mira, fai rimbalzare e unisci tre bolle dello stesso colore. Scegli fra il bosco di Bumble Blips e il luna park di Moon Fair.">
   <title>Bolle — TascaBit</title>
   <link rel="preload" href="assets/bubble/pocket-bits.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="bubble.css">
+  <link rel="stylesheet" href="bubble.css?v=6">
   <link rel="stylesheet" href="brick-themes.css">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/joystick-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/joystick-180.png">
@@ -30,17 +30,29 @@
     <div class="stats">
       <div><span>Punti</span><strong id="score">000000</strong></div>
       <div class="record"><span>Record</span><strong id="best">000000</strong></div>
-      <div><span>Livello</span><strong id="level">01</strong></div>
+      <div><span id="level-label">Livello</span><strong id="level">01</strong></div>
     </div>
     <div class="sound-keys"><button type="button" id="sound" aria-label="Audio" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="pause" class="pause" aria-label="Metti in pausa" data-paused="false" disabled></button></div>
   </header>
   <div id="field" class="field">
+    <div class="frame" aria-hidden="true"></div>
     <canvas id="canvas" aria-label="Trascina per mirare e rilascia per lanciare. Con la tastiera usa le frecce e spazio." tabindex="0"></canvas>
     <div id="overlay" class="overlay intro">
       <div class="panel">
         <span class="eyebrow" id="eyebrow"></span>
         <h2 id="title"><canvas id="logo" width="184" height="95" aria-label="Bumble Blips">Bumble Blips</canvas></h2>
         <p id="message">Unisci almeno 3 bolle dello stesso colore.<br>Tienile sopra la linea rosa.</p>
+        <div id="formation" hidden>
+          <strong id="formation-title"></strong>
+          <p id="formation-tip"></p>
+          <div id="mission" hidden>
+            <p class="shield-info">
+              <canvas id="shield-sample" width="20" height="20" aria-hidden="true"></canvas>
+              <span>Il primo abbinamento rompe lo scudo. Il secondo fa scoppiare la bolla.</span>
+            </p>
+            <p id="mission-task"></p>
+          </div>
+        </div>
         <div class="game-actions">
           <button id="play" class="primary" disabled>Gioca</button>
           <button id="bubble-open" aria-label="Tema di Bolle" aria-haspopup="dialog" aria-controls="bubble-picker">Tema</button>
@@ -51,6 +63,7 @@
   </div>
   <footer>
     <span id="hint">Trascina per mirare e rilascia per tirare</span>
+    <span id="idle" role="timer" hidden></span>
     <span id="pressure" aria-label="Tiri senza scoppio prima della discesa">↓ 6 tiri</span>
   </footer>
   <div id="announcement" class="sr-only" aria-live="polite" role="status"></div>
@@ -64,6 +77,6 @@
   <p id="bubble-status" role="status"></p>
   <button id="bubble-done" class="primary">Fine</button>
 </dialog>
-<script type="module" src="bubble.js?v=2"></script>
+<script type="module" src="bubble.js?v=6"></script>
 </body>
 </html>

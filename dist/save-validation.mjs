@@ -3,6 +3,7 @@
 import {validRace} from './racing-save.mjs';
 import {MAP,MazeGame} from './maze-engine.mjs';
 import {SHAPES,BlocksGame} from './blocks-engine.mjs';
+import {bubbleLevel} from './bubble-levels.mjs';
 import {makeBricks} from './bricks-levels.mjs';
 import {PinballGame} from './pinball-engine.mjs';
 import {PatrolGame} from './patrol-engine.mjs';
@@ -56,13 +57,25 @@ function maze(s){
 
 function bubble(s,angle){
   const f=s.flight;
+  const {limit,colors,special,rows}=bubbleLevel(s.level);
+  if(s.special!==undefined&&(!bool(s.special)||(s.special&&!special)))return false;
+  const goal=s.special&&s.progress!=null&&special?.mission;
+  if(s.progress!=null&&(!goal||!integer(s.progress,0,goal.target+(goal.kind==='shots'?1:0))))return false;
+  if(f?.banked!==undefined&&(!goal||goal.kind!=='bank'||f.banked!==true))return false;
+  // Shields can only occupy their initial positions or their mirror image.
+  const shield=b=>b.shield===undefined||(goal&&b.shield===true&&b.r<rows&&
+    (special.rows[b.r][b.c]==='@'||special.rows[b.r].at(-1-b.c)==='@'));
+  // A pre-update save may already have used three of its four misses.
+  // Finish that board as saved. The next one uses the new limit.
+  if(s.limit!==limit&&!(limit===3&&s.limit===4))return false;
+  const color=id=>integer(id,0,colors-1);
   return number(angle,-Math.PI,0)&&number(s.top,26,s.height)&&integer(s.revision,1)&&
-    integer(s.limit,4,6)&&integer(s.misses,0,s.limit-1)&&integer(s.current,0,4)&&integer(s.next,0,4)&&
+    integer(s.misses,0,s.limit-1)&&color(s.current)&&color(s.next)&&
     pairList(s.grid,400,(k,b)=>integer(b.r,0,39)&&integer(b.c,0,b.r%2?8:9)&&
-      k===b.r+','+b.c&&integer(b.color,0,4)&&s.top+b.r*Math.sqrt(3)*20+20<s.height-112)&&
+      k===b.r+','+b.c&&color(b.color)&&shield(b)&&s.top+b.r*Math.sqrt(3)*20+20<s.height-112)&&
     (s.grid.length>0||s.phase==='won')&&
     (f===null||(moving(f,1,s.height)&&f.vy<0&&Math.abs(Math.hypot(f.vx,f.vy)-1)<.00001&&
-      number(f.travel,0,4)&&integer(f.color,0,4)));
+      number(f.travel,0,4)&&color(f.color)));
 }
 
 function bricks(s){

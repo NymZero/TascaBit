@@ -11,8 +11,10 @@ export function createRenderer(ctx,theme=bubbleThemes[0],atlas){
     ctx.fillStyle=color;
     ctx.fillRect(Math.round(x),Math.round(y),w,h);
   }
-  function ball(x,y,c,size=40){
-    ctx.drawImage(art.balls[c],Math.round(x-size/2),Math.round(y-size/2),size,size);
+  function ball(x,y,c,size=40,shield=false){
+    const left=Math.round(x-size/2),top=Math.round(y-size/2);
+    ctx.drawImage(art.balls[c],left,top,size,size);
+    if(shield)ctx.drawImage(art.shield,left,top,size,size);
   }
   function sparkle(x,y,r,color){
     box(x-r,y-1,r*2,2,color); box(x-1,y-r,2,r*2,color);
@@ -69,13 +71,19 @@ export function createRenderer(ctx,theme=bubbleThemes[0],atlas){
   function burst(e){
     const f=e.age/e.duration;
     ctx.globalAlpha=Math.min(1,(1-f)*2);
-    if(e.type==='pop'){
+    if(e.type==='crack'){
+      for(const sx of [-1,1])for(const sy of [-1,1]){
+        const x=e.x+sx*(13+20*f),y=e.y+sy*(13+16*f)+12*f*f;
+        box(x-4,y-4,8,8,ink);box(x-3,y-3,6,6,art.fair?'#5df6ff':'#ffdf49');
+        box(x-2,y-2,3,3,white);
+      }
+    }else if(e.type==='pop'){
       const r=10+Math.sqrt(f)*32;
       for(let n=0;n<8;n++){
         const a=n*Math.PI/4+f*.23;
         sparkle(e.x+r*Math.cos(a),e.y+r*Math.sin(a),Math.ceil(8*(1-f)),n%2?white:jewels[e.color][4]);
       }
-    }else ball(e.x,e.y-40*f+450*f*f,e.color);
+    }else ball(e.x,e.y-40*f+450*f*f,e.color,40,e.shield);
     ctx.globalAlpha=1;
   }
   function guide(trace,color,t){
@@ -128,7 +136,7 @@ export function createRenderer(ctx,theme=bubbleThemes[0],atlas){
         const edge=Math.abs(200-p.x);
         if(b.r>Math.floor(edge/60))continue;
         ball(p.x,p.y,(Math.floor(edge/37)+b.r*2)%5);
-      }else ball(p.x,p.y,b.color);
+      }else ball(p.x,p.y,b.color,40,b.shield);
     }
     cannon(game,angle,t,effects.some(e=>e.type==='pop'));
     for(const e of effects)burst(e);

@@ -27,6 +27,11 @@ export function decodeSave(id,raw) {
     const saved=JSON.parse(raw);
     if (saved.version!==1||saved.id!==id||!integer(saved.savedAt)||
         !Object.hasOwn(phases,id)||!phases[id].includes(saved.state?.phase)||!valid(id,saved.state,saved.angle)) return null;
+    // Older Bubbles boards keep their original grid even on a multiple of five.
+    if(id==='bubble'){
+      if(!Object.hasOwn(saved.state,'special'))saved.state.special=false;
+      if(!Object.hasOwn(saved.state,'progress'))saved.state.progress=null;
+    }
     return saved;
   } catch { return null; }
 }
