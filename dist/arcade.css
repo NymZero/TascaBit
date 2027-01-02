@@ -359,11 +359,10 @@ dialog form {margin: 0 0 14px 3px}
 @media (min-width: 800px) {
   [data-theme=mini] main {max-width: 944px; padding-top: 40px}
   [data-theme=mini] .intro {margin: 28px 0 18px}
-  [data-theme=mini] nav {grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20px}
-  [data-theme=mini] .game:not(.banner) {grid-column: span 2}
+  [data-theme=mini] nav {grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px}
   [data-theme=mini] .game:not(.banner) .scene {aspect-ratio: 1.65}
-  [data-theme=mini] .banner {grid-column: span 3; min-height: 178px; padding-left: 20px}
-  [data-theme=mini] .banner .scene {background-position: right}
+  [data-theme=mini] .banner {min-height: 178px; padding-left: 28px; background: var(--tint)}
+  [data-theme=mini] .banner .scene {left: auto; width: auto; aspect-ratio: 216 / 102}
   [data-theme=mini] .banner .name {width: auto; max-width: none; font-size: 32px}
   [data-theme=mini] .banner .play {padding: 10px 20px; font-size: 16px}
   [data-theme=classic] main {max-width: 908px; padding-top: 35px}
