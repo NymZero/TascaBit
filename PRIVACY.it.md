@@ -12,7 +12,7 @@ TascaBit funziona nel browser senza un account. L’app non imposta cookie e non
 | Partite salvate | Riprendere una partita dal suo stato, punteggio compreso. Data, ora e identificativo di revisione distinguono i salvataggi. Se c’è spazio, l’app conserva una copia di sicurezza per recuperare una partita il cui salvataggio principale è illeggibile. |
 | Preferenze | Ricordare lingua, audio, aspetto della home, temi dei giochi, icona dell’app, frecce e ultimo gioco aperto. |
 | Guida all’installazione | Ricordare che la guida iniziale è già apparsa. |
-| Avviso di un nuovo gioco | Conservare l’identificativo dell’ultimo gioco presentato nella home per mostrare l’avviso una sola volta, anche se lo chiudi senza giocare. |
+| Avvisi nella home | Ricordare l’identificativo dell’ultimo nuovo gioco presentato e, separatamente, il gioco e la versione dell’ultimo aggiornamento mostrato. L’avviso risulta visto anche se lo chiudi senza giocare. |
 
 TascaBit usa la memoria del browser con chiavi che iniziano per `tascabit-`. L’app non imposta una scadenza per i dati persistenti in `localStorage`. Questi dati possono restare in memoria finché non vengono sostituiti o cancellati. Se lo spazio è esaurito o l’accesso è bloccato, alcuni dati possono essere salvati in `sessionStorage` per la scheda corrente. Altre modifiche possono valere solo per la pagina aperta. **Se entrambi gli spazi sono indisponibili, il salvataggio può fallire.**
 
@@ -27,7 +27,7 @@ Dalla home apri **Impostazioni → Privacy e dati** oppure **Tema → Privacy**.
 | **Azzera i record** | Azzera tutti i record. Mantiene partite e preferenze. Quando riprendi una partita, il record si aggiorna solo dopo aver guadagnato altri punti. |
 | **Ripristina le preferenze** | Ripristina i valori predefiniti e dimentica l’ultimo gioco aperto. Mantiene record, partite e le informazioni sugli avvisi già mostrati. Riapri i giochi per applicare le modifiche. |
 | **Elimina partite salvate** | Elimina le partite e le copie di sicurezza di tutti i giochi. Mantiene record e preferenze. |
-| **Cancella tutti i dati dell’app** | Elimina tutti i dati indicati sopra. La guida iniziale e l’avviso del nuovo gioco potrebbero ricomparire. |
+| **Cancella tutti i dati dell’app** | Elimina tutti i dati indicati sopra. La guida iniziale e gli avvisi di nuovi giochi e aggiornamenti potrebbero ricomparire. |
 
 **La cancellazione è irreversibile.** Prima chiudi le altre schede di gioco. Se l’app segnala un’operazione incompleta, verifica i permessi di archiviazione del sito e riprova. Come ultima opzione, cancella i dati del sito dal browser. Potresti eliminare anche i dati di altre applicazioni sulla stessa origine. Ripeti l’operazione per ogni altro profilo o installazione con memoria separata.
 

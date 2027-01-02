@@ -12,7 +12,7 @@ TascaBit runs in your browser without an account. The app uses no cookies, adver
 | Saved games | Resume a game from its state, including the score. A timestamp and revision help distinguish saves. When space permits, the app keeps a backup to recover from an unreadable save. |
 | Preferences | Remember language, sound, home layout, game themes, app icon, arrow controls and the last game played. |
 | Installation guide | Remember that the welcome guide has already appeared. |
-| New game announcement | Store the ID of the last game announced on the home screen so the same notice only appears once, even if you close it without playing. |
+| Home screen notices | Store the ID of the last new game announced and, separately, the game ID and version of the last update shown. Closing a notice without playing still counts as seeing it. |
 
 TascaBit uses browser storage with keys beginning with `tascabit-`. Persistent data in `localStorage` has no expiry set by the app. It can remain until replaced or deleted, or until the browser clears it. If storage is full or blocked, some data can fall back to `sessionStorage` for the current tab. Other changes may last only on the current page. **Saving can fail if neither store is available.**
 
@@ -27,7 +27,7 @@ On the home screen, open **Settings → Privacy and data** or **Theme → Privac
 | **Reset high scores** | Resets all records. Saves and preferences remain. Resuming a game only updates its record after you earn more points. |
 | **Reset preferences** | Restores defaults and forgets the last game played. Keeps scores, saves and the record of which notices have appeared. Reopen games to apply the defaults. |
 | **Delete saved games** | Deletes saves and their backups for all games. Scores and preferences remain. |
-| **Clear all app data** | Removes all of the above. The welcome guide and new game announcement may appear again. |
+| **Clear all app data** | Removes all of the above. The welcome guide and notices about new games and updates may appear again. |
 
 **Deletion cannot be undone.** Close other game tabs first. If the app reports an incomplete operation, check site storage permissions and try again. As a last resort, clear site data in your browser. This may also remove data from other applications on the same origin. Repeat separately for any other profile or installation with its own storage.
 

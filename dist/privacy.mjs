@@ -32,5 +32,5 @@ bind('delete-saves',
   'Eliminare le partite salvate di tutti i giochi e le relative copie di sicurezza in questo browser? Non si può annullare. Record e preferenze resteranno invariati.',
   () => clearData(), null, 'Partite salvate e copie di sicurezza eliminate.');
 bind('delete-all',
-  'Cancellare tutti i dati di TascaBit in questo browser? Perderai partite, copie di sicurezza, record e preferenze. La guida iniziale e l’avviso del nuovo gioco potranno ricomparire. Non si può annullare.',
+  'Cancellare tutti i dati di TascaBit in questo browser? Perderai partite, copie di sicurezza, record e preferenze. La guida iniziale e gli avvisi di nuovi giochi e aggiornamenti potranno ricomparire. Non si può annullare.',
   () => clearData(true), null, 'Dati dell’app cancellati. Riapri i giochi per applicare le preferenze predefinite.');

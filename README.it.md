@@ -133,7 +133,7 @@ Le voci dei menu e le opzioni di installazione variano in base al browser. I col
 
 ## Privacy e salvataggi
 
-Quando arriva un nuovo gioco, la home te lo presenta una sola volta. Scegli **Prova ora** per aprirlo oppure chiudi l’avviso. Se alla prima visita compare la guida all’installazione, vedrai la novità alla successiva apertura della home.
+La home presenta l’ultima novità una sola volta per profilo del browser. Può essere un nuovo gioco o un aggiornamento importante di un gioco esistente. Tocca **Prova ora** per aprire il gioco oppure chiudi l’avviso. Se compare prima la guida all’installazione, vedrai la novità alla successiva apertura della home.
 
 TascaBit salva automaticamente la partita mentre giochi, quando metti in pausa e quando esci dal gioco. Nella home, un piccolo cerchio con due barre verticali sulla copertina o sull’icona del gioco indica una **Partita in sospeso**. Riapri il gioco e scegli **Riprendi partita**. Se scegli **Nuova partita**, l’app ti chiede conferma prima di sostituire quella in sospeso.
 
@@ -160,7 +160,7 @@ L’app usa HTML, CSS e moduli JavaScript. Disegna i giochi con Canvas, sintetiz
 | [`art/`](art/) | Sorgenti grafici, generatori delle copertine e generatore del font |
 | [`tests/`](tests/) | Test automatici eseguiti con gli strumenti integrati in Node.js |
 
-Per annunciare un nuovo gioco, sposta l’attributo `data-announce` sulla sua scheda in `dist/index.html` e traduci il messaggio in `dist/languages/en.json`. L’avviso usa l’identificativo `data-game` della scheda e si apre una sola volta per gioco.
+Usa `data-announce` su una sola scheda di gioco in `dist/index.html` e traduci il messaggio in `dist/languages/en.json`. Per un **nuovo gioco**, ometti `data-update` e l’avviso userà l’identificativo `data-game`. Per un **aggiornamento importante**, aggiungi `data-update="1.2.0"` con la versione interessata. Lascia invariato il valore per le correzioni minori. Il browser ricorda separatamente l’ultimo gioco e l’ultimo aggiornamento presentati.
 
 ### Aggiornamenti su GitHub Pages
 

@@ -133,7 +133,7 @@ Menu labels and installation options vary by browser. Changing the icon may leav
 
 ## Privacy and saves
 
-When a new game arrives, the home screen introduces it once. Choose **Try it now** to open the game or close the announcement. If you see the installation guide on your first visit, the announcement waits until you next open the home screen.
+The home screen shows the latest new game or major game update once per browser profile. Tap **Try it now** to open the game or close the notice. If you see the installation guide first, the announcement waits until you next open the home screen.
 
 TascaBit saves progress automatically during play, on pause and when leaving a game. On the home screen, a small circle with two vertical bars on a game’s cover or icon marks a **Game in progress**. Reopen that game and choose **Resume game**. Choosing **New game** asks for confirmation before replacing your progress.
 
@@ -160,7 +160,7 @@ The app uses HTML, CSS and JavaScript modules. It draws the games with Canvas, s
 | [`art/`](art/) | Artwork sources, cover generators and the font generator |
 | [`tests/`](tests/) | Automated tests using the built-in Node.js test runner |
 
-To announce a new game, move the `data-announce` attribute to its card in `dist/index.html` and translate the message in `dist/languages/en.json`. The announcement uses the card’s `data-game` ID to appear once per game.
+Keep `data-announce` on just one game card in `dist/index.html`. Translate the message in `dist/languages/en.json`. For a **new game**, omit `data-update` and the notice uses the card’s `data-game` ID. For a **major update**, add `data-update="1.2.0"` using the relevant version. Keep this value unchanged for minor fixes. The browser remembers the last game and the last update separately.
 
 ### Updates on GitHub Pages
 

@@ -28,19 +28,25 @@ function dismissOnBackdrop(dialog) {
   });
 }
 
-// Move data-announce to the next game's card. Home layout and theme changes
-// don't affect the ID, and navigation stays on the original local game link.
+// Only the latest announcement is active. Give a major update a stable
+// version so minor releases and changes to the wording don't replay it.
 function announceGame() {
   const card = document.querySelector('nav a[data-game][data-announce]');
   const dialog = byId('new-game');
-  if (!card || !dialog || !firstNotice('tascabit-new-game-seen', card.dataset.game)) return;
+  if (!card || !dialog) return;
+  const {game, update, announce} = card.dataset;
+  const unseen = update
+    ? firstNotice('tascabit-game-update-seen', game + '@' + update)
+    : firstNotice('tascabit-new-game-seen', game);
+  if (!unseen) return;
   const render = () => {
+    const translate = text => window.TascaBitLanguage?.t(text) ?? text;
+    byId('new-game-kind').textContent = translate(update ? 'Aggiornamento' : 'Nuovo gioco');
     byId('new-game-title').textContent = card.querySelector('.name').textContent;
     byId('new-game-theme').textContent = card.querySelector('.description').textContent;
-    const message = card.dataset.announce;
-    byId('new-game-info').textContent = window.TascaBitLanguage?.t(message) ?? message;
+    byId('new-game-info').textContent = translate(announce);
   };
-  byId('new-game-cover').className = card.dataset.game;
+  byId('new-game-cover').className = game;
   render();
   // The card can finish applying its saved theme after the language loads.
   // Mirror the same text if the theme or language changes while we're open.

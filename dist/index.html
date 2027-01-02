@@ -59,8 +59,7 @@
       <span class="heading"><svg aria-hidden="true"><use href="#cup"/></svg>Record</span>
     </div>
     <nav aria-label="Scegli un gioco">
-      <a href="racing.html" class="game racing banner" data-game="racing"
-         data-announce="Sorpassa le auto e raggiungi il checkpoint prima che scada il tempo.">
+      <a href="racing.html" class="game racing banner" data-game="racing">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 008</span>
         <span class="name">Corse</span>
@@ -108,7 +107,8 @@
         <span class="record"><span>Record </span><b>—</b></span>
         <span class="play" aria-hidden="true"></span>
       </a>
-      <a href="bubble.html" class="game bubble" data-game="bubble">
+      <a href="bubble.html" class="game bubble" data-game="bubble" data-update="1.2.0"
+         data-announce="Ogni 5 livelli trovi scudi e una missione da 500 punti. Dal livello 16 arriva il sesto colore. Dopo 15 secondi di inattività le bolle scendono.">
         <span class="scene" aria-hidden="true"></span>
         <span class="number">N° 002</span>
         <span class="name">Bolle</span>
@@ -221,7 +221,7 @@
       <p id="maze-status" role="status"></p>
     </div>
     <div id="privacy" hidden>
-      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per frecce e audio. Ricorda anche se hai visto la guida iniziale e quale gioco ti ha già presentato. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
+      <p>TascaBit salva su questo dispositivo i record, le partite in sospeso, l’ultimo gioco, la lingua, i temi della home e dei giochi, l’icona e le preferenze per frecce e audio. Ricorda anche se hai visto la guida iniziale e quali avvisi di nuovi giochi e aggiornamenti hai già visto. Chi usa lo stesso profilo del browser può vedere questi dati.</p>
       <p>L’app non invia i punteggi e non usa pubblicità o tracciatori. Il servizio che ospita il sito gestisce le richieste e gli accessi. «Copia link» scrive solo il link di installazione negli appunti.</p>
       <p>Se cancelli i dati del sito, perdi record, partite in sospeso e preferenze. I dati non passano a un altro browser o dominio. Le icone già installate possono restare invariate.</p>
       <button id="reset-records">Azzera i record</button>
@@ -303,7 +303,7 @@
   </dialog>
   <dialog id="new-game" aria-labelledby="new-game-label new-game-title" aria-describedby="new-game-info">
     <div class="settings-head">
-      <h2 id="new-game-label" tabindex="-1" autofocus><svg aria-hidden="true"><use href="#pad"/></svg>Nuovo gioco</h2>
+      <h2 id="new-game-label" tabindex="-1" autofocus><svg aria-hidden="true"><use href="#pad"/></svg><span id="new-game-kind"></span></h2>
       <button type="button" class="close" id="new-game-close" aria-label="Chiudi">×</button>
     </div>
     <div id="new-game-cover">
