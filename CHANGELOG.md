@@ -2,11 +2,17 @@
 
 # TascaBit changelog
 
-## Unreleased
+## 1.3.0 — Unreleased
 
-- [**Live Fuse**](README.md#live-fuse) is TascaBit’s ninth game. Collect five treasures, trigger chain reactions and face a guardian every fourth level.
-- Choose between [Mine and Factory](ASSETS.md#live-fuse) and switch themes while paused. Both share the same saved game and high score.
+[Release notes in English and Italian](docs/releases/v1.3.0.md)
+
+### Live Fuse
+
+- [**Live Fuse**](README.md#live-fuse) is TascaBit’s ninth game. Plant timed charges, push an explosive cart along the tracks and trigger chain reactions to reach five treasures before time runs out.
+- Every fourth level adds a guardian you must defeat. Starting at level 2, arenas without a guardian offer an optional objective worth **500 to 1,250 extra points**.
+- Choose [Mine or Factory](ASSETS.md#live-fuse). Each theme has its own artwork and sound effects. Switch themes while paused and keep the same saved game and high score.
 - Play with a keyboard or choose **D-pad**, **Drag + button** or **Touch only**. Your browser remembers your [control scheme](PRIVACY.md#live-fuse).
+- The home screen introduces Live Fuse once. Select **Try it now** to start playing. The browser keeps new game notices separate from game updates.
 
 ## 1.2.1 — 2027-01-02
 

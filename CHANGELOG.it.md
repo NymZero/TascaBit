@@ -2,11 +2,17 @@
 
 # Cronologia delle modifiche di TascaBit
 
-## Modifiche non ancora pubblicate
+## 1.3.0 — In preparazione
 
-- [**Dinamite**](README.it.md#dinamite) è il nono gioco di TascaBit. Raccogli cinque tesori, innesca reazioni a catena e affronta un guardiano ogni quattro livelli.
-- Scegli tra [Miniera e Fabbrica](ASSETS.it.md#dinamite) e cambia tema anche in pausa. La partita e il record sono condivisi.
-- Puoi usare la tastiera o scegliere **Croce**, **Touch + tasto** o **Solo touch**. Il browser ricorda la [modalità di controllo](PRIVACY.it.md#dinamite).
+[Note di rilascio in inglese e italiano](docs/releases/v1.3.0.md)
+
+### Dinamite
+
+- [**Dinamite**](README.it.md#dinamite) è il nono gioco di TascaBit. Piazza cariche a tempo, spingi un carrello esplosivo lungo i binari e innesca reazioni a catena per raggiungere cinque tesori prima che scada il tempo.
+- Ogni quattro livelli devi anche sconfiggere un guardiano. Dal livello 2, nelle arene senza guardiano, puoi completare un obiettivo facoltativo per ottenere **da 500 a 1.250 punti extra**.
+- Scegli tra [Miniera e Fabbrica](ASSETS.it.md#dinamite). Ogni tema ha grafica ed effetti sonori propri. Puoi cambiare tema in pausa mantenendo la partita salvata e il record.
+- Usa la tastiera oppure scegli **Croce**, **Touch + tasto** o **Solo touch**. Il browser ricorda la [modalità di controllo](PRIVACY.it.md#dinamite).
+- La home presenta Dinamite una sola volta. Tocca **Prova ora** per giocare. Il browser ricorda separatamente gli avvisi dei nuovi giochi e quelli degli aggiornamenti.
 
 ## 1.2.1 — 2027-01-02
 
