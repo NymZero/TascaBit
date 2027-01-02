@@ -2,6 +2,13 @@
 
 # TascaBit changelog
 
+## 1.2.1 — 2027-01-02
+
+[Release notes in English and Italian](docs/releases/v1.2.1.md)
+
+- The home screen now highlights major game updates, starting with **Bubbles**. Select **Try it now** to open the game with your chosen theme.
+- The [browser remembers](PRIVACY.md) the last update shown separately from new game announcements. Closing the notice counts as seeing it.
+
 ## 1.2.0 — 2027-01-02
 
 [Release notes in English and Italian](docs/releases/v1.2.0.md)

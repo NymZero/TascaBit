@@ -2,6 +2,13 @@
 
 # Cronologia delle modifiche di TascaBit
 
+## 1.2.1 — 2027-01-02
+
+[Note di rilascio in inglese e italiano](docs/releases/v1.2.1.md)
+
+- La home ora segnala gli aggiornamenti importanti dei giochi, a partire da **Bolle**. Tocca **Prova ora** per aprire il gioco con il tema che hai scelto.
+- Il [browser ricorda](PRIVACY.it.md) l’ultimo aggiornamento mostrato separatamente dagli avvisi dei nuovi giochi. Anche se chiudi l’avviso senza giocare, non lo vedrai di nuovo.
+
 ## 1.2.0 — 2027-01-02
 
 [Note di rilascio in inglese e italiano](docs/releases/v1.2.0.md)
