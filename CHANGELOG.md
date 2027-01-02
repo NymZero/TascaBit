@@ -2,7 +2,7 @@
 
 # TascaBit changelog
 
-## 1.2.0 — Unreleased
+## 1.2.0 — 2027-01-02
 
 [Release notes in English and Italian](docs/releases/v1.2.0.md)
 
