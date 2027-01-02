@@ -39,7 +39,7 @@ On the TascaBit home screen, tap a cover to open a game. Choose from **16 themes
 | <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="116" alt="Cover for Pinball"></a><br>**Pinball** | Hold **Launch** and release. Tap either side to work its pair of flippers and light the targets. | Temple Prowl · Rex Rebound · Plunder Tilt · Nitro Sundown |
 | <a href="dist/assets/home/blocks.webp"><img src="dist/assets/home/blocks.webp" width="116" alt="Cover for Blocks"></a><br>**Blocks** | Drag a piece sideways, tap to rotate and swipe down to speed up its fall. Fill a row to clear it. | Porto Blu · Brass Lift |
 | <a href="dist/assets/home/bricks.webp"><img src="dist/assets/home/bricks.webp" width="116" alt="Cover for Bricks"></a><br>**Bricks** | Tap and release to launch. Drag the paddle and use its edges to angle the ball towards the last bricks. | Quasar Dock · Pagoda Splash |
-| <a href="dist/assets/home/bubble.webp"><img src="dist/assets/home/bubble.webp" width="116" alt="Cover for Bubbles"></a><br>**Bubbles** | Drag to aim and release to shoot. Bank shots off the walls to reach clusters of the same colour. | Bumble Blips · Moon Fair |
+| <a href="dist/assets/home/bubble.webp"><img src="dist/assets/home/bubble.webp" width="116" alt="Cover for Bubbles"></a><br>**Bubbles** | Drag to aim and release to shoot. Bounce shots off the walls to match three or more bubbles of the same colour. | Bumble Blips · Moon Fair |
 | <a href="dist/assets/home/caterpillar.webp"><img src="dist/assets/home/caterpillar.webp" width="116" alt="Cover for Caterpillar"></a><br>**Caterpillar** | Swipe to collect food and avoid your tail. Cross an edge to reappear on the opposite side. | Fixed design |
 
 <details>
@@ -56,6 +56,17 @@ Start a game and give the play area focus. To pause, press `Esc` or use the on-s
 | Blocks | `←` `→` move, `↓` speeds up the fall, `↑` or `X` rotates clockwise, `Z` rotates counterclockwise, `Space` drops the piece |
 | Bricks | `←` `→` or `A` `D` move the paddle, `Space` launches |
 | Bubbles | `←` `→` aim, `Space` shoots |
+
+</details>
+
+<details>
+<summary><strong>Bubbles · Drops, shields and bonus missions</strong></summary>
+
+Keep the bubbles above the pink line. The counter shows how many misses you have left before the board drops one row. The board also drops after **15 seconds** without aiming or shooting. Pause if you need a break.
+
+Every fifth level has a special layout. A shield absorbs the first match. Match the bubble again to pop it, or cut its connection to the ceiling to make it fall with its shield intact.
+
+Complete the optional mission and clear the board for **500 extra points**. You can still advance without the bonus. Open the pause menu to check the objective in **Bumble Blips** or **Moon Fair**.
 
 </details>
 

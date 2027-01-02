@@ -2,6 +2,17 @@
 
 # TascaBit changelog
 
+## 1.2.0 — Unreleased
+
+[Release notes in English and Italian](docs/releases/v1.2.0.md)
+
+### Bubbles
+
+- **Bumble Blips** and **Moon Fair** share a new difficulty curve. Later boards have smaller groups and narrower openings. Silver joins the palette at level 16. From level 26, three misses drop the board one row.
+- Every fifth level features one of six special layouts with shields and an optional mission worth **500 points** when you clear the board.
+- The board also drops after **15 seconds of inactivity**. A countdown appears for the last five seconds. Pausing stops the timer.
+- The playing field now has the same dimensions on every screen. If you resume a game from 1.1.1, you finish the saved board with its original layout and miss limit. The new rules for generating boards apply from the next level.
+
 ## 1.1.1 — 2026-12-30
 
 [Release notes in English and Italian](docs/releases/v1.1.1.md)

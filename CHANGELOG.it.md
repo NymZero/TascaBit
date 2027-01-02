@@ -2,6 +2,17 @@
 
 # Cronologia delle modifiche di TascaBit
 
+## 1.2.0 — In preparazione
+
+[Note di rilascio in inglese e italiano](docs/releases/v1.2.0.md)
+
+### Bolle
+
+- **Bumble Blips** e **Moon Fair** condividono la nuova progressione della difficoltà. Nei livelli avanzati i gruppi sono più piccoli e i passaggi più stretti. Al livello 16 si aggiunge il colore argento. Dal livello 26 bastano tre tiri a vuoto per far scendere le bolle di una fila.
+- Ogni cinque livelli trovi una delle sei formazioni speciali con scudi e una missione facoltativa che vale **500 punti** se liberi il campo.
+- Le bolle scendono anche dopo **15 secondi di inattività**. Negli ultimi cinque secondi compare un conto alla rovescia. La pausa ferma il timer.
+- Il campo di gioco ha ora le stesse dimensioni su tutti gli schermi. Se riprendi una partita della versione 1.1.1, completi il livello salvato con la disposizione e il limite di tiri a vuoto originali. Dal livello successivo il gioco genera il campo con le nuove regole.
+
 ## 1.1.1 — 2026-12-30
 
 [Note di rilascio in inglese e italiano](docs/releases/v1.1.1.md)

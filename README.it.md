@@ -39,7 +39,7 @@ Nella home di TascaBit tocca una copertina per aprire il gioco. Puoi scegliere t
 | <a href="dist/assets/home/plunder-tilt.webp"><img src="dist/assets/home/plunder-tilt.webp" width="116" alt="Copertina di Flipper"></a><br>**Flipper** | Tieni premuto **Lancia** e rilascia. Tocca i lati del tavolo per azionare le due coppie di palette e accendere i bersagli. | Temple Prowl · Rex Rebound · Plunder Tilt · Nitro Sundown |
 | <a href="dist/assets/home/blocks.webp"><img src="dist/assets/home/blocks.webp" width="116" alt="Copertina di Blocchi"></a><br>**Blocchi** | Trascina il pezzo di lato, tocca per ruotarlo e scorri verso il basso per accelerare la caduta. Completa le righe per eliminarle. | Porto Blu · Brass Lift |
 | <a href="dist/assets/home/bricks.webp"><img src="dist/assets/home/bricks.webp" width="116" alt="Copertina di Mattoni"></a><br>**Mattoni** | Tocca e rilascia per lanciare. Trascina la racchetta e usa i bordi per indirizzare la pallina verso gli ultimi mattoni. | Quasar Dock · Pagoda Splash |
-| <a href="dist/assets/home/bubble.webp"><img src="dist/assets/home/bubble.webp" width="116" alt="Copertina di Bolle"></a><br>**Bolle** | Trascina per mirare e rilascia per tirare. Sfrutta i rimbalzi sulle pareti per raggiungere i gruppi di bolle dello stesso colore. | Bumble Blips · Moon Fair |
+| <a href="dist/assets/home/bubble.webp"><img src="dist/assets/home/bubble.webp" width="116" alt="Copertina di Bolle"></a><br>**Bolle** | Trascina per mirare e rilascia per tirare. Sfrutta i rimbalzi sulle pareti per unire almeno tre bolle dello stesso colore. | Bumble Blips · Moon Fair |
 | <a href="dist/assets/home/caterpillar.webp"><img src="dist/assets/home/caterpillar.webp" width="116" alt="Copertina di Bruco"></a><br>**Bruco** | Scorri per raccogliere il cibo ed evita la coda. Supera un bordo per riapparire dal lato opposto. | Grafica fissa |
 
 <details>
@@ -56,6 +56,17 @@ Avvia una partita e seleziona l’area di gioco. Per mettere in pausa, premi `Es
 | Blocchi | `←` `→` per spostare il pezzo, `↓` per accelerare, `↑` o `X` per ruotare in senso orario, `Z` in senso antiorario, `Spazio` per la caduta immediata |
 | Mattoni | `←` `→` o `A` `D` per muovere la racchetta, `Spazio` per lanciare |
 | Bolle | `←` `→` per mirare, `Spazio` per tirare |
+
+</details>
+
+<details>
+<summary><strong>Bolle · Discesa, scudi e missioni bonus</strong></summary>
+
+Tieni le bolle sopra la linea rosa. Il contatore indica quanti tiri a vuoto ti restano prima che le bolle scendano di una fila. Scendono anche dopo **15 secondi** se non cambi la mira e non tiri. Se devi fermarti, metti in pausa.
+
+Ogni cinque livelli trovi una formazione speciale. Il primo abbinamento rompe lo scudo. Abbina di nuovo la bolla per farla scoppiare oppure staccala dal soffitto eliminando le bolle che la sostengono. Cadrà anche con lo scudo intatto.
+
+Completa la missione facoltativa e libera il campo per ottenere **500 punti extra**. Puoi passare al livello successivo anche senza il bonus. Sia in **Bumble Blips** sia in **Moon Fair** puoi rileggere l’obiettivo nel menu di pausa.
 
 </details>
 
