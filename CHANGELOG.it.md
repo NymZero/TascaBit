@@ -2,7 +2,7 @@
 
 # Cronologia delle modifiche di TascaBit
 
-## 1.3.0 — In preparazione
+## 1.3.0 — 2027-01-02
 
 [Note di rilascio in inglese e italiano](docs/releases/v1.3.0.md)
 
